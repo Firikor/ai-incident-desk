@@ -1,0 +1,613 @@
+{
+ "title": "AI Incident Desk",
+ "generated": 1798672494.9210153,
+ "ai": true,
+ "catching_up": false,
+ "checking": 1,
+ "sources": [
+  {
+   "name": "404 Media",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "Anthropic",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "Ars Technica",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "BBC",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "BleepingComputer",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "Bluesky: Ethan Mollick",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "Bluesky: Gary Marcus",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "Bluesky: Nathan Lambert",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "Bluesky: Simon Willison",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "CNBC",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "Courthouse News",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "CyberScoop",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "Engadget",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "FBI",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "GDELT news search",
+   "ok": false,
+   "last_ok": null
+  },
+  {
+   "name": "Google",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "Google DeepMind",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "Hacker News: X posts",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "Hacker News: top stories",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "Krebs on Security",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "Latent Space AI Twitter recap",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "METR",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "MIT Technology Review",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "Microsoft",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "NVIDIA",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "New York Times",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "OpenAI",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "SecurityWeek",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "SiliconANGLE",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "Simon Willison",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "TechCrunch",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "Techmeme",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "The Decoder",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "The Guardian",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "The Hacker News",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "The Next Web",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "The Record",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "The Register",
+   "ok": false,
+   "last_ok": null
+  },
+  {
+   "name": "The Verge",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "Wired",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  },
+  {
+   "name": "Zvi (Substack)",
+   "ok": true,
+   "last_ok": 1798672494.9210153
+  }
+ ],
+ "incidents": [
+  {
+   "id": "a45211184b",
+   "category": "security",
+   "status": "reported",
+   "headline": "FBI is investigating Google’s Gemini AI code breach",
+   "summary": "The FBI opened an investigation into the hack that stole Gemini model code. Google confirmed the breach and is cooperating with authorities.",
+   "unknown": "The outcome of the FBI investigation remains unknown.",
+   "importance": 80,
+   "created": 1798672494.9210153,
+   "updated": 1798672494.9210153,
+   "history": [
+    {
+     "t": 1798672494.9210153,
+     "status": "reported"
+    }
+   ],
+   "search": "Google Gemini hack",
+   "leads": [
+    {
+     "source": "The Verge",
+     "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+     "date": 1798640927.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Verge",
+     "kind": "news",
+     "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+     "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+     "date": 1798640927.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "0e2e06dc82",
+   "category": "security",
+   "status": "confirmed",
+   "headline": "Anthropic blocked attempted intrusion following Google hack",
+   "summary": "Anthropic detected and stopped hackers trying to breach its systems around the time of the Google attack. The company reported no evidence of data being stolen.",
+   "unknown": "Details of the attempted attacks remain unclear.",
+   "importance": 70,
+   "created": 1798672494.9210153,
+   "updated": 1798672494.9210153,
+   "history": [
+    {
+     "t": 1798672494.9210153,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Anthropic hack attempt",
+   "leads": [
+    {
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/anthropic-hacking-attempts-google-gemini-theft-reuters",
+     "date": 1798671780.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/anthropic-hacking-attempts-google-gemini-theft-reuters",
+     "title": "Hackers also tried to break into Anthropic and failed, Reuters reports",
+     "date": 1798671780.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/",
+     "title": "Anthropic reportedly fends off intrusion attempts after Google model theft",
+     "date": 1798669499.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Reuters",
+     "kind": "news",
+     "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/",
+     "title": "Source: Anthropic detected and foiled attempts to break into its systems similar to those disclosed by Google, and has no indication that anything was stolen",
+     "date": 1798657500.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "440e005e35",
+   "category": "capability",
+   "status": "confirmed",
+   "headline": "Alibaba launches Qwen-Image-3.5 model preserving details across 100+ edits",
+   "summary": "Alibaba's Qwen-Image-3.5 can edit images over a hundred times while keeping details. It also outputs transparent backgrounds directly.",
+   "unknown": "",
+   "importance": 60,
+   "created": 1798672494.9210153,
+   "updated": 1798672494.9210153,
+   "history": [
+    {
+     "t": 1798672494.9210153,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Alibaba Qwen-Image-3.5",
+   "leads": [
+    {
+     "source": "Qwen via Techmeme",
+     "url": "https://qwen.ai/blog?id=qwen-image-3.5",
+     "date": 1798634101.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Qwen",
+     "kind": "company",
+     "url": "https://qwen.ai/blog?id=qwen-image-3.5",
+     "title": "Alibaba unveils Qwen-Image-3.5, an image generation and editing model it says keeps details intact across 100+ edits and natively generates transparent images",
+     "date": 1798634101.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+     "title": "Alibaba says Qwen-Image-3.5 can preserve image details through hundreds of edits",
+     "date": 1798637214.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "2fd13f2dfa",
+   "category": "capability",
+   "status": "reported",
+   "headline": "AI tool detects hidden heart inflammation in routine CT scans",
+   "summary": "Scientists created an AI that analyzes low‑radiation CT scans to identify hidden heart inflammation years before it could cause a heart attack. The method uses standard calcium‑score scans and could enable earlier intervention.",
+   "unknown": "Clinical effectiveness and adoption remain unverified.",
+   "importance": 70,
+   "created": 1798672494.9210153,
+   "updated": 1798672494.9210153,
+   "history": [
+    {
+     "t": 1798672494.9210153,
+     "status": "reported"
+    }
+   ],
+   "search": "AI heart inflammation tool",
+   "leads": [
+    {
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/society/2026/dec/29/new-ai-tool-spots-heart-inflammation-years-before-it-can-cause-heart-attack",
+     "date": 1798563603.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Guardian",
+     "kind": "news",
+     "url": "https://www.theguardian.com/society/2026/dec/29/new-ai-tool-spots-heart-inflammation-years-before-it-can-cause-heart-attack",
+     "title": "New AI tool spots heart inflammation years before it can cause heart attack",
+     "date": 1798563603.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "6c89cc42e4",
+   "category": "security",
+   "status": "confirmed",
+   "headline": "ByteDance UI‑TARS flaw CVE‑2026‑81735 actively exploited",
+   "summary": "A critical remote‑code‑execution vulnerability in ByteDance’s open‑source AI agent UI‑TARS (CVE‑2026‑81735) is being used in the wild to run commands without authentication. The flaw has a CVSS score of 10.0 and patches have not been applied to npm packages.",
+   "unknown": "Patch status for all distributions is unclear.",
+   "importance": 70,
+   "created": 1798672494.9210153,
+   "updated": 1798672494.9210153,
+   "history": [
+    {
+     "t": 1798672494.9210153,
+     "status": "confirmed"
+    }
+   ],
+   "search": "ByteDance UI‑TARS exploit",
+   "leads": [
+    {
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+     "date": 1798571852.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "BleepingComputer",
+     "kind": "news",
+     "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+     "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+     "date": 1798571852.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Hacker News",
+     "kind": "news",
+     "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+     "title": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+     "date": 1798530625.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "SecurityWeek",
+     "kind": "news",
+     "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+     "title": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
+     "date": 1798618962.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "b47879730f",
+   "category": "security",
+   "status": "confirmed",
+   "headline": "Google says hackers stole code of Gemini 4 Hydrogen and Carbon",
+   "summary": "Google disclosed that attackers copied the code for its Gemini 4 Hydrogen and Carbon models. The breach was reported in an SEC filing and company statements.",
+   "unknown": "It is unclear whether the stolen code included model weights.",
+   "importance": 85,
+   "created": 1798672494.9210153,
+   "updated": 1798672494.9210153,
+   "history": [
+    {
+     "t": 1798672494.9210153,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Google Gemini 4 theft",
+   "leads": [
+    {
+     "source": "CyberScoop",
+     "url": "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/",
+     "date": 1798565826.0
+    },
+    {
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/29/hackers-steal-code-of-googles-carbon-and-hydrogen-models/",
+     "date": 1798586665.0
+    },
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/",
+     "date": 1798625303.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "CyberScoop",
+     "kind": "news",
+     "url": "https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/",
+     "title": "Hackers made off with Google’s AI code, company says in SEC disclosure",
+     "date": 1798565826.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/29/hackers-steal-code-of-googles-carbon-and-hydrogen-models/",
+     "title": "Hackers steal code of Google’s Carbon and Hydrogen models",
+     "date": 1798586665.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Hacker News",
+     "kind": "news",
+     "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+     "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
+     "date": 1798560708.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Guardian",
+     "kind": "news",
+     "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
+     "title": "Cyber-attackers steal code linked to Google’s Gemini AI models",
+     "date": 1798566611.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "3bcab8575e",
+   "category": "security",
+   "status": "confirmed",
+   "headline": "Anthropic blocked intrusion attempts similar to Google code theft",
+   "summary": "Anthropic reported detecting and stopping attempts to breach its systems that resembled the model‑code theft disclosed by Google. Reuters said no evidence of stolen data was found at Anthropic.",
+   "unknown": "Extent of the attempted attacks is not fully known.",
+   "importance": 70,
+   "created": 1798672494.9210153,
+   "updated": 1798672494.9210153,
+   "history": [
+    {
+     "t": 1798672494.9210153,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Anthropic intrusion attempt",
+   "leads": [
+    {
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/",
+     "date": 1798669499.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/",
+     "title": "Anthropic reportedly fends off intrusion attempts after Google model theft",
+     "date": 1798669499.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Reuters",
+     "kind": "news",
+     "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/",
+     "title": "Source: Anthropic detected and foiled attempts to break into its systems similar to those disclosed by Google, and has no indication that anything was stolen",
+     "date": 1798657500.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/anthropic-hacking-attempts-google-gemini-theft-reuters",
+     "title": "Hackers also tried to break into Anthropic and failed, Reuters reports",
+     "date": 1798671780.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "9467b2c099",
+   "category": "statement",
+   "status": "confirmed",
+   "headline": "NSA flags cryptographic algorithms vulnerable to AI‑assisted attacks",
+   "summary": "The NSA publicly listed algorithms it considers at risk from AI‑driven discoveries. It urged a quicker move to post‑quantum cryptography.",
+   "unknown": "",
+   "importance": 60,
+   "created": 1798672494.9210153,
+   "updated": 1798672494.9210153,
+   "history": [
+    {
+     "t": 1798672494.9210153,
+     "status": "confirmed"
+    }
+   ],
+   "search": "NSA AI assisted cryptography",
+   "leads": [
+    {
+     "source": "Reuters via Techmeme",
+     "url": "https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/",
+     "date": 1798669800.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Reuters",
+     "kind": "news",
+     "url": "https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/",
+     "title": "The NSA names cryptographic algorithms vulnerable to AI-assisted discoveries, including P-256-based ones and Ed25519, and urges a faster shift to PQC standards",
+     "date": 1798669800.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/nsa-encryption-list-ai-p-256-nist-2027",
+     "title": "NSA names encryption at risk from AI, and much of the web relies on it",
+     "date": 1798672243.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  }
+ ]
+}
