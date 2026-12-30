@@ -1,0 +1,103 @@
+"""Free AI, with fallback: if one provider is out of quota the next one takes over."""
+import json
+import re
+import time
+from datetime import datetime, timezone
+
+from . import net
+
+
+class OutOfQuota(Exception):
+    pass
+
+
+def parse_json(s):
+    s = re.sub(r"(?is)<think>.*?</think>", "", s or "")
+    a, b = s.find("{"), s.rfind("}")
+    if a < 0 or b < a:
+        raise ValueError("no JSON in the reply")
+    d = json.loads(s[a:b + 1], strict=False)
+    if not isinstance(d, dict):
+        raise ValueError("reply is not a JSON object")
+    return d
+
+
+class LLM:
+    def __init__(self, cfg, state, env):
+        self.providers = [dict(p, key=env.get(p["key_env"], "").strip()) for p in cfg["ai_providers"]]
+        self.providers = [p for p in self.providers if p["key"]]
+        day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        if state["ai"].get("day") != day:
+            state["ai"] = {"day": day, "calls": {}}
+        self.calls, self.lanes, self.down, self.last = state["ai"]["calls"], None, set(), {}
+        self.errors = {}
+
+    @property
+    def enabled(self):
+        return bool(self.providers)
+
+    def _lanes(self):
+        """Asks each provider what it offers today, so a retired model never breaks the desk."""
+        if self.lanes is None:
+            self.lanes = []
+            for p in self.providers:
+                try:
+                    data = net.get_json(p["base"] + "/models", headers={"Authorization": "Bearer " + p["key"]})
+                    ids = [m["id"].removeprefix("models/") for m in data.get("data", [])]
+                except Exception as e:
+                    self.errors[p["name"]] = f"cannot list models: {type(e).__name__} {getattr(e, 'status', '')}".strip()
+                    continue
+                if p.get("must_match"):
+                    ids = [i for i in ids if re.search(p["must_match"], i)]
+                ids = [i for i in ids if not re.search(r"guard|embed|image|tts|audio|live|vision|coder", i)]
+                chosen = []
+                for want in p["prefer"]:
+                    hits = [i for i in ids if re.search(want, i) and i not in chosen]
+                    hits.sort(key=lambda i: [int(n) for n in re.findall(r"\d+", i)], reverse=True)
+                    chosen += hits[:1]
+                if not chosen:
+                    self.errors[p["name"]] = "none of the preferred free models is offered; edit ai_providers in config.json"
+                self.lanes += [(p, m) for m in chosen]
+        return self.lanes
+
+    def ask(self, system, payload, max_tokens=2200):
+        for p, model in self._lanes():
+            lane = f"{p['name']}/{model}"
+            if lane in self.down or self.calls.get(lane, 0) >= p["daily_calls_per_model"]:
+                continue
+            body = {"model": model, "temperature": 0.1, "max_tokens": max_tokens,
+                    "response_format": {"type": "json_object"},
+                    "messages": [{"role": "system", "content": system},
+                                 {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]}
+            if "gpt-oss" in model or "gemini" in model:
+                body["reasoning_effort"] = "low"
+            for attempt in range(3):
+                wait = 7 - (time.time() - self.last.get(lane, 0))
+                if wait > 0:
+                    time.sleep(wait)
+                self.last[lane] = time.time()
+                self.calls[lane] = self.calls.get(lane, 0) + 1
+                try:
+                    r = json.loads(net.request(p["base"] + "/chat/completions", data=body, timeout=90, retries=0,
+                                               headers={"Authorization": "Bearer " + p["key"]}))
+                    return parse_json(r["choices"][0]["message"]["content"])
+                except net.HttpError as e:
+                    self.errors[p["name"]] = f"HTTP {e.status} from {model}"
+                    if e.status == 400 and attempt == 0:
+                        body.pop("response_format", None)
+                        body.pop("reasoning_effort", None)
+                        continue
+                    try:
+                        pause = float({k.lower(): v for k, v in e.headers.items()}.get("retry-after", 999))
+                    except ValueError:
+                        pause = 999
+                    if e.status == 429 and pause <= 45 and attempt < 2:
+                        time.sleep(pause + 1)
+                        continue
+                    self.down.add(lane)
+                    break
+                except (ValueError, KeyError, IndexError, TypeError):
+                    self.errors[p["name"]] = f"unreadable reply from {model}"
+                    if attempt >= 1:
+                        break  # try the next model for this one question
+        raise OutOfQuota("no free AI is available right now")

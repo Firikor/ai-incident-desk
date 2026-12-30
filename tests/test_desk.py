@@ -1,0 +1,327 @@
+"""Runs the whole desk against made-up sources and a scripted AI. No internet needed:  python -m unittest"""
+import json
+import os
+import sqlite3
+import sys
+import tempfile
+import time
+import unittest
+import xml.etree.ElementTree as ET
+from email.utils import formatdate
+from unittest import mock
+from urllib.parse import parse_qs, unquote, urlsplit
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from desk import collect, llm, net, pipeline, publish, store, verify  # noqa: E402
+from desk.text import clean_url, contains_quote, on_domain  # noqa: E402
+
+NOW = time.time()
+with open(os.path.join(ROOT, "config.json"), encoding="utf-8") as _f:
+    CFG = json.load(_f)
+# Everyone and everything in these tests is invented.
+CFG["people"]["dana_example"] = "Dana Example"
+CFG["companies"].append({"name": "Example Labs", "domains": ["labs.example"], "x": ["examplelabs"], "feed": "https://labs.example/feed"})
+
+
+def rss(*items):
+    return ('<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>t</title>' + "".join(
+        f"<item><title>{t}</title><link>{u}</link><pubDate>{formatdate(NOW - h * 3600)}</pubDate><description><![CDATA[{d}]]></description>"
+        f"<content:encoded><![CDATA[{c}]]></content:encoded></item>" for t, u, h, d, c in items) + "</channel></rss>").encode()
+
+
+def tweet_id(hours_ago):
+    return (int((NOW - hours_ago * 3600) * 1000) - 1288834974657) << 22
+
+
+T_ALTMAN, T_RUMOUR, T_GONE = tweet_id(5), tweet_id(4), tweet_id(3)
+TWEETS = {T_ALTMAN: ("dana_example", "Dana Example", "we are delaying the Orion model because our safety tests found serious problems"),
+          T_RUMOUR: ("randomguy", "Random", "BREAKING Nimbus servers hacked, all Nimbus model weights leaked by Volt group")}
+
+
+class World:
+    """Stands in for the internet."""
+
+    def __init__(self):
+        self.pages = {
+            "feeds.bbci.co.uk": rss(("Acme AI hack exposes 2 million customer chats", "https://www.bbc.co.uk/news/1?at_medium=RSS", 2, "Acme AI confirmed attackers stole chat logs.", ""),
+                                    ("Local football results", "https://www.bbc.co.uk/news/2", 2, "", "")),
+            "techcrunch.com": rss(("Hackers stole chat logs from Acme AI in breach of customer chats", "https://techcrunch.com/a", 1, "The startup said 2 million users were affected.", "")),
+            "www.wired.com": rss(("Helix-9 model solves 40-year-old Marlow conjecture", "https://www.wired.com/h", 6, "Mathematicians have checked the proof.", "")),
+            "feeds.arstechnica.com": rss(("Helix-9 proof of Marlow conjecture checked by mathematicians", "https://arstechnica.com/h", 5, "", "")),
+            "labs.example": rss(("Introducing Lumen, a model that can now operate lab robots", "https://labs.example/lumen", 3, "Lumen can operate lab robots end to end.", "")),
+            "www.techmeme.com": rss(("x", "https://www.techmeme.com/p1", 1, '<P><A HREF="https://www.bloomberg.com/">Bloomberg</A>:<BR><SPAN><B><A HREF="https://www.bloomberg.com/news/lumen">Example Labs unveils Lumen model that operates lab robots</A></B></SPAN>&nbsp;&mdash;&nbsp; Example Labs released Lumen today</P>', "")),
+            "www.latent.space": rss(("[AINews] recap", "https://www.latent.space/p/x", 1, "", f'<ul><li><a href="https://x.com/dana_example/status/{T_ALTMAN}">@dana_example</a> says Example Labs is delaying its Orion model after safety tests found problems</li>'
+                                     f'<li><a href="https://x.com/randomguy/status/{T_RUMOUR}">@randomguy</a> claims Nimbus was hacked and the Nimbus weights leaked by Volt group</li>'
+                                     f'<li><a href="https://x.com/ghost/status/{T_GONE}">@ghost</a> claims Zephyr was jailbroken and a security exploit leaked</li></ul>')),
+        }
+        self.gdelt, self.keys, self.ai_status, self.asked, self.redirected = [], [], 200, [], []
+
+    def request(self, url, data=None, headers=None, timeout=0, retries=0):
+        h, q = urlsplit(url).hostname, parse_qs(urlsplit(url).query)
+        if h == "publish.x.com":
+            t = TWEETS.get(int(unquote(q["url"][0]).rsplit("/", 1)[1]))
+            if not t:
+                raise net.HttpError(404)
+            return json.dumps({"author_name": t[1], "author_url": f"https://x.com/{t[0]}", "html": f'<blockquote><p lang="en">{t[2]}</p>&mdash;</blockquote>'}).encode()
+        if h == "api.gdeltproject.org":
+            return json.dumps({"articles": self.gdelt}).encode()
+        if url.endswith("/models"):
+            return json.dumps({"data": [{"id": "openai/gpt-oss-120b"}, {"id": "openai/gpt-oss-safeguard-20b"}]}).encode()
+        if url.endswith("/chat/completions"):
+            self.asked.append(data)
+            if self.ai_status != 200:
+                raise net.HttpError(self.ai_status, "", {"Retry-After": "9999"})
+            user = json.loads(data["messages"][1]["content"])
+            reply = self.triage(user) if "items" in user else self.judge(user)
+            return json.dumps({"choices": [{"message": {"content": "```json\n" + json.dumps(reply) + "\n```"}}]}).encode()
+        if h in self.pages:
+            return self.pages[h]
+        raise net.HttpError(0, "offline")
+
+    TOPICS = {"acme": ("security", "Acme AI was hacked and 2 million customer chats were exposed", "Acme hack chats"),
+              "marlow": ("record", "The Helix-9 model solved the Marlow conjecture", "Helix-9 Marlow conjecture"),
+              "lumen": ("capability", "Example Labs released Lumen, a model that operates lab robots", "Example Lumen robots"),
+              "orion": ("statement", "Dana Example said Example Labs is delaying the Orion model over safety test problems", "Example Orion delay"),
+              "nimbus": ("security", "Nimbus was hacked and Nimbus model weights were leaked by Volt group", "Nimbus model weights leaked"),
+              "jailbroken": ("security", "Zephyr was jailbroken and an exploit leaked", "Zephyr jailbreak exploit")}
+
+    def triage(self, user):
+        out = []
+        for i in user["items"]:
+            for k, (cat, claim, search) in self.TOPICS.items():
+                if k in json.dumps(i).lower():
+                    out.append({"n": i["n"], "keep": True, "category": cat, "claim": claim, "search": search, "importance": 80, "same_as": None})
+                    break
+        return {"items": out}
+
+    def judge(self, user):
+        out = []
+        for c in user["claims"]:
+            key = next(k for k, v in self.TOPICS.items() if v[1] == c["claim"])
+            st = []
+            for s in c["sources"]:
+                if key in (s["title"] + s["text"]).lower():
+                    deny = "denies" in s["title"]
+                    st.append({"n": s["n"], "stance": "contradicts" if deny else "supports", "quote": " ".join(s["title"].split()[:5])})
+            out.append({"id": c["id"], "stances": st, "headline": "Headline about " + key, "summary": "Summary about " + key + ".", "unknown": ""})
+        return {"claims": out}
+
+
+def quiet(*a):
+    pass
+
+
+class DeskTest(unittest.TestCase):
+    def setUp(self):
+        self.w = World()
+        for target in (mock.patch.object(net, "request", side_effect=lambda *a, **k: self.w.request(*a, **k)), mock.patch.object(time, "sleep")):
+            target.start()
+            self.addCleanup(target.stop)
+
+    def run_desk(self, state=None, env=None, now=None):
+        d = pipeline.Desk(CFG, json.loads(json.dumps(state or {})), {"GROQ_API_KEY": "k"} if env is None else env, now=now or NOW, log=quiet)
+        d.run()
+        return d
+
+    def read(self, *path):
+        with open(os.path.join(*path), encoding="utf-8") as f:
+            return f.read()
+
+    def by(self, d, word):
+        return next(i for i in d.state["incidents"].values() if word in i["claim"])
+
+    def test_statuses(self):
+        d = self.run_desk()
+        self.assertEqual(self.by(d, "Acme")["status"], "confirmed")
+        self.assertEqual(self.by(d, "Marlow")["status"], "reported", "two titles of one owner are one source")
+        self.assertEqual(self.by(d, "Lumen")["status"], "confirmed", "company plus Bloomberg through Techmeme")
+        self.assertEqual(self.by(d, "Orion")["status"], "official", "the speaker's own post backs his statement")
+        self.assertEqual(self.by(d, "Nimbus")["status"], "held", "an unknown account is never evidence")
+        self.assertTrue(self.by(d, "jailbroken")["leads"][0]["x_gone"])
+
+    def test_held_claims_are_not_published(self):
+        d = self.run_desk()
+        with tempfile.TemporaryDirectory() as t:
+            publish.write(d, t)
+            text = self.read(t, "data/incidents.json")
+            self.assertNotIn("Nimbus", text)
+            self.assertNotIn("Volt", text)
+            self.assertEqual(json.loads(text)["checking"], 2)
+            feed = self.read(t, "feed.xml")
+            self.assertNotIn("Nimbus", feed)
+            self.assertEqual(len(ET.fromstring(feed).findall(".//item")), 4)
+
+    def test_held_claim_is_published_once_a_trusted_source_appears(self):
+        d = self.run_desk()
+        self.w.pages["feeds.bbci.co.uk"] = rss(("Nimbus hacked and Nimbus model weights leaked by Volt group", "https://www.bbc.co.uk/news/9", 0, "", ""))
+        d = self.run_desk(d.state, now=NOW + 1800)
+        self.assertEqual(self.by(d, "Nimbus")["status"], "reported")
+        self.assertEqual(sum("Nimbus" in i["claim"] for i in d.state["incidents"].values()), 1, "joined, not duplicated")
+
+    def test_denial_marks_disputed(self):
+        d = self.run_desk()
+        self.w.pages["techcrunch.com"] = rss(("Bloomberg wrong, Example Labs denies Lumen model operates lab robots", "https://techcrunch.com/deny", 0, "", ""))
+        d = self.run_desk(d.state, now=NOW + 1800)
+        self.assertEqual(self.by(d, "Lumen")["status"], "disputed")
+
+    def test_news_search_only_counts_trusted_sites(self):
+        self.w.gdelt = [{"url": "https://bbc.co.uk.evil.example/x", "title": "Nimbus hacked, Nimbus model weights leaked by Volt group", "seendate": time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(NOW))}]
+        self.assertEqual(self.by(self.run_desk(), "Nimbus")["status"], "held")
+        self.w.gdelt[0]["url"] = "https://www.reuters.com/x"
+        self.assertEqual(self.by(self.run_desk(), "Nimbus")["status"], "reported")
+
+    def test_second_run_is_quiet(self):
+        d = self.run_desk()
+        asked = len(self.w.asked)
+        d2 = self.run_desk(d.state, now=NOW + 60)
+        self.assertEqual(d2.changed, [])
+        self.assertEqual(len(self.w.asked), asked, "no AI calls when nothing is new")
+
+    def test_quota_exhausted_keeps_leads(self):
+        self.w.ai_status = 429
+        d = self.run_desk()
+        self.assertTrue(d.catching_up)
+        self.assertGreaterEqual(len(d.state["pending"]), 6)
+        self.w.ai_status = 200
+        self.assertEqual(self.by(self.run_desk(d.state, now=NOW + 1800), "Acme")["status"], "confirmed")
+
+    def test_works_without_ai(self):
+        d = self.run_desk(env={})
+        self.assertEqual(self.w.asked, [])
+        live = [i for i in d.state["incidents"].values() if i["status"] != "held"]
+        self.assertTrue(live)
+        self.assertFalse(any("Nimbus" in i["claim"] for i in live))
+
+    def test_database(self):
+        with tempfile.TemporaryDirectory() as t:
+            path = os.path.join(t, "desk.db")
+            read = lambda q: (lambda c: (c.execute(q).fetchall(), c.close())[0])(sqlite3.connect(path))
+            d = self.run_desk()
+            for _ in range(2):  # saving twice must not send twice
+                store.save(path, d.state["incidents"].values(), d.changed, 70)
+            self.assertEqual(len(read("SELECT * FROM reports")), 4)
+            sent = read("SELECT id, message FROM updates ORDER BY id")
+            self.assertEqual(len(sent), 4)
+            self.assertNotIn("Nimbus", str(read("SELECT * FROM reports") + sent), "held claims stay out")
+            self.assertTrue(all(m.startswith("*") and "https://" in m and len(m) < 1500 for _, m in sent))
+            self.w.pages["techcrunch.com"] = rss(("Bloomberg wrong, Example Labs denies Lumen model operates lab robots", "https://techcrunch.com/deny", 0, "", ""))
+            d = self.run_desk(d.state, now=NOW + 1800)
+            store.save(path, d.state["incidents"].values(), d.changed, 70)
+            last = read("SELECT id, message FROM updates ORDER BY id DESC LIMIT 1")[0]
+            self.assertEqual(last[0], 5)
+            self.assertIn("Update: now disputed", last[1])
+            store.save(path, d.state["incidents"].values(), d.changed, 101)
+            self.assertEqual(len(read("SELECT * FROM updates")), 5)
+
+    def test_all_sources_down(self):
+        self.w.pages = {}
+        d = self.run_desk()
+        self.assertEqual(d.state["incidents"], {})
+        self.assertTrue(all(h["error"] for h in d.state["health"].values()))
+
+    def test_pasted_post(self):
+        self.w.pages = {}
+        d = self.run_desk(env={"GROQ_API_KEY": "k", "CHECK_X_POST": f"https://twitter.com/dana_example/status/{T_ALTMAN}?s=20"})
+        self.assertEqual(self.by(d, "Orion")["status"], "official")
+
+    def test_x_budget(self):
+        seen = []
+        with mock.patch.object(net, "get_json", side_effect=lambda u, **k: seen.append(u) or {"data": []}):
+            state = {k: type(v)() for k, v in pipeline.EMPTY.items()}
+            start = 1798761600  # 1 January 2027
+            for half_hour in range(31 * 48):
+                collect.Collector(CFG, state, start + half_hour * 1800).read_x_api("key")
+        self.assertLessEqual(len(seen) * 10 * 0.005, 5.0)
+        self.assertGreater(len(seen), 90)
+
+
+class GuardTest(unittest.TestCase):
+    def inc(self):
+        return {"id": "a", "claim": "Acme lost 5 files", "category": "security", "evidence": [], "judged": [], "headline": "", "summary": "", "unknown": ""}
+
+    def judged(self, **answer):
+        d = collect.doc("https://www.bbc.co.uk/1", "Acme AI lost five customer files", "", {"name": "BBC"}, "news", NOW)
+        fake = mock.Mock(enabled=True)
+        fake.ask.return_value = {"claims": [{"id": "a", **answer}]}
+        i = self.inc()
+        verify.judge(fake, [(i, [d])], ["BBC"])
+        return i
+
+    def test_invented_quote_is_rejected(self):
+        self.assertEqual(self.judged(stances=[{"n": 1, "stance": "supports", "quote": "Acme admits total failure"}])["evidence"], [])
+
+    def test_invented_number_is_rejected(self):
+        i = self.judged(stances=[{"n": 1, "stance": "supports", "quote": "lost five customer files"}], headline="Acme lost 9,000 files", summary="Acme lost customer files.")
+        self.assertEqual(i["headline"], "Acme AI lost five customer files")
+        self.assertEqual(i["summary"], "Acme lost customer files.")
+
+    def ev(self, pub, title="t", kind="news", stance="supports", **k):
+        return {"publisher": pub, "group": pub, "kind": kind, "stance": stance, "title": title, **k}
+
+    def test_verdicts(self):
+        v = verify.verdict
+        self.assertEqual(v([self.ev("A", "same agency words here now"), self.ev("B", "same agency words here now")], "security"), "reported")
+        self.assertEqual(v([self.ev("A", "one thing"), self.ev("B", "other words", derivative=True)], "security"), "reported")
+        self.assertEqual(v([self.ev("Someone", kind="person")], "security"), "held", "a person's post only backs what they said")
+        self.assertEqual(v([self.ev("A", "x"), self.ev("B", "y", stance="contradicts")], "security"), "disputed")
+        self.assertEqual(v([], "record"), "held")
+
+    def test_derivative(self):
+        d = {"publisher": "The Verge", "title": "Acme was hacked, according to the Wall Street Journal", "snippet": ""}
+        self.assertTrue(verify.is_derivative(d, ["Wall Street Journal", "The Verge"]))
+
+    def test_hacker_news(self):
+        def fake(url, **k):
+            hit = lambda t, u, n: {"title": t, "url": u, "points": n, "created_at": "2026-12-25T10:00:00Z"}
+            if "query=twitter.com" in url:
+                return {"hits": [hit("A model silently removed our data", "https://twitter.com/someone/status/2136311263143874671", 500)]}
+            return {"hits": []} if "query=x.com" in url else {"hits": [
+                hit("Court orders maker to halt sales", "https://www.reuters.com/a", 900), hit("Low vote", "https://www.reuters.com/b", 61),
+                hit("OpenAI's proof of a conjecture", "https://github.com/openai/math", 87), hit("Not theirs", "https://github.com/openai-fan/math", 87)]}
+        c = collect.Collector(CFG, {})
+        with mock.patch.object(net, "get_json", side_effect=fake):
+            x, _ = c.read_hn({"in_url": True})
+            top, docs = c.read_hn({"min_points": 60})
+        self.assertEqual(x[0]["x_url"], "https://x.com/someone/status/2136311263143874671")
+        self.assertEqual([(d["publisher"], d["kind"]) for d in docs], [("Reuters", "news"), ("OpenAI", "company")])
+        self.assertEqual(len(top), 4)
+
+    def test_own_site(self):
+        c = collect.Collector(CFG, {})
+        self.assertEqual(c.own_site("https://www.notion.com/help/x", "Notion says customers were affected")[1], "company")
+        self.assertIsNone(c.own_site("https://notion.evil.example/x", "Notion says customers were affected")[1])
+        self.assertIsNone(c.own_site("https://acme.substack.com/p/x", "Substack post on Acme")[1])
+
+    def test_same_story_without_ai(self):
+        one = lambda t: 1
+        self.assertTrue(verify.same_story("OpenAI releases GPT-6.3 Astra model", "GPT-6.3 Astra released by OpenAI as new model", one))
+        self.assertFalse(verify.same_story("OpenAI releases GPT-6.3 Astra model", "OpenAI releases GPT-6.2 Astra model", one))
+
+    def test_text(self):
+        self.assertFalse(on_domain("https://notbbc.co.uk/x", ["bbc.co.uk"]))
+        self.assertFalse(on_domain("https://bbc.co.uk@evil.example/x", ["bbc.co.uk"]))
+        self.assertEqual(clean_url("javascript:alert(1)"), "")
+        self.assertEqual(clean_url("https://www.ft.com/a?accessToken=z&sharetype=gift&token=q&id=7"), "https://www.ft.com/a?id=7")
+        self.assertEqual(clean_url("https://www.theverge.com/a?view_token=eyJ.x"), "https://www.theverge.com/a")
+        self.assertTrue(contains_quote("OpenAI’s model, Lumen, was hacked", "openai's model Lumen was"))
+
+    def test_damaged_feed_is_salvaged(self):
+        self.assertEqual(len(collect.parse_feed(rss(("Good", "https://a.example/1", 1, "", ""), ("Bad & broken", "https://a.example/2", 1, "", "")))), 1)
+        with self.assertRaises(ValueError):
+            collect.parse_feed(b'<!DOCTYPE x [<!ENTITY a "b">]><rss/>')
+
+    def test_openrouter_never_uses_a_paid_model(self):
+        with mock.patch.object(net, "get_json", return_value={"data": [{"id": "openai/gpt-oss-120b"}, {"id": "qwen/qwen3:free"}]}):
+            lanes = llm.LLM(CFG, {"ai": {}}, {"OPENROUTER_API_KEY": "k"})._lanes()
+        self.assertEqual([m for _, m in lanes], ["qwen/qwen3:free"])
+
+    def test_page_reader(self):
+        page = b'<li><time>Dec 21, 2026</time><a href="/launch"><img></a><a href="/launch"><span><h3>Big thing</h3></span></a><p>Why it matters.</p></li><li><a href="/careers">Jobs</a></li>'
+        with mock.patch.object(net, "request", return_value=page):
+            got = collect.Collector(CFG, {}).read_page(next(c for c in CFG["companies"] if c["name"] == "Anthropic"))
+        self.assertEqual([(g["title"], g["link"], bool(g["date"])) for g in got], [("Big thing", "https://www.anthropic.com/launch", True)])
+
+
+if __name__ == "__main__":
+    unittest.main()

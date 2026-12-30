@@ -1,0 +1,132 @@
+"""Text helpers shared by collection, matching and publishing."""
+import html
+import math
+import re
+from collections import Counter
+from urllib.parse import urlsplit, urlunsplit
+
+STOP = set("""a an and are as at be been but by can could did do does for from had has have he her his how i if in into is
+it its just more new not now of on or our out over says said she so than that the their them then there they this to up us
+was we were what when which who will with would you your about after all also any before being via amid latest report
+reports first using use used""".split())
+
+AI_TERMS = re.compile(r"""\b(ai|a\.i\.|agi|llms?|gpt[-\w.]*|chatgpt|openai|anthropic|claude|opus|sonnet|fable|mythos|gemini|deepmind|deepseek|qwen|
+mistral|llama|grok|xai|copilot|codex|hugging\s?face|chatbots?|deepfakes?|artificial\s+intelligence|machine\s+learning|
+neural|agentic|language\s+models?|foundation\s+models?|frontier\s+models?|generative|jailbreak\w*|prompt\s+injection|metr|
+arc-agi|benchmarks?|midjourney|perplexity|superintelligence|sora|cursor|nvidia)\b""", re.I | re.X)
+
+SIGNAL_TERMS = {
+    "security": re.compile(r"\b(hack\w*|breach\w*|leak\w*|exploit\w*|vulnerabilit\w+|malware|ransomware|stolen|exfiltrat\w+|jailbreak\w*|prompt injection|cve-\d+|zero-day|attack\w*|compromis\w+|backdoor\w*)\b", re.I),
+    "record": re.compile(r"\b(record|state[- ]of[- ]the[- ]art|sota|beats?|surpass\w*|outperform\w*|tops|highest score|breakthrough|solve[sd]?|gold medal|leaderboard|proved|proof)\b", re.I),
+    "capability": re.compile(r"\b(launch\w*|releas\w+|introduc\w+|roll(s|ed|ing)? out|rollout|unveil\w*|announc\w+|debut\w*|open[- ]?(source|weight)\w*|now available|capabilit\w+|can now)\b", re.I),
+    "incident": re.compile(r"\b(outage|down|lawsuit|sue[sd]?|suing|alleg\w+|probes?|violat\w+|illegal\w*|halt(s|ed)?|bans?|orders? \w+ to|unauthori[sz]ed|safety incidents?|killed|death|harm\w*|recall\w*|banned|suspend\w*|shut\s?down|wrongful\w*|error|failure|fail(ed|s)|crash\w*|deepfake\w*|scam\w*|fraud|misalign\w*|rogue|deleted|removed|silently|sabotag\w+|investigat\w+)\b", re.I),
+    "statement": re.compile(r"\b(warns?|warned|says|said|tells|told|calls (for|on)|pledg\w+|declar\w+|propos\w+|urges?|vows?|demands?|admits?|resign\w*|steps down|quits|predicts?|statement|testif\w+|apologi\w+|risk (report|rating|level)|denies|denied|ceo|co-?founder)\b", re.I),
+}
+CATEGORIES = tuple(SIGNAL_TERMS)
+# Business news and routine product posts. Only used to rank leads when no AI key is set.
+ROUTINE = re.compile(r"\b(raises?|raised|funding|valuation|series [a-f]|ipo|s-1|shares?|stock|bonds?|debt|loan|revenue|earnings|quarter(ly)?|profit|investors?|invests?|"
+                     r"acquir\w+|acquisition|merger|stake|deal|lease|data cent(er|re)s?|gigawatts?|hir(es|ing|ed)|appoints?|ads?|advert\w+|pricing|partner\w*|"
+                     r"customers? (stor|use)\w*|how .{3,40} (uses?|helps?|built|is using)|helps|office|webinar|podcast|tips|review|opinion|interview|profile|q&a)\b", re.I)
+MAJOR = re.compile(r"\b(openai|anthropic|claude|opus|chatgpt|gpt-\d[\w.]*|google|gemini|deepmind|meta|microsoft|nvidia|xai|grok|deepseek|mistral|amazon|apple|hugging face)\b", re.I)
+
+
+def strip_html(s):
+    s = re.sub(r"(?is)<(script|style).*?</\1>", " ", s or "")
+    s = html.unescape(re.sub(r"<[^>]+>", " ", s))
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def clip(s, n):
+    s = re.sub(r"\s+", " ", str(s or "")).strip()
+    return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0] + "…"
+
+
+def tokens(s):
+    out = []
+    for w in re.findall(r"[a-z0-9][a-z0-9.+-]*", (s or "").lower().replace("’", "'")):
+        w = w.strip(".-+")
+        if len(w) < 2 or w in STOP:
+            continue
+        if len(w) > 4 and w.endswith("s") and not w.endswith("ss"):
+            w = w[:-1]
+        out.append(w)
+    return out
+
+
+def jaccard(a, b):
+    a, b = set(tokens(a)), set(tokens(b))
+    return len(a & b) / len(a | b) if a and b else 0.0
+
+
+def numbers(s):
+    """Digits in a text, so that a summary can be refused if it states a figure no source states."""
+    return {n.replace(",", "").rstrip(".") for n in re.findall(r"\d[\d,]*(?:\.\d+)?", s or "")}
+
+
+def normal(s):
+    s = (s or "").lower().replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
+    return re.sub(r"[^a-z0-9%$.' ]+", " ", re.sub(r"\s+", " ", s)).split()
+
+
+def names(s):
+    """Capitalised words and anything with a digit: who and what a headline is about."""
+    return set(tokens(" ".join(re.findall(r"\b(?:[A-Z][\w.&'-]*|\w*\d[\w.-]*)", (s or "").replace("’", "'")))))
+
+
+def versions(s):
+    """Model versions such as gpt-6.2 or 5.6. Two headlines naming different versions are about different things."""
+    return set(re.findall(r"\b\d{1,2}\.\d{1,2}\b", s or ""))
+
+
+def contains_quote(source, quote):
+    q, s = normal(quote), normal(source)
+    return len(q) >= 3 and any(s[i:i + len(q)] == q for i in range(len(s) - len(q) + 1))
+
+
+def host(url):
+    return (urlsplit(url).hostname or "").lower()
+
+
+def on_domain(url, domains):
+    h = host(url)
+    return any(h == d or h.endswith("." + d) for d in domains)
+
+
+def clean_url(url):
+    """Drop tracking parameters so that the same article is only counted once."""
+    p = urlsplit(html.unescape((url or "").strip()))
+    if p.scheme not in ("http", "https") or not p.hostname:
+        return ""
+    keep = "&".join(q for q in p.query.split("&") if q and not re.search(r"token|gift", q.split("=")[0] + q.split("=")[-1][:20], re.I) and not re.match(r"(utm_|at_|ref=|ref_|source=|cmp|ftag|smid|mod=|taid|accesstoken|sharetype|share|token|st=|reflink|unlocked_article_code|gift|syn-|srnd|itid|leadsource|segmentid|embedded-checkout)", q, re.I))
+    return urlunsplit(("https", p.netloc.lower(), p.path, keep, ""))
+
+
+X_LINK = re.compile(r"https?://(?:www\.|mobile\.)?(?:x|twitter)\.com/(\w{1,20})/status/(\d{5,25})", re.I)
+
+
+def x_post(text):
+    m = X_LINK.search(text or "")
+    return (m.group(1), f"https://x.com/{m.group(1)}/status/{m.group(2)}") if m else None
+
+
+class Index:
+    """Scores trusted headlines against a claim; rare shared words count for more."""
+
+    def __init__(self, docs):
+        self.docs = [(d, set(tokens(d["title"] + " " + d.get("snippet", "")))) for d in docs]
+        df = Counter(t for _, ts in self.docs for t in ts)
+        n = len(self.docs) + 1
+        self.idf = lambda t: math.log(1 + n / (1 + df.get(t, 0)))
+
+    def search(self, query, k=8, floor=0.22):
+        q = set(tokens(query))
+        total = sum(self.idf(t) for t in q) or 1
+        hits = []
+        for d, ts in self.docs:
+            shared = q & ts
+            if len(shared) >= 2:
+                s = sum(self.idf(t) for t in shared) / total
+                if s >= floor:
+                    hits.append((s, d))
+        hits.sort(key=lambda h: -h[0])
+        return [d for _, d in hits[:k]]

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Incident Desk</title>
+<meta name="description" content="AI hacks, records, new capabilities and statements, each checked against named sources.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="alternate" type="application/rss+xml" title="AI Incident Desk" href="feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%230a6b57'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,300..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6ecee;--ink:#10262e;--soft:#4a6069;--rule:#b9c7cc;--fill:#d6e0e3;--confirmed:#0a6b57;--official:#2a4fa8;--reported:#7a5200;--disputed:#ad1f2d;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#14262d;--ink:#e3ecee;--soft:#a1b4bb;--rule:#35505a;--fill:#1f363f;--confirmed:#5fcfb3;--official:#a3bcff;--reported:#e6b75c;--disputed:#ff98a0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;padding:clamp(1rem,3vw,2.5rem)}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--official);outline-offset:3px}
+.frame{max-width:74rem;margin:auto;display:grid;grid-template-columns:15rem minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem)}
+aside{position:sticky;top:clamp(1rem,3vw,2.5rem);align-self:start}
+h1{font-size:2.1rem;line-height:1;font-weight:800;font-stretch:80%;margin:0 0 .8rem;letter-spacing:-.01em}
+.fresh{margin:0 0 1.6rem;color:var(--soft);font-size:.92rem}
+.fresh.stale{color:var(--disputed);font-weight:600}
+.key{list-style:none;margin:0 0 1.6rem;padding:0}
+.key button{all:unset;cursor:pointer;display:grid;grid-template-columns:1fr auto;width:100%;padding:.5rem 0;border-top:1px solid var(--rule);font-stretch:88%;font-size:1.12rem;line-height:1.2}
+.key li:last-child button{border-bottom:1px solid var(--rule)}
+.key button:focus-visible{outline:3px solid var(--official)}
+.key small{grid-column:1/-1;font-weight:400;font-size:.82rem;font-stretch:100%;color:var(--soft);line-height:1.35;margin-top:.15rem}
+.key button[aria-pressed=false]{opacity:.45}
+.key .n{font-weight:400;font-variant-numeric:tabular-nums}
+label{display:block;font-size:.92rem;color:var(--soft)}
+select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:0;padding:.4rem;width:100%;margin-top:.25rem}
+.more{font-size:.92rem;color:var(--soft);margin-top:1.4rem}
+.more summary{cursor:pointer}
+.more ul{padding-left:1.1rem;margin:.5rem 0}
+.bad{color:var(--disputed)}
+.confirmed{--c:var(--confirmed);--w:800}.official{--c:var(--official);--w:600}.reported{--c:var(--reported);--w:400}.disputed{--c:var(--disputed);--w:400}
+.key .label{color:var(--c);font-weight:var(--w)}
+h2{font-size:1rem;font-weight:600;margin:0 0 .4rem;color:var(--soft)}
+section+section{margin-top:3rem}
+article{border-top:2px solid var(--ink);padding:1rem 0 1.7rem;scroll-margin-top:1rem}
+article:target{background:var(--fill);box-shadow:0 0 0 1rem var(--fill)}
+.meta{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;font-size:.92rem;color:var(--soft)}
+.meta b{color:var(--c);font-weight:700}
+h3{font-size:clamp(1.45rem,2.7vw,2.05rem);line-height:1.12;font-weight:var(--w);font-stretch:84%;margin:.35rem 0 .55rem;text-wrap:balance;max-width:26em;overflow-wrap:anywhere}
+.disputed h3{text-decoration:line-through;text-decoration-color:var(--c);text-decoration-thickness:2px}
+article p{max-width:42rem;margin:.4rem 0}
+.unknown{color:var(--soft)}
+.track{list-style:none;margin:1rem 0 0;padding:0;max-width:46rem}
+.track li{display:grid;grid-template-columns:5.6rem 1.1rem minmax(0,1fr);gap:.6rem;font-size:.95rem;position:relative;padding:.22rem 0}
+.track time{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+.track i{width:.8rem;height:.8rem;border-radius:50%;border:2px solid var(--soft);margin-top:.33rem;background:var(--bg);z-index:1;justify-self:center}
+.track li:not(:last-child)::after{content:"";position:absolute;left:calc(5.6rem + .6rem + .55rem - 1px);top:1.1rem;bottom:-.5rem;width:2px;background:var(--rule)}
+.track .supports i{background:var(--c);border-color:var(--c)}
+.track .derivative i{background:var(--bg);border-color:var(--c)}
+.track .contradicts i{background:var(--disputed);border-color:var(--disputed);border-radius:0;transform:rotate(45deg)}
+.track b{font-weight:650}
+.track span{overflow-wrap:anywhere}
+.google{font-size:.92rem;color:var(--soft)}
+.empty{font-size:1.3rem;max-width:30em;border-top:2px solid var(--ink);padding-top:1rem}
+@media (max-width:52rem){.frame{grid-template-columns:minmax(0,1fr)}aside{display:contents}.frame{display:flex;flex-direction:column;gap:0}main{order:2;width:100%;margin-top:2rem}.more{order:3;margin-top:2.5rem}.key small{display:none}.key button{padding:.6rem 0}.key{margin-bottom:1rem}.fresh{margin-bottom:1rem}.track li{grid-template-columns:4.4rem 1rem minmax(0,1fr);gap:.5rem}.track li:not(:last-child)::after{left:calc(4.4rem + .5rem + .5rem - 1px)}}
+</style>
+</head>
+<body>
+<div class="frame">
+<aside>
+<h1 id="title">AI Incident Desk</h1>
+<p class="fresh" id="fresh" role="status">Loading reports…</p>
+<ul class="key" id="key" aria-label="Show or hide by how well it is backed"></ul>
+<label>Kind of event<select id="cat"><option value="">All kinds</option><option value="security">Hacks and breaches</option><option value="record">Records broken</option><option value="capability">New capabilities</option><option value="incident">Failures and harm</option><option value="statement">Statements</option></select></label>
+<div class="more" id="more"></div>
+</aside>
+<main id="main"></main>
+</div>
+<noscript>This page needs JavaScript to show the reports. The same reports are in feed.xml.</noscript>
+<script>
+const KEY={confirmed:["Confirmed","Two separate trusted outlets, or one plus the company or speaker"],official:["Company or speaker only","They said it themselves; nobody has checked it"],reported:["One source","One trusted outlet, or several with the same owner or text"],disputed:["Disputed","A trusted source denies or contradicts it"]};
+const CAT={security:"Hack or breach",record:"Record",capability:"New capability",incident:"Failure or harm",statement:"Statement"};
+const $=id=>document.getElementById(id);
+const el=(tag,cls,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids.filter(k=>k!=null&&k!==""));return e};
+const link=(href,text)=>{const a=el("a","",text);if(/^https:\/\//.test(href))a.href=href;a.rel="noopener noreferrer";return a};
+const clock=t=>new Date(t*1000).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+const day=t=>new Date(t*1000).toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"});
+const ago=s=>s<90?"just now":s<5400?Math.round(s/60)+" minutes ago":s<129600?Math.round(s/3600)+" hours ago":Math.round(s/86400)+" days ago";
+const lag=s=>s<60?"first":s<5400?"+"+Math.round(s/60)+" min":s<129600?"+"+Math.round(s/3600)+" h":"+"+Math.round(s/86400)+" d";
+let data=null;const on=new Set(Object.keys(KEY));
+
+function step(cls,t,first,...body){return el("li",cls,el("time","",t?lag(t-first):""),el("i"),el("span","",...body))}
+function report(r){
+  const a=el("article",r.status);a.id=r.id;
+  a.append(el("div","meta",el("b","",KEY[r.status][0]),el("span","",CAT[r.category]||""),el("span","","Updated "+clock(r.updated))));
+  a.append(el("h3","",r.headline));
+  if(r.summary)a.append(el("p","",r.summary));
+  if(r.unknown)a.append(el("p","unknown","Still open: "+r.unknown));
+  const used=new Set(r.evidence.map(e=>e.url)),rows=[];
+  for(const l of r.leads)if(!used.has(l.url))rows.push([l.date,"lead",[l.gone?"Spotted on X, post since removed ":"Spotted: ",link(l.url,l.x?"@"+l.x+" on X":l.source),l.x&&l.source!=="X"?" via "+l.source:""]]);
+  for(const e of r.evidence){
+    const c=e.stance==="contradicts"?"contradicts":e.derivative?"derivative":"supports";
+    rows.push([e.date,c,[el("b","",e.publisher),{contradicts:" contradicts it: ",derivative:" relays another outlet: ",supports:" backs it: "}[c],link(e.url,e.title)]]);
+  }
+  rows.sort((x,y)=>(x[0]||9e12)-(y[0]||9e12));
+  const first=rows.length?rows[0][0]:0,ol=el("ol","track");
+  for(const[t,c,b]of rows)ol.append(step(c,t,first,...b));
+  a.append(ol);
+  a.append(el("p","google",link("https://news.google.com/search?q="+encodeURIComponent(r.search||r.headline),"Search Google News for this")));
+  return a;
+}
+function draw(){
+  const c=$("cat").value,m=$("main"),inCat=data.incidents.filter(r=>!c||r.category===c),show=inCat.filter(r=>on.has(r.status));
+  $("key").replaceChildren(...Object.entries(KEY).map(([k,[name,what]])=>{
+    const b=el("button",k,el("span","label",name),el("span","n",String(inCat.filter(r=>r.status===k).length)),el("small","",what));
+    b.type="button";b.setAttribute("aria-pressed",on.has(k));b.onclick=()=>{on.has(k)?on.delete(k):on.add(k);draw();$("key").querySelector("."+k).focus()};
+    return el("li","",b)}));
+  m.replaceChildren();
+  if(!show.length){m.append(el("p","empty",data.incidents.length?"No reports match these filters. Turn a level back on, or choose all kinds.":"Nothing has passed the checks yet. Reports appear here once a trusted source backs them."));return}
+  let last="",sec;
+  for(const r of show){const d=day(r.updated);if(d!==last){sec=el("section","",el("h2","",d));m.append(sec);last=d}sec.append(report(r))}
+}
+function side(){
+  const age=Date.now()/1000-data.generated,f=$("fresh"),bad=data.sources.filter(s=>!s.ok);
+  f.className="fresh"+(age>10800?" stale":"");
+  f.textContent="Last checked "+ago(age)+"."+(age>10800?" The desk may have stopped; newer events could be missing.":"")+(data.checking?" "+data.checking+(data.checking===1?" claim is":" claims are")+" waiting for a trusted source and not shown.":"");
+  const d=el("details","",el("summary","",data.sources.length-bad.length+" of "+data.sources.length+" sources working"));
+  d.append(el("ul","",...data.sources.map(s=>el("li",s.ok?"":"bad",s.name+(s.ok?"":" (not answering)")))));
+  const rss=el("a","","RSS feed");rss.href="feed.xml";
+  $("more").replaceChildren(el("p","","Bolder headlines are better backed. Reports are written automatically, so open the sources before relying on one."),
+    data.ai?"":el("p","bad","Running without AI: matching is by keyword only."),data.catching_up?el("p","","Free AI allowance used up for now; some leads are queued."):"",d,el("p","",rss));
+  $("title").textContent=document.title=data.title;
+}
+async function load(){
+  try{const r=await fetch("data/incidents.json?"+Date.now());if(!r.ok)throw 0;const fresh=await r.json();
+    const same=data&&data.generated===fresh.generated;data=fresh;side();if(!same)draw();
+    if(!load.done&&location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}load.done=true;
+  }catch{if(!data){$("fresh").textContent="No reports could be loaded. If the desk was just set up, wait for its first run to finish, then reload."}}
+}
+$("cat").onchange=()=>data&&draw();load();setInterval(load,300000);
+</script>
+</body>
+</html>
