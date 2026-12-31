@@ -318,6 +318,17 @@ class Desk:
         self.merge_twins()
         self.recheck()
         self.proofread()
+        self.admit_defeat()
+
+    def admit_defeat(self):
+        """A story without a good source is shown and labelled as such, so that a gap in the rules or the source list is
+        visible. Not if the search was cut short, a trusted source denies it, or the only post about it was removed."""
+        if self.catching_up:
+            return
+        for i in self.state["incidents"].values():
+            if i["status"] == verify.HELD and not i["evidence"] and not all(x.get("x_gone") for x in i["leads"]):
+                i["headline"] = clip(i["claim"], 200)
+                self.set_status(i, verify.UNVERIFIED)
 
     def merge_twins(self):
         """Two reports resting on the same articles are one story, whatever words the AI chose for each."""
@@ -355,7 +366,7 @@ class Desk:
                 self.settle(inc)
 
     def proofread(self):
-        todo = [i for i in self.state["incidents"].values() if i["status"] != verify.HELD and i["headline"]
+        todo = [i for i in self.state["incidents"].values() if i["status"] not in (verify.HELD, verify.UNVERIFIED) and i["headline"]
                 and self.now - i["created"] < 5 * 24 * H and i.get("proofed") != verify.proof_key(i)]
         for inc in todo:
             if verify.fix_counts(inc) | verify.fix_names(inc) | verify.keep_warning(inc):
@@ -376,6 +387,11 @@ class Desk:
 
     def settle(self, inc):
         status = verify.verdict(inc["evidence"], inc["category"])
+        if status == verify.HELD and inc["status"] == verify.UNVERIFIED and not inc["evidence"]:
+            return
+        self.set_status(inc, status)
+
+    def set_status(self, inc, status):
         if status != inc["status"]:
             self.changed = [i for i in self.changed if i["id"] != inc["id"]]
             inc["status"], inc["updated"] = status, self.now

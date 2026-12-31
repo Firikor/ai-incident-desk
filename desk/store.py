@@ -1,7 +1,7 @@
 """The database other tools read, such as a WhatsApp sender. One SQLite file with three tables.
 
 reports  the current version of every published report
-sources  what backs or contradicts each report
+sources  what backs or contradicts each report; stance 'unverified' marks where a claim without a good source was seen
 updates  messages ready to send, oldest first, for reports of at least send_min_importance (config.json). Rows are only ever added, so a sender just has to
          remember the last id it sent:  SELECT id, message FROM updates WHERE id > ? ORDER BY id
 """
@@ -24,7 +24,8 @@ CREATE TABLE IF NOT EXISTS updates (
   message TEXT NOT NULL, created TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS updates_by_report ON updates(report_id, id);
 """
-LEVEL = {"confirmed": "Confirmed", "official": "Straight from the source", "reported": "One source so far", "disputed": "Disputed"}
+LEVEL = {"confirmed": "Confirmed", "official": "Straight from the source", "reported": "One source so far", "disputed": "Disputed",
+         "unverified": "Automation failed to find a good source"}
 
 
 def iso(t):
@@ -39,6 +40,12 @@ def message(i, again, correction=False):
         if e["publisher"] not in seen:
             seen.add(e["publisher"])
             links.append(f"{e['publisher']}: {e['url']}")
+    if not i["evidence"]:
+        for x in i["leads"]:
+            where = "Seen on " + verify.seen_on(x)
+            if where not in seen and not x.get("x_gone"):
+                seen.add(where)
+                links.append(f"{where}: {x.get('x_url') or x['url']}")
     head = i["headline"].replace("*", "")
     parts = [f"*{head}*", ("Update: now " + LEVEL[i["status"]][0].lower() + LEVEL[i["status"]][1:]) if again else LEVEL[i["status"]]]
     if correction:
@@ -59,6 +66,12 @@ def save(path, incidents, changed, send_from=0, merged=(), corrected=()):
                 db.execute("INSERT INTO reports VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET status=excluded.status, headline=excluded.headline, "
                            "summary=excluded.summary, still_open=excluded.still_open, importance=excluded.importance, updated=excluded.updated",
                            (i["id"], i["category"], i["status"], i["headline"], i["summary"], i["unknown"], i["importance"], iso(i["created"]), iso(i["updated"])))
+                if i["status"] == verify.UNVERIFIED:
+                    for x in i["leads"]:
+                        db.execute("INSERT OR IGNORE INTO sources VALUES (?,?,?,?,?,?,?)",
+                                   (i["id"], verify.seen_on(x), "lead", "unverified", i["claim"], x.get("x_url") or x["url"], iso(x["date"])))
+                else:
+                    db.execute("DELETE FROM sources WHERE report_id=? AND stance='unverified'", (i["id"],))
                 for e in i["evidence"]:
                     db.execute("INSERT INTO sources VALUES (?,?,?,?,?,?,?) ON CONFLICT(report_id, url) DO UPDATE SET stance=excluded.stance",
                                (i["id"], e["publisher"], e["kind"], e["stance"], e["title"], e["url"], iso(e["date"])))

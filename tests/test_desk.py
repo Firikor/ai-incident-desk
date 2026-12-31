@@ -144,20 +144,34 @@ class DeskTest(unittest.TestCase):
         self.assertEqual(self.by(d, "Marlow")["status"], "reported", "two titles of one owner are one source")
         self.assertEqual(self.by(d, "Lumen")["status"], "confirmed", "company plus Bloomberg through Techmeme")
         self.assertEqual(self.by(d, "Orion")["status"], "official", "the speaker's own post backs his statement")
-        self.assertEqual(self.by(d, "Nimbus")["status"], "held", "an unknown account is never evidence")
+        self.assertEqual(self.by(d, "Nimbus")["status"], "unverified", "an unknown account is never evidence")
         self.assertTrue(self.by(d, "jailbroken")["leads"][0]["x_gone"])
 
-    def test_held_claims_are_not_published(self):
+    def test_claims_without_a_source_say_so(self):
         d = self.run_desk()
+        label = "Automation failed to find a good source"
         with tempfile.TemporaryDirectory() as t:
             publish.write(d, t)
-            text = self.read(t, "data/incidents.json")
-            self.assertNotIn("Nimbus", text)
-            self.assertNotIn("Volt", text)
-            self.assertEqual(json.loads(text)["checking"], 2)
-            feed = self.read(t, "feed.xml")
-            self.assertNotIn("Nimbus", feed)
-            self.assertEqual(len(ET.fromstring(feed).findall(".//item")), 4)
+            data = json.loads(self.read(t, "data/incidents.json"))
+            found = [i for i in data["incidents"] if i["status"] == "unverified"]
+            self.assertEqual([("Nimbus" in i["headline"], i["evidence"]) for i in found], [(True, [])])
+            self.assertNotIn("Zephyr", json.dumps(data["incidents"]), "its only post was removed")
+            self.assertEqual(data["checking"], 1)
+            items = ET.fromstring(self.read(t, "feed.xml")).findall(".//item")
+            self.assertEqual(sum(label in i.find("title").text for i in items), 1)
+            self.assertEqual(len(items), 5)
+
+    def test_no_failure_label_while_the_search_is_unfinished(self):
+        d = pipeline.Desk(CFG, {}, {}, now=NOW, log=quiet)
+        d.changed, d.catching_up = [], True
+        d.state["incidents"]["a"] = i = {"id": "a", "claim": "Volt hacked", "status": "held", "headline": "", "evidence": [], "leads": [{"id": "x"}], "history": [], "updated": 0}
+        d.admit_defeat()
+        self.assertEqual(i["status"], "held")
+        d.catching_up = False
+        d.admit_defeat()
+        self.assertEqual((i["status"], i["headline"]), ("unverified", "Volt hacked"))
+        d.settle(dict(i, category="security"))
+        self.assertEqual(i["status"], "unverified", "stays labelled until a source turns up")
 
     def test_held_claim_is_published_once_a_trusted_source_appears(self):
         d = self.run_desk()
@@ -174,7 +188,7 @@ class DeskTest(unittest.TestCase):
 
     def test_news_search_only_counts_trusted_sites(self):
         self.w.gdelt = [{"url": "https://bbc.co.uk.evil.example/x", "title": "Nimbus hacked, Nimbus model weights leaked by Volt group", "seendate": time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(NOW))}]
-        self.assertEqual(self.by(self.run_desk(), "Nimbus")["status"], "held")
+        self.assertEqual(self.by(self.run_desk(), "Nimbus")["status"], "unverified")
         self.w.gdelt[0]["url"] = "https://www.reuters.com/x"
         self.assertEqual(self.by(self.run_desk(), "Nimbus")["status"], "reported")
 
@@ -196,7 +210,7 @@ class DeskTest(unittest.TestCase):
     def test_works_without_ai(self):
         d = self.run_desk(env={})
         self.assertEqual(self.w.asked, [])
-        live = [i for i in d.state["incidents"].values() if i["status"] != "held"]
+        live = [i for i in d.state["incidents"].values() if i["status"] not in ("held", "unverified")]
         self.assertTrue(live)
         self.assertFalse(any("Nimbus" in i["claim"] for i in live))
 
@@ -332,19 +346,26 @@ class DeskTest(unittest.TestCase):
             d = self.run_desk()
             for _ in range(2):  # saving twice must not send twice
                 store.save(path, d.state["incidents"].values(), d.changed, 70)
-            self.assertEqual(len(read("SELECT * FROM reports")), 4)
+            self.assertEqual(len(read("SELECT * FROM reports")), 5)
             sent = read("SELECT id, message FROM updates ORDER BY id")
-            self.assertEqual(len(sent), 4)
-            self.assertNotIn("Nimbus", str(read("SELECT * FROM reports") + sent), "held claims stay out")
+            self.assertEqual(len(sent), 5)
+            rumour = next(m for _, m in sent if "Nimbus" in m)
+            self.assertIn("Automation failed to find a good source\nSeen on X (@randomguy): https://x.com/", rumour)
+            self.assertEqual(read("SELECT publisher, stance FROM sources WHERE kind='lead'"), [("X (@randomguy)", "unverified")])
             self.assertTrue(all(m.startswith("*") and "https://" in m and len(m) < 1500 for _, m in sent))
             self.w.pages["techcrunch.com"] = rss(("Bloomberg wrong, Example Labs denies Lumen model operates lab robots", "https://techcrunch.com/deny", 0, "", ""))
             d = self.run_desk(d.state, now=NOW + 1800)
             store.save(path, d.state["incidents"].values(), d.changed, 70)
             last = read("SELECT id, message FROM updates ORDER BY id DESC LIMIT 1")[0]
-            self.assertEqual(last[0], 5)
+            self.assertEqual(last[0], 6)
             self.assertIn("Update: now disputed", last[1])
             store.save(path, d.state["incidents"].values(), d.changed, 101)
-            self.assertEqual(len(read("SELECT * FROM updates")), 5)
+            self.assertEqual(len(read("SELECT * FROM updates")), 6)
+            self.w.pages["feeds.bbci.co.uk"] = rss(("Nimbus hacked and Nimbus model weights leaked by Volt group", "https://www.bbc.co.uk/news/9", 0, "", ""))
+            d = self.run_desk(d.state, now=NOW + 3600)
+            store.save(path, d.state["incidents"].values(), d.changed, 70)
+            self.assertIn("Update: now one source so far", read("SELECT message FROM updates ORDER BY id DESC LIMIT 1")[0][0])
+            self.assertEqual(read("SELECT * FROM sources WHERE kind='lead'"), [])
 
     def test_all_sources_down(self):
         self.w.pages = {}

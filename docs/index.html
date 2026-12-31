@@ -36,7 +36,7 @@ select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(-
 .more summary{cursor:pointer}
 .more ul{padding-left:1.1rem;margin:.5rem 0}
 .bad{color:var(--disputed)}
-.confirmed{--c:var(--confirmed);--w:800}.official{--c:var(--official);--w:600}.reported{--c:var(--reported);--w:400}.disputed{--c:var(--disputed);--w:400}
+.confirmed{--c:var(--confirmed);--w:800}.official{--c:var(--official);--w:600}.reported{--c:var(--reported);--w:400}.disputed{--c:var(--disputed);--w:400}.unverified{--c:var(--soft);--w:400}
 .key .label{color:var(--c);font-weight:var(--w)}
 h2{font-size:1rem;font-weight:600;margin:0 0 .4rem;color:var(--soft)}
 section+section{margin-top:3rem}
@@ -76,7 +76,7 @@ article p{max-width:42rem;margin:.4rem 0}
 </div>
 <noscript>This page needs JavaScript to show the reports. The same reports are in feed.xml.</noscript>
 <script>
-const KEY={confirmed:["Confirmed","Two separate trusted outlets, or one plus the company, speaker or regulator"],official:["Straight from the source","The company, person or regulator said it themselves; no outlet has backed it yet"],reported:["One source","One trusted outlet, or several with the same owner or text"],disputed:["Disputed","A trusted source denies or contradicts it"]};
+const KEY={confirmed:["Confirmed","Two separate trusted outlets, or one plus the company, speaker or regulator"],official:["Straight from the source","The company, person or regulator said it themselves; no outlet has backed it yet"],reported:["One source","One trusted outlet, or several with the same owner or text"],disputed:["Disputed","A trusted source denies or contradicts it"],unverified:["Automation failed to find a good source","Someone claims it and the desk could not back it up. It may be true, false or badly matched"]};
 const CAT={security:"Hack or breach",record:"Record",capability:"New capability",incident:"Failure or harm",statement:"Statement"};
 const $=id=>document.getElementById(id);
 const el=(tag,cls,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids.filter(k=>k!=null&&k!==""));return e};
@@ -114,14 +114,14 @@ function draw(){
     b.type="button";b.setAttribute("aria-pressed",on.has(k));b.onclick=()=>{on.has(k)?on.delete(k):on.add(k);draw();$("key").querySelector("."+k).focus()};
     return el("li","",b)}));
   m.replaceChildren();
-  if(!show.length){m.append(el("p","empty",data.incidents.length?"No reports match these filters. Turn a level back on, or choose all kinds.":"Nothing has passed the checks yet. Reports appear here once a trusted source backs them."));return}
+  if(!show.length){m.append(el("p","empty",data.incidents.length?"No reports match these filters. Turn a level back on, or choose all kinds.":"Nothing to report yet."));return}
   let last="",sec;
   for(const r of show){const d=day(r.updated);if(d!==last){sec=el("section","",el("h2","",d));m.append(sec);last=d}sec.append(report(r))}
 }
 function side(){
   const age=Date.now()/1000-data.generated,f=$("fresh"),bad=data.sources.filter(s=>!s.ok);
   f.className="fresh"+(age>86400?" stale":"");
-  f.textContent="Last checked "+ago(age)+"."+(age>86400?" The desk may have stopped; newer events could be missing.":"")+(data.checking?" "+data.checking+(data.checking===1?" claim is":" claims are")+" waiting for a trusted source and not shown.":"");
+  f.textContent="Last checked "+ago(age)+"."+(age>86400?" The desk may have stopped; newer events could be missing.":"")+(data.checking?" "+data.checking+(data.checking===1?" claim is":" claims are")+" not shown: still being checked, denied, or the post was removed.":"");
   const d=el("details","",el("summary","",data.sources.length-bad.length+" of "+data.sources.length+" sources working"));
   d.append(el("ul","",...data.sources.map(s=>el("li",s.ok?"":"bad",s.name+(s.ok?"":" (not answering)")))));
   const rss=el("a","","RSS feed");rss.href="feed.xml";

@@ -33,7 +33,7 @@ Every run saves `desk.db`, a SQLite file, to the `desk-state` branch. Download a
 | --- | --- |
 | `updates` | Messages ready to send, already in WhatsApp's format. Rows are only ever added |
 | `reports` | The current version of every published report |
-| `sources` | What backs or contradicts each report, with links |
+| `sources` | What backs or contradicts each report, with links. Stance `unverified` marks where a claim without a good source was seen |
 
 A sender needs one query. It remembers the last `id` it sent:
 
@@ -53,7 +53,8 @@ Only reports scoring at least `send_min_importance` (70 in `config.json`) become
 | Straight from the source | The company, person or regulator said it themselves and no outlet has backed it. An organisation's own website counts for stories about it |
 | One source | One trusted outlet, or several with the same owner or near-identical text |
 | Disputed | A trusted source denies or contradicts it |
-| Not shown | No trusted source yet. It is rechecked for 48 hours, then dropped |
+| Automation failed to find a good source | Someone claims it, but no trusted source was found. It may be true, false or badly matched. It is rechecked for 48 hours and moves up if a source appears |
+| Not shown | Only while the free AI allowance is used up, if a trusted source denies a claim nobody backs, or if the only post about it was removed |
 
 - The AI only judges whether an article matches a claim. Fixed rules in `desk/verify.py` set the level.
 - The AI must copy words from the source as proof. If those words are not really there, its answer is ignored.
