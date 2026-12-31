@@ -339,6 +339,24 @@ class GuardTest(unittest.TestCase):
         self.assertEqual([(d["publisher"], d["kind"]) for d in docs], [("Reuters", "news"), ("OpenAI", "company")])
         self.assertEqual(len(top), 4)
 
+    def check_one(self, title, claim, stance, own=False, quote=""):
+        d = collect.doc("https://www.bbc.co.uk/1", title, "", {"name": "BBC"}, "news", NOW)
+        i = dict(self.inc(), claim=claim, leads=[{"id": d["id"]}] if own else [])
+        fake = mock.Mock(enabled=True)
+        fake.ask.return_value = {"claims": [{"id": "a", "stances": [{"n": 1, "stance": stance, "quote": quote}]}]}
+        verify.judge(fake, [(i, [d])], ["BBC"])
+        return [e["stance"] for e in i["evidence"]]
+
+    def test_a_story_is_backed_by_its_own_article(self):
+        title, claim = "At a hearing, Acme's strategy chief pledged faster safety reports", "Acme's strategy chief pledged faster safety reports at a hearing"
+        self.assertEqual(self.check_one(title, claim, "unrelated", own=True), ["supports"])
+        self.assertEqual(self.check_one(title, claim, "unrelated"), [])
+
+    def test_no_dispute_without_a_denial(self):
+        self.assertEqual(self.check_one("Customers can now run our models", "Acme lets customers run models", "contradicts", quote="can now run our models"), [])
+        self.assertEqual(self.check_one("Acme denies customers can run its models", "Acme lets customers run models", "contradicts"), ["contradicts"])
+        self.assertEqual(self.check_one("The Acme claim was false, court finds", "Acme lets customers run models", "contradicts", quote="Acme claim was false"), ["contradicts"])
+
     def test_absences_are_dropped(self):
         i = {"headline": "Acme puts security first", "summary": "Acme said security comes first. She did not mention any law.", "evidence": []}
         verify.fix_counts(i)

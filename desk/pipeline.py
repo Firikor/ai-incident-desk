@@ -17,8 +17,13 @@ Keep an item only if it states a specific, recent, checkable EVENT about AI in o
 - "capability": a notable new model or a genuinely new ability (not a routine product tweak, price change or integration)
 - "security": a hack, breach, leak, exploit or attack on or by AI systems or AI companies
 - "incident": an AI system failing, causing harm, a major outage, or legal or regulatory action over it
-- "statement": a consequential on-the-record statement, admission, warning or resignation by a relevant leader, company or official
-Drop opinion, tutorials, memes, funding rounds, hiring, share prices, event adverts and vague rumours.
+- "statement": a consequential on-the-record warning, admission, commitment or resignation by a top AI leader, AI company or
+  senior official, about what AI can do, its safety, its security or its control
+Drop opinion, interviews, tutorials, memes, funding, deals, hiring, share prices, earnings, event adverts and vague rumours.
+Also drop chip sales, export controls, trade politics, company feuds and personal affairs, unless an AI system was hacked,
+failed, caused harm, or a top AI leader left because of them.
+One story gets ONE entry. If an item is a detail, quote, reaction, testimony, transcript or follow-up belonging to a story in
+"open" or earlier in this list, set "same_as" to that entry, even if it adds something new.
 For each kept item give:
 - "claim": one neutral sentence with who did what, including names and figures exactly as given. Add nothing.
 - "search": 2 to 4 distinctive plain words for finding other coverage, starting with the organisation or product name
@@ -136,7 +141,7 @@ class Desk:
                 made[n] = self.file(s, claim, it["category"], clip(it.get("search"), 80), importance, same)
 
     def triage_ai(self, batch):
-        opened = sorted(self.state["incidents"].values(), key=lambda i: -i["updated"])[:25]
+        opened = sorted(self.state["incidents"].values(), key=lambda i: -i["updated"])[:40]
         reply = self.llm.ask(TRIAGE, {
             "open": [{"id": i["id"], "claim": i["claim"]} for i in opened],
             "items": [{"n": n, "from": s["source"], "title": s["title"],
