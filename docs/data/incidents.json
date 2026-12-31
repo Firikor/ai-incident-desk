@@ -1,224 +1,772 @@
 {
  "title": "AI Incident Desk",
- "generated": 1798672494.9210153,
+ "generated": 1798678636.3190587,
  "ai": true,
  "catching_up": false,
- "checking": 1,
+ "checking": 7,
  "sources": [
   {
    "name": "404 Media",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Anthropic",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Ars Technica",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "BBC",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "BleepingComputer",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Bluesky: Ethan Mollick",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Bluesky: Gary Marcus",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Bluesky: Nathan Lambert",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Bluesky: Simon Willison",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "CNBC",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Courthouse News",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "CyberScoop",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Engadget",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "FBI",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "GDELT news search",
    "ok": false,
-   "last_ok": null
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Google",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Google DeepMind",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Hacker News: X posts",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Hacker News: top stories",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Krebs on Security",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Latent Space AI Twitter recap",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "METR",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "MIT Technology Review",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Microsoft",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "NVIDIA",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "New York Times",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "SecurityWeek",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "SiliconANGLE",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Simon Willison",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "TechCrunch",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Techmeme",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "The Decoder",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "The Guardian",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "The Hacker News",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "The Next Web",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "The Record",
    "ok": true,
-   "last_ok": 1798672494.9210153
-  },
-  {
-   "name": "The Register",
-   "ok": false,
-   "last_ok": null
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "The Verge",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Wired",
    "ok": true,
-   "last_ok": 1798672494.9210153
+   "last_ok": 1798678636.3190587
   },
   {
    "name": "Zvi (Substack)",
-   "ok": true,
+   "ok": false,
    "last_ok": 1798672494.9210153
   }
  ],
  "incidents": [
   {
+   "id": "0e2e06dc82",
+   "category": "security",
+   "status": "reported",
+   "headline": "Anthropic blocked attempted intrusion following Google hack",
+   "summary": "Anthropic detected and stopped hackers trying to breach its systems around the time of the Google attack. The company reported no evidence of data being stolen.",
+   "unknown": "Details of the attempted attacks remain unclear.",
+   "importance": 70,
+   "created": 1798672494.9210153,
+   "updated": 1798678636.3190587,
+   "history": [
+    {
+     "t": 1798672494.9210153,
+     "status": "confirmed"
+    },
+    {
+     "t": 1798678636.3190587,
+     "status": "reported"
+    }
+   ],
+   "search": "Anthropic hack attempt",
+   "leads": [
+    {
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/anthropic-hacking-attempts-google-gemini-theft-reuters",
+     "date": 1798671780.0
+    },
+    {
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/",
+     "date": 1798669499.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/anthropic-hacking-attempts-google-gemini-theft-reuters",
+     "title": "Hackers also tried to break into Anthropic and failed, Reuters reports",
+     "date": 1798671780.0,
+     "stance": "supports",
+     "derivative": true
+    },
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/",
+     "title": "Anthropic reportedly fends off intrusion attempts after Google model theft",
+     "date": 1798669499.0,
+     "stance": "supports",
+     "derivative": true
+    },
+    {
+     "publisher": "Reuters",
+     "kind": "news",
+     "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/",
+     "title": "Source: Anthropic detected and foiled attempts to break into its systems similar to those disclosed by Google, and has no indication that anything was stolen",
+     "date": 1798657500.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "37eccff671",
+   "category": "statement",
+   "status": "confirmed",
+   "headline": "SpaceX halted employee access to Anthropic models after a terms‑of‑service breach",
+   "summary": "SiliconANGLE and other outlets report that SpaceX employees were barred from using Anthropic’s AI models after the company discovered a breach of Anthropic’s terms of service. The suspension followed internal use of the models to train SpaceX’s Grok system.",
+   "unknown": "",
+   "importance": 60,
+   "created": 1798678636.3190587,
+   "updated": 1798678636.3190587,
+   "history": [
+    {
+     "t": 1798678636.3190587,
+     "status": "confirmed"
+    }
+   ],
+   "search": "SpaceX Anthropic suspended",
+   "leads": [
+    {
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/30/report-spacex-suspended-employees-access-to-anthropic-models-over-ai-distillation/",
+     "date": 1798673836.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/30/report-spacex-suspended-employees-access-to-anthropic-models-over-ai-distillation/",
+     "title": "Report: SpaceX suspended employees’ access to Anthropic models over AI distillation",
+     "date": 1798673836.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation",
+     "title": "Musk disputes report on SpaceX’s use of Claude to train Grok",
+     "date": 1798649257.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/",
+     "title": "Elon Musk's SpaceXSI reportedly trained Grok on Claude's answers",
+     "date": 1798652115.0,
+     "stance": "supports",
+     "derivative": true
+    }
+   ]
+  },
+  {
+   "id": "bb68225c98",
+   "category": "security",
+   "status": "reported",
+   "headline": "Barcelona court holds 21‑year‑old without bail for AI‑linked traffic hack",
+   "summary": "A court ordered the suspect to remain in custody after police said he used an AI hacking tool in the attack on Spain’s traffic authority. The Next Web reported the detention.",
+   "unknown": "",
+   "importance": 65,
+   "created": 1798678636.3190587,
+   "updated": 1798678636.3190587,
+   "history": [
+    {
+     "t": 1798678636.3190587,
+     "status": "reported"
+    }
+   ],
+   "search": "Spain traffic authority AI tool",
+   "leads": [
+    {
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/dgt-cyberattack-suspect-barcelona-ai-tool-guardia-civil",
+     "date": 1798672672.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/dgt-cyberattack-suspect-barcelona-ai-tool-guardia-civil",
+     "title": "Spain holds suspect over traffic authority hack linked to AI tool",
+     "date": 1798672672.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "26ec49759d",
+   "category": "incident",
+   "status": "confirmed",
+   "headline": "Anthropic apologizes and deletes data from hidden Claude device‑fingerprinting test",
+   "summary": "Anthropic confirmed it had a hidden module in Claude Desktop that collected device data from a minority of users and said it is removing the feature and deleting the gathered information. The company described the test as a fraud‑prevention measure.",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798678636.3190587,
+   "updated": 1798678636.3190587,
+   "history": [
+    {
+     "t": 1798678636.3190587,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Anthropic Claude device data apology",
+   "leads": [
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/",
+     "date": 1798552927.0
+    },
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/MarioNawfal/status/2137880057636913198",
+     "date": 1798545300.288,
+     "x": "MarioNawfal"
+    },
+    {
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan",
+     "date": 1798581423.0
+    },
+    {
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/",
+     "date": 1798555390.0
+    },
+    {
+     "source": "CyberScoop",
+     "url": "https://cyberscoop.com/anthropic-removes-system-fingerprinting-check-claude-apps-apology/",
+     "date": 1798565659.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/",
+     "title": "Anthropic apologizes for secretly collecting Claude users' device data and says it's deleting it",
+     "date": 1798552927.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "CyberScoop",
+     "kind": "news",
+     "url": "https://cyberscoop.com/anthropic-removes-system-fingerprinting-check-claude-apps-apology/",
+     "title": "Following outcry, Anthropic removes encrypted ‘fingerprinting’ feature for user devices",
+     "date": 1798565659.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "BleepingComputer",
+     "kind": "news",
+     "url": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/",
+     "title": "Hidden Claude Code data collector used on less than 10% of users",
+     "date": 1798555390.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/28/anthropic-removes-claude-desktop-module-that-collected-user-device-data/",
+     "title": "Anthropic removes Claude Desktop module that collected user device data",
+     "date": 1798499659.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Verge",
+     "kind": "news",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+     "title": "Anthropic removes Claude feature that silently scanned your devices",
+     "date": 1798542689.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Guardian",
+     "kind": "news",
+     "url": "https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan",
+     "title": "Anthropic turns off cybersecurity test after AI scanned users’ desktops",
+     "date": 1798581423.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "CNBC",
+     "kind": "news",
+     "url": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
+     "title": "Claude Desktop privacy backlash tests Anthropic’s safety pitch",
+     "date": 1798626669.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "CNBC",
+     "kind": "news",
+     "url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html",
+     "title": "Anthropic ends Claude data collection test from desktops after privacy backlash",
+     "date": 1798583098.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "aa9f7b6edb",
+   "category": "statement",
+   "status": "confirmed",
+   "headline": "Meta AI chief Alexandr Wang apologises for remarks about humans",
+   "summary": "Wang said he regretted describing humans as ‘stupid’ and warned AI could replace them. The Guardian and BBC reported his apology on Tuesday.",
+   "unknown": "",
+   "importance": 65,
+   "created": 1798678636.3190587,
+   "updated": 1798678636.3190587,
+   "history": [
+    {
+     "t": 1798678636.3190587,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Meta AI chief apologizes",
+   "leads": [
+    {
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/technology/2026/dec/30/meta-chief-apologizes-ai-comments",
+     "date": 1798660408.0
+    },
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/meta-ai-chief-alexandr-wang-says-his-remarks-about-humans-being-so-stupid-that-ai-will-replace-them-were-a-thought-experiment/",
+     "date": 1798623694.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Guardian",
+     "kind": "news",
+     "url": "https://www.theguardian.com/technology/2026/dec/30/meta-chief-apologizes-ai-comments",
+     "title": "Meta AI chief apologizes for saying AI is superior to ‘stupid’ humans, using slur",
+     "date": 1798660408.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "BBC",
+     "kind": "news",
+     "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo",
+     "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+     "date": 1798644739.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Verge",
+     "kind": "news",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+     "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+     "date": 1798584281.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/29/metas-ai-chief-alexandr-wang-said-humans-are-retards-and-predicted-theyll-soon-become-obsolete/",
+     "title": "Meta’s AI chief Alexandr Wang said humans are ‘retards’ and predicted they’ll soon become ‘obsolete’",
+     "date": 1798596806.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Engadget",
+     "kind": "news",
+     "url": "https://www.engadget.com/2359570/meta-ai-chief-says-humans-are-so-stupid-in-leaked-comments/",
+     "title": "Meta AI chief says 'humans are so stupid' in leaked comments",
+     "date": 1798584598.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "New York Times",
+     "kind": "news",
+     "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+     "title": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
+     "date": 1798583069.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "334462ee3c",
+   "category": "statement",
+   "status": "confirmed",
+   "headline": "Congress summons top AI CEOs to testify on Feb. 9",
+   "summary": "Multiple outlets report that Dario Amodei, Sam Altman, Elon Musk and other AI leaders were invited to appear before Congress on February 9 for an AI‑regulation hearing. The hearing is part of Democratic efforts to increase oversight of the industry.",
+   "unknown": "",
+   "importance": 80,
+   "created": 1798678636.3190587,
+   "updated": 1798678636.3190587,
+   "history": [
+    {
+     "t": 1798678636.3190587,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Congress AI CEOs testify",
+   "leads": [
+    {
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/",
+     "date": 1798596162.0
+    },
+    {
+     "source": "Engadget",
+     "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
+     "date": 1798568639.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/",
+     "title": "Congress calls on top tech CEOs to testify on AI regulation",
+     "date": 1798596162.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Engadget",
+     "kind": "news",
+     "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
+     "title": "Elon Musk, Mark Zuckerberg and Sam Altman will testify in Congress about AI safety",
+     "date": 1798568639.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Guardian",
+     "kind": "news",
+     "url": "https://www.theguardian.com/us-news/2026/dec/29/congressional-hearing-ai-musk-zuckerberg-altman-amodei",
+     "title": "Musk, Zuckerberg, Altman, Amodei to face US congressional hearing on AI",
+     "date": 1798567907.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "CNBC",
+     "kind": "news",
+     "url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
+     "title": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
+     "date": 1798581223.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "New York Times",
+     "kind": "news",
+     "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
+     "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
+     "date": 1798579886.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "0ddf9af83d",
+   "category": "capability",
+   "status": "reported",
+   "headline": "ByteDance launches SeedWorld programmable 4D world model",
+   "summary": "ByteDance introduced SeedWorld, a model that can generate interactive 4D worlds with physics, memory and sound. Users can control cameras, objects and events via mouse, keyboard or voice.",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798678636.3190587,
+   "updated": 1798678636.3190587,
+   "history": [
+    {
+     "t": 1798678636.3190587,
+     "status": "reported"
+    }
+   ],
+   "search": "ByteDance SeedWorld programmable world model",
+   "leads": [
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/",
+     "date": 1798641984.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/",
+     "title": "Bytedance launches SeedWorld, a \"programmable world model\" for creating interactive 4D worlds",
+     "date": 1798641984.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "b752b6a3d0",
+   "category": "security",
+   "status": "confirmed",
+   "headline": "Wyoming declares cyber emergency for fourth time in December",
+   "summary": "Wyoming announced a state of emergency after a series of cyberattacks in December, becoming the fourth state to do so that month. The attacks disrupted services and exposed personal data.",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798678636.3190587,
+   "updated": 1798678636.3190587,
+   "history": [
+    {
+     "t": 1798678636.3190587,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Wyoming cyber emergency December",
+   "leads": [
+    {
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
+     "date": 1798621401.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "SecurityWeek",
+     "kind": "news",
+     "url": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
+     "title": "Wyoming Becomes Fourth State to Declare Cyber Emergency in December",
+     "date": 1798621401.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "BleepingComputer",
+     "kind": "news",
+     "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
+     "title": "Wyoming declares state of emergency after flood of cyberattacks",
+     "date": 1798561963.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "1ee00bde59",
+   "category": "statement",
+   "status": "reported",
+   "headline": "Elon Musk says he disputed report on SpaceX using Claude",
+   "summary": "Musk publicly denied the claim that SpaceX used Anthropic’s Claude to train its Grok chatbot. The denial was reported by The Next Web.",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798678636.3190587,
+   "updated": 1798678636.3190587,
+   "history": [
+    {
+     "t": 1798678636.3190587,
+     "status": "reported"
+    }
+   ],
+   "search": "Musk disputes report SpaceX Claude Grok",
+   "leads": [
+    {
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation",
+     "date": 1798649257.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation",
+     "title": "Musk disputes report on SpaceX’s use of Claude to train Grok",
+     "date": 1798649257.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
    "id": "a45211184b",
    "category": "security",
    "status": "reported",
-   "headline": "FBI is investigating Google’s Gemini AI code breach",
-   "summary": "The FBI opened an investigation into the hack that stole Gemini model code. Google confirmed the breach and is cooperating with authorities.",
-   "unknown": "The outcome of the FBI investigation remains unknown.",
+   "headline": "Google’s Gemini AI code breach under FBI investigation",
+   "summary": "The Verge reports that the FBI is investigating the breach of Google’s Gemini AI code. Google confirmed that hackers stole code from two Gemini models.",
+   "unknown": "",
    "importance": 80,
    "created": 1798672494.9210153,
    "updated": 1798672494.9210153,
@@ -243,60 +791,6 @@
      "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
      "title": "Google’s Gemini AI code breach is being investigated by the FBI",
      "date": 1798640927.0,
-     "stance": "supports",
-     "derivative": false
-    }
-   ]
-  },
-  {
-   "id": "0e2e06dc82",
-   "category": "security",
-   "status": "confirmed",
-   "headline": "Anthropic blocked attempted intrusion following Google hack",
-   "summary": "Anthropic detected and stopped hackers trying to breach its systems around the time of the Google attack. The company reported no evidence of data being stolen.",
-   "unknown": "Details of the attempted attacks remain unclear.",
-   "importance": 70,
-   "created": 1798672494.9210153,
-   "updated": 1798672494.9210153,
-   "history": [
-    {
-     "t": 1798672494.9210153,
-     "status": "confirmed"
-    }
-   ],
-   "search": "Anthropic hack attempt",
-   "leads": [
-    {
-     "source": "The Next Web",
-     "url": "https://thenextweb.com/news/anthropic-hacking-attempts-google-gemini-theft-reuters",
-     "date": 1798671780.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "The Next Web",
-     "kind": "news",
-     "url": "https://thenextweb.com/news/anthropic-hacking-attempts-google-gemini-theft-reuters",
-     "title": "Hackers also tried to break into Anthropic and failed, Reuters reports",
-     "date": 1798671780.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "SiliconANGLE",
-     "kind": "news",
-     "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/",
-     "title": "Anthropic reportedly fends off intrusion attempts after Google model theft",
-     "date": 1798669499.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "Reuters",
-     "kind": "news",
-     "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/",
-     "title": "Source: Anthropic detected and foiled attempts to break into its systems similar to those disclosed by Google, and has no indication that anything was stolen",
-     "date": 1798657500.0,
      "stance": "supports",
      "derivative": false
     }
@@ -405,6 +899,11 @@
      "source": "BleepingComputer",
      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
      "date": 1798571852.0
+    },
+    {
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+     "date": 1798618962.0
     }
    ],
    "evidence": [
@@ -469,6 +968,33 @@
      "source": "The Decoder",
      "url": "https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/",
      "date": 1798625303.0
+    },
+    {
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+     "date": 1798556416.0
+    },
+    {
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/",
+     "date": 1798567108.0
+    },
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/zerohedge/status/2137917412791980382",
+     "date": 1798554206.451,
+     "x": "zerohedge"
+    },
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/synthwavedd/status/2137919339248472220",
+     "date": 1798554665.754,
+     "x": "synthwavedd"
+    },
+    {
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+     "date": 1798560708.0
     }
    ],
    "evidence": [
@@ -507,58 +1033,49 @@
      "date": 1798566611.0,
      "stance": "supports",
      "derivative": false
-    }
-   ]
-  },
-  {
-   "id": "3bcab8575e",
-   "category": "security",
-   "status": "confirmed",
-   "headline": "Anthropic blocked intrusion attempts similar to Google code theft",
-   "summary": "Anthropic reported detecting and stopping attempts to breach its systems that resembled the model‑code theft disclosed by Google. Reuters said no evidence of stolen data was found at Anthropic.",
-   "unknown": "Extent of the attempted attacks is not fully known.",
-   "importance": 70,
-   "created": 1798672494.9210153,
-   "updated": 1798672494.9210153,
-   "history": [
+    },
     {
-     "t": 1798672494.9210153,
-     "status": "confirmed"
-    }
-   ],
-   "search": "Anthropic intrusion attempt",
-   "leads": [
-    {
-     "source": "SiliconANGLE",
-     "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/",
-     "date": 1798669499.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "SiliconANGLE",
+     "publisher": "BleepingComputer",
      "kind": "news",
-     "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/",
-     "title": "Anthropic reportedly fends off intrusion attempts after Google model theft",
-     "date": 1798669499.0,
+     "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+     "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+     "date": 1798556416.0,
      "stance": "supports",
      "derivative": false
     },
     {
-     "publisher": "Reuters",
+     "publisher": "SecurityWeek",
      "kind": "news",
-     "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/",
-     "title": "Source: Anthropic detected and foiled attempts to break into its systems similar to those disclosed by Google, and has no indication that anything was stolen",
-     "date": 1798657500.0,
+     "url": "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/",
+     "title": "Google Working to Identify Hacker Who Stole Gemini AI Code",
+     "date": 1798567108.0,
      "stance": "supports",
      "derivative": false
     },
     {
-     "publisher": "The Next Web",
+     "publisher": "CNBC",
      "kind": "news",
-     "url": "https://thenextweb.com/news/anthropic-hacking-attempts-google-gemini-theft-reuters",
-     "title": "Hackers also tried to break into Anthropic and failed, Reuters reports",
-     "date": 1798671780.0,
+     "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+     "title": "Google says attacker stole code of Gemini AI models in cyber breach",
+     "date": 1798578526.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/",
+     "title": "Alphabet calls the Gemini code theft \"material\" but won't say whether model weights were stolen too",
+     "date": 1798625303.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "New York Times",
+     "kind": "news",
+     "url": "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html",
+     "title": "Google Says Attacker Stole Code From Two Gemini A.I. Models",
+     "date": 1798571820.0,
      "stance": "supports",
      "derivative": false
     }
@@ -571,7 +1088,7 @@
    "headline": "NSA flags cryptographic algorithms vulnerable to AI‑assisted attacks",
    "summary": "The NSA publicly listed algorithms it considers at risk from AI‑driven discoveries. It urged a quicker move to post‑quantum cryptography.",
    "unknown": "",
-   "importance": 60,
+   "importance": 75,
    "created": 1798672494.9210153,
    "updated": 1798672494.9210153,
    "history": [
@@ -586,6 +1103,11 @@
      "source": "Reuters via Techmeme",
      "url": "https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/",
      "date": 1798669800.0
+    },
+    {
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/nsa-encryption-list-ai-p-256-nist-2027",
+     "date": 1798672243.0
     }
    ],
    "evidence": [
@@ -604,6 +1126,33 @@
      "url": "https://thenextweb.com/news/nsa-encryption-list-ai-p-256-nist-2027",
      "title": "NSA names encryption at risk from AI, and much of the web relies on it",
      "date": 1798672243.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "BleepingComputer",
+     "kind": "news",
+     "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+     "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+     "date": 1798670848.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/",
+     "title": "US agencies name the cryptographic algorithms most at risk from AI lab discoveries",
+     "date": 1798673445.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Record",
+     "kind": "news",
+     "url": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades",
+     "title": "Intelligence and security agencies specify four cryptologic algorithms that need attention now",
+     "date": 1798668000.0,
      "stance": "supports",
      "derivative": false
     }
