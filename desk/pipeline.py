@@ -219,7 +219,7 @@ class Desk:
                     health.update(last_ok=self.now, error=None, count=len(hits))
                 except (HttpError, ValueError) as e:
                     health.update(error=clip(str(e), 160), count=0)
-                    hits = []
+                    hits, searches = [], 0  # refused once means refused for now
                 extra = []
                 for url, title, date in hits:
                     p, kind = self.c.publisher(url)
@@ -240,10 +240,43 @@ class Desk:
                 break
             for inc, _ in batch:
                 self.settle(inc)
+        self.merge_twins()
+        self.recheck()
+
+    def merge_twins(self):
+        """Two reports resting on the same articles are one story, whatever words the AI chose for each."""
+        incs = self.state["incidents"]
+        backing = lambda i: {e["url"] for e in i["evidence"] if e["stance"] == "supports"}
+        order = sorted(incs.values(), key=lambda i: i["created"])
+        for n, old in enumerate(order):
+            for new in order[n + 1:]:
+                if old["id"] not in incs or new["id"] not in incs or new["created"] - old["created"] > 5 * 24 * H:
+                    continue
+                a, b = backing(old), backing(new)
+                if len(a & b) < 2 or len(a & b) < 0.6 * min(len(a), len(b)):
+                    continue
+                for key, field in (("leads", "id"), ("evidence", "url")):
+                    have = {x[field] for x in old[key]}
+                    old[key] += [x for x in new[key] if x[field] not in have]
+                old["judged"] = list(dict.fromkeys(old["judged"] + new["judged"]))
+                old["importance"] = max(old["importance"], new["importance"])
+                del incs[new["id"]]
+                self.changed = [i for i in self.changed if i["id"] != new["id"]]
+                self.merged.append(new["id"])
+                self.log(f"   merged  {new['headline']}  ->  {old['headline']}")
+
+    def recheck(self):
+        """Applies the current rules to evidence gathered earlier, so that a stricter rule also corrects old reports."""
+        for inc in self.state["incidents"].values():
+            if self.now - inc["created"] < 5 * 24 * H and inc["evidence"]:
+                for e in inc["evidence"]:
+                    e["derivative"] = e["derivative"] or verify.is_derivative({**e, "snippet": ""}, self.names)
+                self.settle(inc)
 
     def settle(self, inc):
         status = verify.verdict(inc["evidence"], inc["category"])
         if status != inc["status"]:
+            self.changed = [i for i in self.changed if i["id"] != inc["id"]]
             inc["status"], inc["updated"] = status, self.now
             inc["history"].append({"t": self.now, "status": status})
             self.changed.append(inc)
@@ -265,7 +298,7 @@ class Desk:
             i["judged"] = [j for j in i["judged"] if j in ids or now - i["created"] < 4 * day]
 
     def run(self):
-        self.changed = []
+        self.changed, self.merged = [], []
         self.collect()
         self.weigh = Index(self.state["index"]).idf
         self.triage()
@@ -292,7 +325,7 @@ def main(root):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path + ".tmp", "w", encoding="utf-8") as f:
         json.dump(desk.state, f, ensure_ascii=False, separators=(",", ":"))
-    store.save(os.path.join(root, "data", "desk.db"), desk.state["incidents"].values(), desk.changed, cfg["site"]["send_min_importance"])
+    store.save(os.path.join(root, "data", "desk.db"), desk.state["incidents"].values(), desk.changed, cfg["site"]["send_min_importance"], desk.merged)
     os.replace(path + ".tmp", path)  # last, so that a failed save is repeated and no update is lost
     publish.notify(desk)
     working = sum(1 for h in desk.state["health"].values() if not h.get("error"))

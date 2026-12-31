@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS sources (
   report_id TEXT NOT NULL REFERENCES reports(id), publisher TEXT NOT NULL, kind TEXT NOT NULL, stance TEXT NOT NULL,
   title TEXT NOT NULL, url TEXT NOT NULL, published TEXT, PRIMARY KEY (report_id, url));
 CREATE TABLE IF NOT EXISTS updates (
-  id INTEGER PRIMARY KEY AUTOINCREMENT, report_id TEXT NOT NULL REFERENCES reports(id), status TEXT NOT NULL,
+  id INTEGER PRIMARY KEY AUTOINCREMENT, report_id TEXT NOT NULL, status TEXT NOT NULL,
   message TEXT NOT NULL, created TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS updates_by_report ON updates(report_id, id);
 """
@@ -46,7 +46,7 @@ def message(i, again):
     return "\n".join(parts + links[:3])
 
 
-def save(path, incidents, changed, send_from=0):
+def save(path, incidents, changed, send_from=0, merged=()):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     db = sqlite3.connect(path)
     try:
@@ -61,6 +61,9 @@ def save(path, incidents, changed, send_from=0):
                     db.execute("INSERT INTO sources VALUES (?,?,?,?,?,?,?) ON CONFLICT(report_id, url) DO UPDATE SET stance=excluded.stance",
                                (i["id"], e["publisher"], e["kind"], e["stance"], e["title"], e["url"], iso(e["date"])))
             ids = {i["id"] for i in live}
+            for gone in merged:
+                db.execute("DELETE FROM sources WHERE report_id=?", (gone,))
+                db.execute("DELETE FROM reports WHERE id=?", (gone,))
             for i in changed:
                 if i["id"] not in ids or i["importance"] < send_from:
                     continue

@@ -16,17 +16,27 @@ For supports and contradicts, copy 4 to 12 consecutive words exactly from that s
 Then, using ONLY the supporting sources and "known_support", write:
 - "headline": at most 14 words, plain and specific, no hype. Attribute it ("OpenAI says ...") if only a company says so.
 - "summary": two short sentences in your own words. No fact, name or figure that is not in those sources.
+  If the sources rest on unnamed people or on another outlet's report, say so ("Reuters reports ..."), and never write it as
+  the organisation's own statement.
 - "unknown": one short sentence on what is still not established, or "" if nothing stands out.
 Leave these three as "" if nothing supports the claim. Never use outside knowledge.
 Reply with JSON only: {"claims":[{"id":"...","stances":[{"n":1,"stance":"supports","quote":"..."}],"headline":"...","summary":"...","unknown":"..."}]}"""
 
 
+RELAY = re.compile(r"\b(reportedly|report(s)? (says?|claims?)|according to (a |the )?(new )?reports?|sources tell|media reports)\b", re.I)
+
+
 def is_derivative(d, publishers):
     """An article that only relays another outlet's story is not a second independent source."""
     text = d["title"] + " " + d.get("snippet", "")
+    if RELAY.search(d["title"]):
+        return True
     for name in publishers:
-        if name != d["publisher"] and re.search(
-                r"\b(according to|reported by|first reported by|citing|as reported in|report from|told)\s+(the\s+)?" + re.escape(name.removeprefix("The ")) + r"\b", text, re.I):
+        if name == d["publisher"]:
+            continue
+        n = r"(the\s+)?" + re.escape(name.removeprefix("The ")) + r"\b"
+        if re.search(r"\b(according to|reported by|citing|as reported in|report from|told|via)\s+" + n, text, re.I) \
+                or re.search(r"\b" + n + r"('s)?\s+(first\s+)?(reports?|reported|reporting|said|says)\b", text):
             return True
     return False
 

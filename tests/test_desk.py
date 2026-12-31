@@ -193,6 +193,24 @@ class DeskTest(unittest.TestCase):
         self.assertTrue(live)
         self.assertFalse(any("Nimbus" in i["claim"] for i in live))
 
+    def test_twins_merge_and_relayed_reports_do_not_confirm(self):
+        d = self.run_desk()
+        old = self.by(d, "Acme")
+        twin = json.loads(json.dumps(old)) | {"id": "twin", "created": old["created"] + 60, "claim": "Something Acme-like"}
+        d.state["incidents"]["twin"] = twin
+        for i in (old, twin):
+            i["evidence"][0]["title"] = "Acme reportedly hacked"
+        with tempfile.TemporaryDirectory() as t:
+            path = os.path.join(t, "desk.db")
+            store.save(path, d.state["incidents"].values(), [])
+            d = self.run_desk(d.state, now=NOW + 1800)
+            self.assertNotIn("twin", d.state["incidents"])
+            self.assertEqual(self.by(d, "Acme")["status"], "reported", "corrected from confirmed")
+            store.save(path, d.state["incidents"].values(), d.changed, 0, d.merged)
+            c = sqlite3.connect(path)
+            self.assertEqual(c.execute("SELECT count(*) FROM reports WHERE id='twin'").fetchone()[0], 0)
+            c.close()
+
     def test_database(self):
         with tempfile.TemporaryDirectory() as t:
             path = os.path.join(t, "desk.db")
@@ -270,6 +288,9 @@ class GuardTest(unittest.TestCase):
     def test_derivative(self):
         d = {"publisher": "The Verge", "title": "Acme was hacked, according to the Wall Street Journal", "snippet": ""}
         self.assertTrue(verify.is_derivative(d, ["Wall Street Journal", "The Verge"]))
+        for title, want in (("Hackers also tried to break into Acme and failed, Reuters reports", True), ("Acme reportedly fends off intrusion", True),
+                            ("Acme was hacked, company says in filing", False), ("Reuters sued by Acme", False)):
+            self.assertEqual(verify.is_derivative({"publisher": "TNW", "title": title, "snippet": ""}, ["Reuters"]), want, title)
 
     def test_hacker_news(self):
         def fake(url, **k):
