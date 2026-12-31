@@ -58,9 +58,11 @@ class Desk:
         window = int(self.env.get("LOOK_BACK_HOURS") or 0) or usual
         new = 0
         for s in leads:
-            if s["id"] in self.state["seen"] and not s.get("pasted"):
+            # Official AI warnings are ticked off separately, so one that was ever skipped by mistake gets a second look.
+            key = ("official " if self.official(s) else "") + s["id"]
+            if key in self.state["seen"] and not s.get("pasted"):
                 continue
-            self.state["seen"][s["id"]] = self.now
+            self.state["seen"][s["id"]] = self.state["seen"][key] = self.now
             if self.now - s["date"] > window * H:
                 continue
             s["score"] = self.score(s)
@@ -76,6 +78,10 @@ class Desk:
             if d["id"] not in have:
                 have.add(d["id"])
                 self.state["index"].append(d)
+
+    @staticmethod
+    def official(s):
+        return s["kind"] == "authority" and bool(AI_TERMS.search(s["title"]) and OFFICIAL_ACTION.search(s["title"]))
 
     def score(self, s):
         text = s["title"] + " " + s["text"]
@@ -148,7 +154,7 @@ class Desk:
         """The AI may word and rank an official AI warning, but it cannot throw one away."""
         kept = {i.get("n"): i for i in items if i.get("keep") is not False}
         for n, s in enumerate(batch, 1):
-            if s["kind"] != "authority" or not AI_TERMS.search(s["title"]) or not OFFICIAL_ACTION.search(s["title"]):
+            if not self.official(s):
                 continue
             i = kept.get(n)
             if not i:
@@ -383,6 +389,8 @@ def main(root):
     for n, h in desk.state["health"].items():
         if h.get("error"):
             print(f"  not working: {n}: {h['error']}")
+        if h.get("undated"):
+            print(f"  no readable date: {n}: {h['undated']} of {h['count']} items")
     for n, e in desk.llm.errors.items():
         print(f"  AI: {n}: {e}")
     if working == 0:

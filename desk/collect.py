@@ -20,18 +20,45 @@ def sid(url):
     return hashlib.sha1(url.encode()).hexdigest()[:14]
 
 
+MONTHS = {m: n for n, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
+
+
 def when(s):
+    """Reads the date formats that feeds really use, not only the ones the standards allow. None if there is no date."""
+    s = re.sub(r"\s+", " ", s or "").strip()
     if not s:
         return None
-    s = s.strip()
-    try:
-        d = parsedate_to_datetime(s)
-    except (ValueError, TypeError, IndexError):
+    standard = re.match(r"([A-Za-z]{3,9},? )?\d{1,2} [A-Za-z]{3} \d{2,4} \d", s)  # the mail parser guesses wrongly at anything else
+    for read in ([parsedate_to_datetime] if standard else []) + [lambda x: datetime.fromisoformat(x.replace("Z", "+00:00"))]:
         try:
-            d = datetime.fromisoformat(s.replace("Z", "+00:00"))
-        except ValueError:
-            return None
-    return (d if d.tzinfo else d.replace(tzinfo=timezone.utc)).timestamp()
+            d = read(s)
+            return (d if d.tzinfo else d.replace(tzinfo=timezone.utc)).timestamp()
+        except (ValueError, TypeError, IndexError):
+            continue
+    m = re.search(r"\b(\d{1,2})(?:st|nd|rd|th)? ([A-Za-z]{3})[a-z]*\.?,? (20\d\d)", s)
+    day, month, year = m.groups() if m else (None, None, None)
+    if not m:
+        m = re.search(r"\b([A-Za-z]{3})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?,? (20\d\d)", s)
+        month, day, year = m.groups() if m else (None, None, None)
+    if not m:
+        m = re.search(r"\b(20\d\d)-(\d\d)-(\d\d)", s)
+        year, month, day = m.groups() if m else (None, None, None)
+    if not m:
+        m = re.search(r"\b(\d{1,2})/(\d{1,2})/(20\d\d)", s)
+        if m and int(m.group(2)) > 12:
+            month, day, year = m.groups()  # American order
+        elif m:
+            day, month, year = m.groups()
+    if not m:
+        return None
+    clock = re.search(r"\b(\d{1,2}):(\d\d)", s)
+    pm = re.search(r"\bp\.?m\b", s, re.I)
+    try:
+        month = int(month) if month.isdigit() else MONTHS[month.lower()]
+        h, mi = (int(clock.group(1)), int(clock.group(2))) if clock else (0, 0)
+        return datetime(int(year), month, int(day), h + 12 if pm and h < 12 else h, mi, tzinfo=timezone.utc).timestamp()
+    except (ValueError, KeyError):
+        return None
 
 
 def parse_feed(raw):
@@ -272,6 +299,7 @@ class Collector:
             for name, (ls, ds), err in pool.map(do, jobs):
                 h = health.setdefault(name, {"last_ok": None})
                 h["error"], h["count"] = err, len(ls)
+                h["undated"] = sum(s["date"] is None for s in ls)
                 if not err:
                     h["last_ok"] = self.now
                     # Undated items cannot be told apart from old ones, so the first visit only takes note of them.

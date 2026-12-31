@@ -229,6 +229,14 @@ class DeskTest(unittest.TestCase):
             i = self.by(d, "AI agents invest")
         self.assertEqual((i["status"], i["importance"], i["evidence"][0]["publisher"]), ("official", 75, "UK FCA"))
         self.assertFalse([i for i in d.state["incidents"].values() if "broker" in i["claim"]])
+        # Once ticked off as seen by mistake, it still gets a second look, but only one.
+        lost = pipeline.Desk(CFG, {}, {}, log=quiet).state
+        lost["seen"] = {collect.sid("https://www.fca.org.uk/news/press-releases/x"): NOW}
+        env = {"GROQ_API_KEY": "k", "LOOK_BACK_HOURS": "96"}
+        with mock.patch.dict(self.w.TOPICS, {"no-such-topic": ("statement", title, "")}):
+            d = self.run_desk(lost, env)
+            self.by(d, "AI agents invest")
+            self.assertEqual(self.run_desk(d.state, env, NOW + 60).changed, [])
 
     def test_correction_is_sent_once(self):
         with tempfile.TemporaryDirectory() as t:
@@ -407,6 +415,14 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(clean_url("https://www.ft.com/a?accessToken=z&sharetype=gift&token=q&id=7"), "https://www.ft.com/a?id=7")
         self.assertEqual(clean_url("https://www.theverge.com/a?view_token=eyJ.x"), "https://www.theverge.com/a")
         self.assertTrue(contains_quote("OpenAI’s model, Lumen, was hacked", "openai's model Lumen was"))
+
+    def test_dates_as_sites_really_write_them(self):
+        want = collect.when("2026-12-29T10:00:00Z")
+        for t in ("Tuesday, December 29, 2026 - 10:00", "Tue, 29 Dec 2026 10:00:00 GMT", "29 December 2026 10:00", "Dec. 29th, 2026, 10:00 a.m.", "29/12/2026 10:00", "12/29/2026 10:00"):
+            self.assertEqual(collect.when(t), want, t)
+        self.assertEqual(collect.when("December 29, 2026 1:30 p.m."), want + 3.5 * 3600)
+        for t in ("", None, "yesterday", "Foo 31, 2026", "31/02/2026"):
+            self.assertIsNone(collect.when(t), t)
 
     def test_damaged_feed_is_salvaged(self):
         self.assertEqual(len(collect.parse_feed(rss(("Good", "https://a.example/1", 1, "", ""), ("Bad & broken", "https://a.example/2", 1, "", "")))), 1)
