@@ -68,3 +68,12 @@ What this does and does not show:
 | 50 | 12-27 | OpenAI claims proof of the Birch and Swinnerton-Dyer conjecture | no | no | Covered by outlets the replay did not read. First claimed 19 December; the proof still needs expert review |
 | 51 | 12-28 | Mistral says intruder accessed Vibe sandboxes | yes | yes |  |
 | 52 | 12-29 | Alphabet discloses theft of Gemini model code | yes | yes |  |
+
+# Second test, 31 December 2026: the real free AI
+
+| Test | Caught | Notes |
+| --- | --- | --- |
+| Live desk, 29 to 31 December | 12 of 18 | Events from independent roundups. At least two of the six misses were older than the desk's first run or not new |
+| Replay of 13 events (5 to 7 October, 1 to 5 December) with Groq | 7 of 13 | Checked by hand. The free allowance ran out during 7 October, when two of the missed events happened |
+
+The replay found three faults, since fixed: stories dropped although their own article came from a trusted outlet, "Disputed" labels where nobody had denied anything, and one hearing filed as many reports. Two more of the 13 events should now get through, but that has not been measured with the AI.
