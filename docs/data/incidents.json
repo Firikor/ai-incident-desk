@@ -1,6 +1,6 @@
 {
  "title": "AI Incident Desk",
- "generated": 1798679562.8305235,
+ "generated": 1798681778.0608802,
  "ai": true,
  "catching_up": false,
  "checking": 4,
@@ -8,72 +8,72 @@
   {
    "name": "404 Media",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "Anthropic",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "Ars Technica",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "BBC",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "BleepingComputer",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "Bluesky: Ethan Mollick",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "Bluesky: Gary Marcus",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "Bluesky: Nathan Lambert",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "Bluesky: Simon Willison",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "CNBC",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "Courthouse News",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "CyberScoop",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "Engadget",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "FBI",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "GDELT news search",
@@ -83,130 +83,166 @@
   {
    "name": "Google",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "Google DeepMind",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "Hacker News: X posts",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "Hacker News: top stories",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "Krebs on Security",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "Latent Space AI Twitter recap",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "METR",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "MIT Technology Review",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "Microsoft",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "NVIDIA",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "New York Times",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "SecurityWeek",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "SiliconANGLE",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "Simon Willison",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "TechCrunch",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "Techmeme",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "The Decoder",
-   "ok": false,
-   "last_ok": 1798679423.4837947
+   "ok": true,
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "The Guardian",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "The Hacker News",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "The Next Web",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "The Record",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "The Verge",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "Wired",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   },
   {
    "name": "Zvi (Substack)",
    "ok": true,
-   "last_ok": 1798679562.8305235
+   "last_ok": 1798681778.0608802
   }
  ],
  "incidents": [
+  {
+   "id": "042a1aedc2",
+   "category": "security",
+   "status": "reported",
+   "headline": "AI-assisted hackers abused HaloPSA ticket API before Halo2Shell disclosure",
+   "summary": "The Hacker News reports that an AI‑assisted operation exploited HaloPSA’s anonymous ticket‑creation feature. This occurred 24 days before the Halo2Shell details were made public.",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798681778.0608802,
+   "updated": 1798681778.0608802,
+   "history": [
+    {
+     "t": 1798681778.0608802,
+     "status": "reported"
+    }
+   ],
+   "search": "HaloPSA AI-assisted hack",
+   "leads": [
+    {
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+     "date": 1798679653.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Hacker News",
+     "kind": "news",
+     "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+     "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
+     "date": 1798679653.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
   {
    "id": "a45211184b",
    "category": "security",
@@ -341,42 +377,6 @@
      "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
      "title": "Wyoming declares state of emergency after flood of cyberattacks",
      "date": 1798561963.0,
-     "stance": "supports",
-     "derivative": false
-    }
-   ]
-  },
-  {
-   "id": "6489a1334b",
-   "category": "capability",
-   "status": "reported",
-   "headline": "Alibaba releases Qwen-Image-3.5 model preserving details across edits",
-   "summary": "Alibaba announced the Qwen‑Image‑3.5 model, which keeps image details through many edits and can output transparent backgrounds. The company said the model can combine up to ten reference images.",
-   "unknown": "",
-   "importance": 55,
-   "created": 1798678636.3190587,
-   "updated": 1798679423.4837947,
-   "history": [
-    {
-     "t": 1798679423.4837947,
-     "status": "reported"
-    }
-   ],
-   "search": "Alibaba Qwen-Image-3.5",
-   "leads": [
-    {
-     "source": "The Decoder",
-     "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
-     "date": 1798637214.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "The Decoder",
-     "kind": "news",
-     "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
-     "title": "Alibaba says Qwen-Image-3.5 can preserve image details through hundreds of edits",
-     "date": 1798637214.0,
      "stance": "supports",
      "derivative": false
     }
@@ -927,6 +927,11 @@
      "source": "Qwen via Techmeme",
      "url": "https://qwen.ai/blog?id=qwen-image-3.5",
      "date": 1798634101.0
+    },
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+     "date": 1798637214.0
     }
    ],
    "evidence": [
