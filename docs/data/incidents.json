@@ -1,6 +1,6 @@
 {
  "title": "AI Incident Desk",
- "generated": 1798745767.8444068,
+ "generated": 1798748535.322294,
  "ai": true,
  "catching_up": false,
  "checking": 5,
@@ -8,302 +8,302 @@
   {
    "name": "404 Media",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Al Jazeera",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Anthropic",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Ars Technica",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "BBC",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "BBC (2)",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Bank of England",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "BleepingComputer",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Bluesky: Ethan Mollick",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Bluesky: Gary Marcus",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Bluesky: Nathan Lambert",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Bluesky: Simon Willison",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "CNBC",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "City AM",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Courthouse News",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "CyberScoop",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "EU data protection board",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Engadget",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "European Commission",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "European Commission (2)",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "FBI",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "FBI (2)",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Google",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Google DeepMind",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Hacker News: X posts",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Hacker News: top stories",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Krebs on Security",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Latent Space AI Twitter recap",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "METR",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "MIT Technology Review",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Microsoft",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "NIST",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "NVIDIA",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "New York Times",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "SecurityWeek",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "SiliconANGLE",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Simon Willison",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Sky News",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Sky News (2)",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "TechCrunch",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Techmeme",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
-   "name": "Techmeme front page",
-   "ok": false,
-   "last_ok": null
+   "name": "Techmeme full list",
+   "ok": true,
+   "last_ok": 1798748535.322294
   },
   {
    "name": "The Decoder",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "The Guardian",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "The Hacker News",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "The Next Web",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "The Record",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "The Verge",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "UK FCA",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "UK NCSC",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "UK government",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "UK government (2)",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "UK government (3)",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "US CISA",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "US CISA (2)",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "US FDA",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "US FTC",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "US SEC",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Wired",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798748535.322294
   },
   {
    "name": "Zvi (Substack)",
@@ -312,6 +312,120 @@
   }
  ],
  "incidents": [
+  {
+   "id": "aa9f7b6edb",
+   "category": "statement",
+   "status": "confirmed",
+   "headline": "Meta AI chief Alexandr Wang apologizes for calling humans ‘stupid’",
+   "summary": "Wang apologized for using a slur and saying AI could make humans obsolete. He told staff he does not view people as replaceable.",
+   "unknown": "",
+   "importance": 65,
+   "created": 1798678636.3190587,
+   "updated": 1798748535.322294,
+   "history": [
+    {
+     "t": 1798678636.3190587,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Meta AI chief apologizes",
+   "leads": [
+    {
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/technology/2026/dec/30/meta-chief-apologizes-ai-comments",
+     "date": 1798660408.0
+    },
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/meta-ai-chief-alexandr-wang-says-his-remarks-about-humans-being-so-stupid-that-ai-will-replace-them-were-a-thought-experiment/",
+     "date": 1798623694.0
+    },
+    {
+     "source": "New York Times",
+     "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+     "date": 1798583069.0
+    },
+    {
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/29/metas-ai-chief-alexandr-wang-said-humans-are-retards-and-predicted-theyll-soon-become-obsolete/",
+     "date": 1798596806.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Guardian",
+     "kind": "news",
+     "url": "https://www.theguardian.com/technology/2026/dec/30/meta-chief-apologizes-ai-comments",
+     "title": "Meta AI chief apologizes for saying AI is superior to ‘stupid’ humans, using slur",
+     "date": 1798660408.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "BBC",
+     "kind": "news",
+     "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo",
+     "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+     "date": 1798644739.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Verge",
+     "kind": "news",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+     "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+     "date": 1798584281.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/29/metas-ai-chief-alexandr-wang-said-humans-are-retards-and-predicted-theyll-soon-become-obsolete/",
+     "title": "Meta’s AI chief Alexandr Wang said humans are ‘retards’ and predicted they’ll soon become ‘obsolete’",
+     "date": 1798596806.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Engadget",
+     "kind": "news",
+     "url": "https://www.engadget.com/2359570/meta-ai-chief-says-humans-are-so-stupid-in-leaked-comments/",
+     "title": "Meta AI chief says 'humans are so stupid' in leaked comments",
+     "date": 1798584598.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "New York Times",
+     "kind": "news",
+     "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+     "title": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
+     "date": 1798583069.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/meta-ai-chief-alexandr-wang-says-his-remarks-about-humans-being-so-stupid-that-ai-will-replace-them-were-a-thought-experiment/",
+     "title": "Meta AI chief Alexandr Wang says his remarks about humans being \"so stupid\" that AI will replace them were a thought experiment",
+     "date": 1798623694.0,
+     "stance": "supports",
+     "derivative": true
+    },
+    {
+     "publisher": "The Information",
+     "kind": "news",
+     "url": "https://www.theinformation.com/briefings/exclusive-meta-ai-chief-apologizes-employees-leaked-remarks",
+     "title": "Sources: Alexandr Wang apologized to Meta staff, saying he doesn't believe humans are “stupid or replaceable” and he will be “more thoughtful” in the future",
+     "date": 1798746301.0,
+     "stance": "supports",
+     "derivative": true
+    }
+   ]
+  },
   {
    "id": "fe74f4a2b0",
    "category": "security",
@@ -449,8 +563,8 @@
    "id": "22404bdc97",
    "category": "security",
    "status": "confirmed",
-   "headline": "AI agents uncover 26‑year‑old glibc flaw giving users root access",
-   "summary": "The Next Web reports AI agents discovered a decades‑old glibc vulnerability that lets any user gain full system control without a password. BleepingComputer notes the flaw affects default installations of major Linux distributions.",
+   "headline": "AI agents find 26‑year‑old Linux glibc flaw giving users full control",
+   "summary": "Researchers reported a 26‑year‑old bug in the GNU C Library that lets any local user obtain root privileges on most Linux distributions. The flaw can be triggered through standard set‑uid programs such as su.",
    "unknown": "",
    "importance": 70,
    "created": 1798738128.4419665,
@@ -490,6 +604,15 @@
      "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
      "title": "26-year-old Linux glibc flaw gives hackers root on most distros",
      "date": 1798635112.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/29/26-year-old-gnu-c-library-bug-can-give-local-users-root-on-most-major-linux-distributions/",
+     "title": "26-year-old GNU C Library bug can give local users root on most major Linux distributions",
+     "date": 1798583287.0,
      "stance": "supports",
      "derivative": false
     }
@@ -1473,6 +1596,11 @@
      "source": "The Hacker News",
      "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
      "date": 1798560705.0
+    },
+    {
+     "source": "Techmeme",
+     "url": "https://cyberinsider.com/anthropic-removes-claude-desktop-device-fingerprinting/",
+     "date": 1798561500.0
     }
    ],
    "evidence": [
@@ -1565,111 +1693,6 @@
      "date": 1798449883.0,
      "stance": "supports",
      "derivative": false
-    }
-   ]
-  },
-  {
-   "id": "aa9f7b6edb",
-   "category": "statement",
-   "status": "confirmed",
-   "headline": "Meta AI chief Alexandr Wang apologises for remarks about humans",
-   "summary": "Wang said he regretted describing humans as ‘stupid’ and warned AI could replace them. The Guardian and BBC reported his apology on Tuesday.",
-   "unknown": "",
-   "importance": 65,
-   "created": 1798678636.3190587,
-   "updated": 1798678636.3190587,
-   "history": [
-    {
-     "t": 1798678636.3190587,
-     "status": "confirmed"
-    }
-   ],
-   "search": "Meta AI chief apologizes",
-   "leads": [
-    {
-     "source": "The Guardian",
-     "url": "https://www.theguardian.com/technology/2026/dec/30/meta-chief-apologizes-ai-comments",
-     "date": 1798660408.0
-    },
-    {
-     "source": "The Decoder",
-     "url": "https://the-decoder.com/meta-ai-chief-alexandr-wang-says-his-remarks-about-humans-being-so-stupid-that-ai-will-replace-them-were-a-thought-experiment/",
-     "date": 1798623694.0
-    },
-    {
-     "source": "New York Times",
-     "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
-     "date": 1798583069.0
-    },
-    {
-     "source": "SiliconANGLE",
-     "url": "https://siliconangle.com/2026/12/29/metas-ai-chief-alexandr-wang-said-humans-are-retards-and-predicted-theyll-soon-become-obsolete/",
-     "date": 1798596806.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "The Guardian",
-     "kind": "news",
-     "url": "https://www.theguardian.com/technology/2026/dec/30/meta-chief-apologizes-ai-comments",
-     "title": "Meta AI chief apologizes for saying AI is superior to ‘stupid’ humans, using slur",
-     "date": 1798660408.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "BBC",
-     "kind": "news",
-     "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo",
-     "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
-     "date": 1798644739.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "The Verge",
-     "kind": "news",
-     "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
-     "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
-     "date": 1798584281.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "SiliconANGLE",
-     "kind": "news",
-     "url": "https://siliconangle.com/2026/12/29/metas-ai-chief-alexandr-wang-said-humans-are-retards-and-predicted-theyll-soon-become-obsolete/",
-     "title": "Meta’s AI chief Alexandr Wang said humans are ‘retards’ and predicted they’ll soon become ‘obsolete’",
-     "date": 1798596806.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "Engadget",
-     "kind": "news",
-     "url": "https://www.engadget.com/2359570/meta-ai-chief-says-humans-are-so-stupid-in-leaked-comments/",
-     "title": "Meta AI chief says 'humans are so stupid' in leaked comments",
-     "date": 1798584598.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "New York Times",
-     "kind": "news",
-     "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
-     "title": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
-     "date": 1798583069.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "The Decoder",
-     "kind": "news",
-     "url": "https://the-decoder.com/meta-ai-chief-alexandr-wang-says-his-remarks-about-humans-being-so-stupid-that-ai-will-replace-them-were-a-thought-experiment/",
-     "title": "Meta AI chief Alexandr Wang says his remarks about humans being \"so stupid\" that AI will replace them were a thought experiment",
-     "date": 1798623694.0,
-     "stance": "supports",
-     "derivative": true
     }
    ]
   },
