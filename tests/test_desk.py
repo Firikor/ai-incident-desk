@@ -217,6 +217,19 @@ class DeskTest(unittest.TestCase):
             self.assertEqual(c.execute("SELECT count(*) FROM reports WHERE id='twin'").fetchone()[0], 0)
             c.close()
 
+    def test_official_warning_cannot_be_dropped(self):
+        title = "FCA urges consumers to stay in control, as 1 in 8 comfortable letting AI agents invest on their behalf"
+        self.w.pages["www.fca.org.uk"] = rss((title, "https://www.fca.org.uk/news/press-releases/x", 60, "Never share your bank login with an AI agent.", ""),
+                                             ("FCA fines a broker", "https://www.fca.org.uk/news/press-releases/y", 2, "", ""))
+        d = self.run_desk(now=NOW)
+        self.assertFalse([i for i in d.state["incidents"].values() if "FCA" in i["claim"]], "older than the first look back")
+        # The scripted AI knows nothing about the FCA, so it drops the item; it must be kept anyway.
+        with mock.patch.dict(self.w.TOPICS, {"no-such-topic": ("statement", title, "")}):
+            d = self.run_desk(env={"GROQ_API_KEY": "k", "LOOK_BACK_HOURS": "96"})
+            i = self.by(d, "AI agents invest")
+        self.assertEqual((i["status"], i["importance"], i["evidence"][0]["publisher"]), ("official", 75, "UK FCA"))
+        self.assertFalse([i for i in d.state["incidents"].values() if "broker" in i["claim"]])
+
     def test_correction_is_sent_once(self):
         with tempfile.TemporaryDirectory() as t:
             path, state = os.path.join(t, "desk.db"), {}
@@ -315,6 +328,8 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(v([self.ev("Someone", kind="person")], "security"), "held", "a person's post only backs what they said")
         self.assertEqual(v([self.ev("A", "x"), self.ev("B", "y", stance="contradicts")], "security"), "disputed")
         self.assertEqual(v([], "record"), "held")
+        self.assertEqual(v([self.ev("FCA", kind="authority")], "statement"), "official")
+        self.assertEqual(v([self.ev("FCA", "a b c", kind="authority"), self.ev("BBC", "x y z")], "statement"), "confirmed")
 
     def test_derivative(self):
         d = {"publisher": "The Verge", "title": "Acme was hacked, according to the Wall Street Journal", "snippet": ""}

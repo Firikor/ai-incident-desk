@@ -50,7 +50,7 @@ Only reports scoring at least `send_min_importance` (70 in `config.json`) become
 | Level | Rule |
 | --- | --- |
 | Confirmed | Two trusted outlets with different owners, or one outlet plus the company or speaker |
-| Company or speaker only | They said it themselves and no outlet has backed it. An organisation's own website counts for stories about it |
+| Straight from the source | The company, person or regulator said it themselves and no outlet has backed it. An organisation's own website counts for stories about it |
 | One source | One trusted outlet, or several with the same owner or near-identical text |
 | Disputed | A trusted source denies or contradicts it |
 | Not shown | No trusted source yet. It is rechecked for 48 hours, then dropped |
@@ -73,6 +73,10 @@ See `BACKTEST.md` for how it did on October to December 2026.
 - **X, for free:** daily AI Twitter recaps in newsletters, X posts linked on Techmeme and Hacker News (under either `x.com` or `twitter.com`), and X's public embed service to read the original post. This finds what is widely shared, often hours later. It does not see all of X.
 - **Companies and news:** the feeds in `config.json`.
 - **Wider search:** GDELT, a free index of world news. It often refuses requests, so nothing depends on it. Google News does not allow automated reading, so each report has a Google News link to click instead.
+
+- **Regulators and safety agencies:** UK (FCA, ICO, NCSC, Bank of England, government), US (FTC, SEC, FDA, CISA, NIST, FBI) and EU. Their AI warnings are always kept, whatever the AI thinks of them.
+
+To catch up after a gap: Actions > Incident desk > Run workflow, and set how many hours to look back.
 
 ## Change it
 

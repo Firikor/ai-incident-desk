@@ -23,6 +23,9 @@ SIGNAL_TERMS = {
     "statement": re.compile(r"\b(warns?|warned|says|said|tells|told|calls (for|on)|pledg\w+|declar\w+|propos\w+|urges?|vows?|demands?|admits?|resign\w*|steps down|quits|predicts?|statement|testif\w+|apologi\w+|risk (report|rating|level)|denies|denied|ceo|co-?founder)\b", re.I),
 }
 CATEGORIES = tuple(SIGNAL_TERMS)
+# What a regulator or safety agency does when something matters to the public.
+OFFICIAL_ACTION = re.compile(r"\b(warn\w*|urg(e|es|ed|ing)|alert\w*|advis(es|ed|ory|ories)|caution\w*|beware|stay in control|risks?|threats?|harms?|unsafe|recall\w*|"
+                             r"ban(s|ned)?|fin(es|ed)|sue[sd]?|charg(es|ed)|investigat\w+|probe\w*|enforcement|orders?|suspend\w*|halt\w*|scams?|fraud\w*|consumers?)\b", re.I)
 # Business news and routine product posts. Only used to rank leads when no AI key is set.
 ROUTINE = re.compile(r"\b(raises?|raised|funding|valuation|series [a-f]|ipo|s-1|shares?|stock|bonds?|debt|loan|revenue|earnings|quarter(ly)?|profit|investors?|invests?|"
                      r"acquir\w+|acquisition|merger|stake|deal|lease|data cent(er|re)s?|gigawatts?|hir(es|ing|ed)|appoints?|ads?|advert\w+|pricing|partner\w*|"

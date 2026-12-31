@@ -106,7 +106,7 @@ def verdict(evidence, category):
     yes = [e for e in evidence if e["stance"] == "supports"]
     news, kept = set(), []
     for e in yes:
-        if e["kind"] != "news" or e.get("derivative"):
+        if e["kind"] not in ("news", "authority") or e.get("derivative"):
             continue
         # Two outlets carrying near-identical headlines are most likely running the same agency copy.
         if e["group"] in news or any(jaccard(e["title"], k["title"]) >= 0.8 for k in kept):
@@ -116,11 +116,12 @@ def verdict(evidence, category):
     company = any(e["kind"] == "company" for e in yes)
     said = category == "statement" and any(e["kind"] == "person" for e in yes)
     relayed = any(e["kind"] == "news" for e in yes)
-    if any(e["stance"] == "contradicts" and e["kind"] in ("news", "company") for e in evidence):
+    own_words = any(e["kind"] == "authority" for e in yes)  # a regulator's own notice is proof that it said so
+    if any(e["stance"] == "contradicts" and e["kind"] in ("news", "company", "authority") for e in evidence):
         return DISPUTED if yes else HELD
     if len(news) >= 2 or (news and (company or said)):
         return CONFIRMED
-    if company or said:
+    if company or said or own_words and len(news) < 2:
         return OFFICIAL
     if news or relayed:
         return REPORTED

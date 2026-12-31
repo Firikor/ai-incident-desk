@@ -76,7 +76,7 @@ article p{max-width:42rem;margin:.4rem 0}
 </div>
 <noscript>This page needs JavaScript to show the reports. The same reports are in feed.xml.</noscript>
 <script>
-const KEY={confirmed:["Confirmed","Two separate trusted outlets, or one plus the company or speaker"],official:["Company or speaker only","They said it themselves; nobody has checked it"],reported:["One source","One trusted outlet, or several with the same owner or text"],disputed:["Disputed","A trusted source denies or contradicts it"]};
+const KEY={confirmed:["Confirmed","Two separate trusted outlets, or one plus the company, speaker or regulator"],official:["Straight from the source","The company, person or regulator said it themselves; no outlet has backed it yet"],reported:["One source","One trusted outlet, or several with the same owner or text"],disputed:["Disputed","A trusted source denies or contradicts it"]};
 const CAT={security:"Hack or breach",record:"Record",capability:"New capability",incident:"Failure or harm",statement:"Statement"};
 const $=id=>document.getElementById(id);
 const el=(tag,cls,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids.filter(k=>k!=null&&k!==""));return e};

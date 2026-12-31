@@ -8,6 +8,10 @@ on:
         description: "Optional: link to an X post you want checked"
         required: false
         type: string
+      look_back_hours:
+        description: "Optional: how many hours to look back, to catch up after a gap"
+        required: false
+        type: string
 permissions:
   contents: write
 concurrency:
@@ -37,6 +41,7 @@ jobs:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           CHECK_X_POST: ${{ inputs.x_post }}
+          LOOK_BACK_HOURS: ${{ inputs.look_back_hours }}
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
         run: python run.py
       - name: Publish

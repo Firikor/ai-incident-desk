@@ -7,7 +7,7 @@ from xml.sax.saxutils import escape
 
 from . import net, verify
 
-LABEL = {"confirmed": "Confirmed", "official": "Company or speaker only", "reported": "One source", "disputed": "Disputed"}
+LABEL = {"confirmed": "Confirmed", "official": "Straight from the source", "reported": "One source", "disputed": "Disputed"}
 
 
 def label(i):

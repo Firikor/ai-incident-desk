@@ -92,7 +92,7 @@ def doc(url, title, snippet, pub, kind, date):
 class Collector:
     def __init__(self, cfg, state, now=None):
         self.cfg, self.state, self.now = cfg, state, now or time.time()
-        self.publishers = [(p, "news") for p in cfg["trusted"]] + [(p, "company") for p in cfg["companies"]]
+        self.publishers = [(p, p.get("kind", "news")) for p in cfg["trusted"]] + [(p, "company") for p in cfg["companies"]]
 
     def publisher(self, url):
         owner = re.match(r"https://github\.com/([\w-]+)/", url or "")
@@ -110,9 +110,9 @@ class Collector:
         return None, None
 
     # Each reader returns (leads, trusted headlines).
-    def read_publisher(self, p, kind):
-        if "feed" in p:
-            items = parse_feed(net.request(p["feed"]))
+    def read_publisher(self, p, kind, feed=None):
+        if feed:
+            items = parse_feed(net.request(feed))
         else:
             items = self.read_page(p)
         leads, docs = [], []
@@ -251,7 +251,12 @@ class Collector:
         return leads, []
 
     def run(self, x_key="", pasted=""):
-        jobs = [(p["name"], self.read_publisher, (p, k)) for p, k in self.publishers if "feed" in p or "page" in p]
+        jobs = []
+        for p, k in self.publishers:
+            feeds = p.get("feeds") or ([p["feed"]] if "feed" in p else [])
+            jobs += [(p["name"] + (f" ({n})" if n > 1 else ""), self.read_publisher, (p, k, f)) for n, f in enumerate(feeds, 1)]
+            if "page" in p:
+                jobs.append((p["name"], self.read_publisher, (p, k)))
         jobs += [(s["name"], getattr(self, "read_" + s["type"]), (s,)) for s in self.cfg["leads"]]
         if x_key:
             jobs.append(("X API", self.read_x_api, (x_key,)))
