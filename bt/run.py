@@ -2,15 +2,16 @@ import gzip, json, os, re, sys, time, urllib.request
 sys.path.insert(0, ".")
 from desk import verify, net
 from desk.pipeline import Desk
-b = net.request("https://www.techmeme.com/").decode("utf-8", "replace")
-for i in (int(len(b) * .25), int(len(b) * .6)): print("TMHTML", re.sub(r"\s+", " ", b[i:i + 2600]), flush=True)
+b = net.request("https://www.techmeme.com/river").decode("utf-8", "replace")
+print("TMR", len(b), b.lower().count("<tr"), b.lower().count("ritem"))
+for i in (int(len(b) * .1), int(len(b) * .7)): print("TMHTML", re.sub(r"\s+", " ", b[i:i + 1800]), flush=True)
 cfg = json.load(open("config.json")); W = json.load(gzip.open("bt/data.json.gz"))
-day = time.strftime("%Y-%m-%d", time.gmtime()); calls = {"Groq/openai/gpt-oss-120b": 22, "Groq/qwen/qwen3.8-27b": 10, "Groq/openai/gpt-oss-20b": 32}
+day = time.strftime("%Y-%m-%d", time.gmtime()); calls = {"Groq/openai/gpt-oss-120b": 90, "Groq/qwen/qwen3.8-27b": 48, "Groq/openai/gpt-oss-20b": 78}
 name = ""
 def out(tag, **k): print(tag + " " + json.dumps({"w": name, **k}, ensure_ascii=False), flush=True)
 tri = Desk.triage_ai
-def triage_ai(self, batch):
-    r = tri(self, batch); kept = {i.get("n"): i for i in r if i.get("keep") is not False}
+def triage_ai(self, batch, *a):
+    c0 = dict(self.llm.calls); r = tri(self, batch, *a); lane = [k for k, v in self.llm.calls.items() if v != c0.get(k, 0)][-1:]; print("ASK", lane, "retry" if a else "first", len(batch), flush=True); kept = {i.get("n"): i for i in r if i.get("keep") is not False}
     for n, s in enumerate(batch, 1):
         i = kept.get(n); out("TRI", t=self.now, title=s["title"][:200], src=s["source"], **({"claim": i.get("claim"), "imp": i.get("importance"), "cat": i.get("category"), "same": i.get("same_as")} if i else {}))
     return r
@@ -28,7 +29,7 @@ def init(self, *a, **k):
         return r
     self.llm.ask = spy
 Desk.__init__ = init
-for name in ("oct", "new1", "dec", "new2"):
+for name in ("new1", "new2"):
     w = W[name]; st = {"ai": {"day": day, "calls": calls}}; t = w["start"]; its = w["items"]; k = 0; first = {}; seen = {}; paused = 0
     while t < w["end"]:
         t = min(t + 8 * 3600, w["end"]); ls, ds = [], []
