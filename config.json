@@ -19,7 +19,7 @@
     "x_monthly_budget_usd": 5
   },
   "ai_providers": [
-    {"name": "Groq", "key_env": "GROQ_API_KEY", "base": "https://api.groq.com/openai/v1", "prefer": ["gpt-oss-120b$", "qwen", "gpt-oss-20b$"], "daily_calls_per_model": 90},
+    {"name": "Groq", "key_env": "GROQ_API_KEY", "base": "https://api.groq.com/openai/v1", "prefer": ["gpt-oss-120b$", "qwen", "gpt-oss-20b$"], "daily_calls_per_model": 90, "tokens_per_minute": 7600},
     {"name": "Gemini", "key_env": "GEMINI_API_KEY", "base": "https://generativelanguage.googleapis.com/v1beta/openai", "prefer": ["gemini-[0-9.]+-flash$", "gemini-[0-9.]+-flash-lite$"], "daily_calls_per_model": 200},
     {"name": "OpenRouter", "key_env": "OPENROUTER_API_KEY", "base": "https://openrouter.ai/api/v1", "must_match": ":free$", "prefer": ["gpt-oss-120b", "qwen", "llama", "deepseek"], "daily_calls_per_model": 15}
   ],

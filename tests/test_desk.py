@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from desk import collect, llm, net, pipeline, publish, store, verify  # noqa: E402
-from desk.text import clean_url, contains_quote, on_domain  # noqa: E402
+from desk.text import clean_url, contains_quote, drop_absences, foreign_names, on_domain  # noqa: E402
 
 NOW = time.time()
 with open(os.path.join(ROOT, "config.json"), encoding="utf-8") as _f:
@@ -240,7 +240,7 @@ class DeskTest(unittest.TestCase):
             self.assertEqual(self.run_desk(d.state, env, NOW + 60).changed, [])
 
     def test_techmeme_front_page(self):
-        row = '<a href="/261230/p{0}#a261230p{0}"></a><div class="ii"><strong class="L3"><a class="ourh" href="https://www.reuters.com/{0}">Acme AI story {0}</a></strong>&nbsp; —&nbsp; Details {0}</div>'
+        row = '<A HREF="/261230/p{0}#a261230p{0}"></A><DIV CLASS="ii"><STRONG CLASS="L3"><A CLASS="ourh" HREF="https://www.reuters.com/{0}">Acme AI story {0}</A></STRONG>&nbsp; —&nbsp; Details {0}</DIV>'
         self.w.pages["www.techmeme.com"] = "".join(row.format(n) for n in range(6)).encode()
         leads, docs = collect.Collector(CFG, {}, now=1798700000).read_techmeme_page({"url": "https://www.techmeme.com/"})
         self.assertEqual((len(leads), docs[0]["publisher"], docs[0]["title"], docs[0]["snippet"]), (6, "Reuters", "Acme AI story 0", "Details 0"))
@@ -259,6 +259,36 @@ class DeskTest(unittest.TestCase):
                 self.assertFalse(pipeline.main(t), "just ran")
                 os.environ["SKIP_IF_RUN_WITHIN_HOURS"] = "0"
                 self.assertTrue(pipeline.main(t), "a real start always runs")
+
+    def test_ai_that_copies_old_reports_is_asked_again(self):
+        """Seen with small free models: they repeat an open report and pin it on an unrelated item, whose own news is then lost."""
+        good, asked = self.w.triage, []
+
+        def confused(user):
+            asked.append(len(user["open"]))
+            if user["open"]:
+                return {"items": [{"n": i["n"], "keep": True, "category": "security", "claim": user["open"][0]["claim"], "importance": 90} for i in user["items"]]}
+            return good(user)
+
+        d = self.run_desk()
+        self.w.pages["feeds.bbci.co.uk"] = rss(("AI robots stop working after Example Labs Lumen failure", "https://www.bbc.co.uk/news/9", 1, "", ""))
+        before = len(d.state["incidents"])
+        self.w.triage = confused
+        d = self.run_desk(d.state, now=NOW + 7200)
+        self.assertEqual([bool(n) for n in asked], [True, False])
+        self.assertEqual(len(d.state["incidents"]), before)
+        self.assertTrue(any("robots stop" in e["title"] for e in self.by(d, "Lumen")["evidence"]), "filed under its own story")
+
+    def test_same_articles_mean_one_report(self):
+        d = pipeline.Desk(CFG, {}, {}, now=NOW, log=quiet)
+        d.changed, d.merged, d.corrected = [], [], []
+        ev = lambda n: dict(GuardTest.ev(None, n), url="https://x/" + n)
+        inc = lambda i, claim, *e: {"id": i, "claim": claim, "headline": claim, "summary": "", "importance": 70, "created": NOW, "updated": NOW, "status": "reported", "category": "security",
+                                    "leads": [], "evidence": [ev(x) for x in e], "judged": [], "history": []}
+        d.state["incidents"] = {"a": inc("a", "Officials in Freedonia probe AI agents in Freedonia Bank hacks", "Reuters"), "b": inc("b", "Freedonia Bank says AI agents broke in", "Reuters", "BBC"),
+                                "c": inc("c", "Acme releases Orbit 5", "Wired")}
+        d.merge_twins()
+        self.assertEqual(sorted(d.state["incidents"]), ["a", "c"])
 
     def test_correction_is_sent_once(self):
         with tempfile.TemporaryDirectory() as t:
@@ -392,6 +422,31 @@ class GuardTest(unittest.TestCase):
         verify.judge(fake, [(i, [d])], ["BBC"])
         return [e["stance"] for e in i["evidence"]]
 
+    def test_claims_return_to_their_own_item(self):
+        d = pipeline.Desk(CFG, {}, {}, log=quiet)
+        lead = lambda t: {"title": t, "text": "", "source": "BBC"}
+        batch = [lead("Acme sued over chatbot advice in Freedonia"), lead("Orbit 5 beats doctors at reading scans"), lead("Minister Jane Roe calls for AI pause")]
+        out, bad = d.align(batch, [{"n": 1, "claim": "The Orbit 5 model beats doctors at reading scans"}, {"n": 3, "claim": "Minister John Doe calls for an AI pause"},
+                                   {"n": 2, "claim": "Volt group leaked Nimbus weights"}])
+        self.assertEqual([(i["n"], i["claim"]) for i in out], [(2, "The Orbit 5 model beats doctors at reading scans"), (3, "Minister Jane Roe calls for AI pause")])
+        self.assertEqual(bad, 1)
+
+    def test_names_must_come_from_a_source(self):
+        title = "UK PM Jane Roe says attack on the Department for Work was AI-enabled"
+        self.assertEqual(foreign_names("UK PM John Doe says attack was AI-enabled", title), ["John Doe"])
+        for fine in ("Prime Minister Jane Roe says attack was AI-enabled", "The United Kingdom was attacked on New Year", "Jane Roe's office confirms attack"):
+            self.assertEqual(foreign_names(fine, title), [])
+        i = dict(self.inc(), headline="UK PM John Doe says attack was AI-enabled", summary="An attack was AI-enabled. John Doe said so.", leads=[], evidence=[self.ev("BBC", title)])
+        self.assertTrue(verify.fix_names(i))
+        self.assertEqual((i["headline"], i["summary"]), (title, "An attack was AI-enabled."))
+
+    def test_quotes_find_their_source(self):
+        self.assertTrue(contains_quote("Meet Orbit 5, aka Big Cheese. It has 1T parameters.", "Meet Orbit 5, aka Big Cheese"))
+        self.assertFalse(contains_quote("Orbit 5.5 is here today", "Orbit 5 is here"))
+        docs = [{"title": "Acme opens an office"}, {"title": "Acme hacked by Volt group, chats exposed"}]
+        s = {"n": 1, "stance": "supports", "quote": "hacked by Volt group"}
+        self.assertEqual(verify.by_quote(docs, [s]), {2: s})
+
     def test_a_story_is_backed_by_its_own_article(self):
         title, claim = "At a hearing, Acme's strategy chief pledged faster safety reports", "Acme's strategy chief pledged faster safety reports at a hearing"
         self.assertEqual(self.check_one(title, claim, "unrelated", own=True), ["supports"])
@@ -403,6 +458,7 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(self.check_one("The Acme claim was false, court finds", "Acme lets customers run models", "contradicts", quote="Acme claim was false"), ["contradicts"])
 
     def test_absences_are_dropped(self):
+        self.assertEqual(drop_absences("Acme ranks first but does not detail its safety tests. No further details are provided."), "Acme ranks first.")
         i = {"headline": "Acme puts security first", "summary": "Acme said security comes first. She did not mention any law.", "evidence": []}
         verify.fix_counts(i)
         self.assertEqual(i["summary"], "Acme said security comes first.")

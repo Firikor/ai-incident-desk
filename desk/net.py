@@ -5,7 +5,7 @@ import time
 import urllib.error
 import urllib.request
 
-UA = "AIIncidentDesk/1.0 (news verification bot; one visit every 30 minutes)"
+UA = "AIIncidentDesk/1.0 (news verification bot; a few visits a day)"
 MAX_BYTES = 12_000_000
 
 
