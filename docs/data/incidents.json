@@ -1,317 +1,423 @@
 {
  "title": "AI Incident Desk",
- "generated": 1798748725.8859622,
+ "generated": 1798749183.134943,
  "ai": true,
  "catching_up": false,
- "checking": 4,
+ "checking": 0,
  "sources": [
   {
    "name": "404 Media",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Al Jazeera",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Anthropic",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Ars Technica",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "BBC",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "BBC (2)",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Bank of England",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "BleepingComputer",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Bluesky: Ethan Mollick",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Bluesky: Gary Marcus",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Bluesky: Nathan Lambert",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Bluesky: Simon Willison",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "CNBC",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "City AM",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Courthouse News",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "CyberScoop",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "EU data protection board",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Engadget",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "European Commission",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "European Commission (2)",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "FBI",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "FBI (2)",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Google",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Google DeepMind",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Hacker News: X posts",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Hacker News: top stories",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Krebs on Security",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Latent Space AI Twitter recap",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "METR",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "MIT Technology Review",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Microsoft",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "NIST",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "NVIDIA",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "New York Times",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "SecurityWeek",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "SiliconANGLE",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Simon Willison",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Sky News",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Sky News (2)",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "TechCrunch",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Techmeme",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Techmeme full list",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "The Decoder",
-   "ok": true,
+   "ok": false,
    "last_ok": 1798748725.8859622
   },
   {
    "name": "The Guardian",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "The Hacker News",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "The Next Web",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "The Record",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "The Verge",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "UK FCA",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "UK NCSC",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "UK government",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "UK government (2)",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "UK government (3)",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "US CISA",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "US CISA (2)",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "US FDA",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "US FTC",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "US SEC",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Wired",
    "ok": true,
-   "last_ok": 1798748725.8859622
+   "last_ok": 1798749183.134943
   },
   {
    "name": "Zvi (Substack)",
-   "ok": false,
-   "last_ok": 1798706491.276163
+   "ok": true,
+   "last_ok": 1798749183.134943
   }
  ],
  "incidents": [
+  {
+   "id": "0cbb41c443",
+   "category": "security",
+   "status": "unverified",
+   "headline": "Hugging Face defended against an agent-driven cyberattack involving about 17,000 actions over several days using open-source models.",
+   "summary": "",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798672494.9210153,
+   "updated": 1798749183.134943,
+   "history": [
+    {
+     "t": 1798749183.134943,
+     "status": "unverified"
+    }
+   ],
+   "search": "Hugging Face cyberattack",
+   "leads": [
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/theallinpod/status/2137986105144152251",
+     "date": 1798570583.984,
+     "x": "theallinpod"
+    }
+   ],
+   "evidence": []
+  },
+  {
+   "id": "0ebed08483",
+   "category": "capability",
+   "status": "unverified",
+   "headline": "Moonshot AI released the Kimi K3.2 Flash model on day zero via Model APIs, scoring 1224 on the Agent Arena benchmark.",
+   "summary": "",
+   "unknown": "",
+   "importance": 65,
+   "created": 1798678636.3190587,
+   "updated": 1798749183.134943,
+   "history": [
+    {
+     "t": 1798749183.134943,
+     "status": "unverified"
+    }
+   ],
+   "search": "Moonshot Kimi K3.2 Flash",
+   "leads": [
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/modal/status/2138075617505726903",
+     "date": 1798591925.394,
+     "x": "modal"
+    }
+   ],
+   "evidence": []
+  },
+  {
+   "id": "f1fcdad8df",
+   "category": "statement",
+   "status": "unverified",
+   "headline": "Sony updates PlayStation privacy policy with AI rules users can't opt out of.",
+   "summary": "",
+   "unknown": "",
+   "importance": 60,
+   "created": 1798679423.4837947,
+   "updated": 1798749183.134943,
+   "history": [
+    {
+     "t": 1798749183.134943,
+     "status": "unverified"
+    }
+   ],
+   "search": "Sony PlayStation privacy policy AI",
+   "leads": [
+    {
+     "source": "Hacker News",
+     "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+     "date": 1798544266.0
+    }
+   ],
+   "evidence": []
+  },
+  {
+   "id": "9fe0b36239",
+   "category": "security",
+   "status": "unverified",
+   "headline": "Anthropic replaced the spyware Umber Finch with another: Glistening Summit",
+   "summary": "",
+   "unknown": "",
+   "importance": 60,
+   "created": 1798706491.276163,
+   "updated": 1798749183.134943,
+   "history": [
+    {
+     "t": 1798749183.134943,
+     "status": "unverified"
+    }
+   ],
+   "search": "Anthropic Umber Finch Glistening Summit",
+   "leads": [
+    {
+     "source": "Hacker News",
+     "url": "https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/",
+     "date": 1798679672.0
+    }
+   ],
+   "evidence": []
+  },
   {
    "id": "12d4a5dde6",
    "category": "security",
