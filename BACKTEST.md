@@ -77,3 +77,22 @@ What this does and does not show:
 | Replay of 13 events (5 to 7 October, 1 to 5 December) with Groq | 7 of 13 | Checked by hand. The free allowance ran out during 7 October, when two of the missed events happened |
 
 The replay found three faults, since fixed: stories dropped although their own article came from a trusted outlet, "Disputed" labels where nobody had denied anything, and one hearing filed as many reports. Two more of the 13 events should now get through, but that has not been measured with the AI.
+
+## Second test of the AI's judgement (31 December)
+
+Past weeks were replayed again with the real free AI. The free quota ran out before the December part was finished.
+
+| Period | Events | Reported | Notes |
+|---|---|---|---|
+| 5-7 October | 5 | 5 | Before the fixes below, on the strongest model. One of the five covers the right hearing but not its main revelation. The first test found 2 |
+| 26-29 October, never tested before | 3 | 3 | After the fixes, on the two weaker models only |
+| 1-5 and 16-18 December | 13 | not finished | |
+
+What went wrong, and what was done about it:
+
+- The two weaker models often copied an old report and pinned it on an unrelated new article, so that article's own news was lost: 53 of 198 picks. Such replies are now thrown away and the question is asked again without the list of old reports. In the retest it was 5 of 71, all of them caught. The strongest model did not do this.
+- One report named the wrong British prime minister, from the model's memory. Every name must now appear in a source.
+- Exact quotes were rejected when they ended at a full stop, which threw away real evidence.
+- One story could appear as two reports. Reports resting on the same articles are now joined.
+
+All 23 reports of the retest were compared with the source headlines by hand. None contradicted its source and none was a duplicate.

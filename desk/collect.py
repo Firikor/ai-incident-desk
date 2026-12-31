@@ -207,7 +207,7 @@ class Collector:
             # "OpenAI says ..." above an X post by one of its staff: the editors vouch that the company is speaking.
             who = next((c for c, k in self.publishers if k == "company" and re.match(re.escape(c["name"]) + SPEAKS, title)), None)
             if who:
-                p, kind = dict(who, name=who["name"] + " staff on X", group=who["name"]), "company"
+                p, kind = dict(who, name=who["name"] + " staff on X", group=who.get("group", who["name"])), "company"
         leads.append(lead(x[1] if x else url, title, f"{p['name']} via Techmeme" if p else "Techmeme", date, kind or "lead", extra, x))
         if p:
             docs.append(doc(x[1] if x else url, title, extra, p, kind, date))
