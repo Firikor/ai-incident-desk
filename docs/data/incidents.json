@@ -1,6 +1,6 @@
 {
  "title": "AI Incident Desk",
- "generated": 1798714322.1553075,
+ "generated": 1798738128.4419665,
  "ai": true,
  "catching_up": false,
  "checking": 5,
@@ -8,112 +8,112 @@
   {
    "name": "404 Media",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Al Jazeera",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Anthropic",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Ars Technica",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "BBC",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "BBC (2)",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Bank of England",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "BleepingComputer",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Bluesky: Ethan Mollick",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Bluesky: Gary Marcus",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Bluesky: Nathan Lambert",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Bluesky: Simon Willison",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "CNBC",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "City AM",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Courthouse News",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "CyberScoop",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "EU data protection board",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Engadget",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "European Commission",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "European Commission (2)",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "FBI",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "FBI (2)",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "GDELT news search",
@@ -123,187 +123,187 @@
   {
    "name": "Google",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Google DeepMind",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Hacker News: X posts",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Hacker News: top stories",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Krebs on Security",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Latent Space AI Twitter recap",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "METR",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "MIT Technology Review",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Microsoft",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "NIST",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "NVIDIA",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "New York Times",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "SecurityWeek",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "SiliconANGLE",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Simon Willison",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Sky News",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Sky News (2)",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "TechCrunch",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Techmeme",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "The Decoder",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "The Guardian",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "The Hacker News",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "The Next Web",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "The Record",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "The Verge",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "UK FCA",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "UK NCSC",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "UK government",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "UK government (2)",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "UK government (3)",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "US CISA",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "US CISA (2)",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "US FDA",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "US FTC",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "US SEC",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Wired",
    "ok": true,
-   "last_ok": 1798714322.1553075
+   "last_ok": 1798738128.4419665
   },
   {
    "name": "Zvi (Substack)",
@@ -313,13 +313,118 @@
  ],
  "incidents": [
   {
+   "id": "b784f0e119",
+   "category": "security",
+   "status": "confirmed",
+   "headline": "Anthropic confirms it thwarted cyberattacks while Google suffered Gemini code theft",
+   "summary": "BleepingComputer reports Anthropic was targeted in unsuccessful cyberattacks around the same period Google’s Gemini models were breached. The company said the attempts were blocked and no code was taken.",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798738128.4419665,
+   "updated": 1798738128.4419665,
+   "history": [
+    {
+     "t": 1798738128.4419665,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Anthropic failed cyberattacks Google Gemini",
+   "leads": [
+    {
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+     "date": 1798733651.0
+    },
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority/",
+     "date": 1798715275.0
+    },
+    {
+     "source": "Al Jazeera",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/protests-rock-indian-city-over-ai-generated-exam?traffic_source=rss",
+     "date": 1798723709.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "BleepingComputer",
+     "kind": "news",
+     "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+     "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+     "date": 1798733651.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority/",
+     "title": "Anthropic fends off hackers as CEO Dario Amodei pledges to make security its \"top priority\"",
+     "date": 1798715275.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "22404bdc97",
+   "category": "security",
+   "status": "confirmed",
+   "headline": "AI agents uncover 26‑year‑old glibc flaw giving users root access",
+   "summary": "The Next Web reports AI agents discovered a decades‑old glibc vulnerability that lets any user gain full system control without a password. BleepingComputer notes the flaw affects default installations of major Linux distributions.",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798738128.4419665,
+   "updated": 1798738128.4419665,
+   "history": [
+    {
+     "t": 1798738128.4419665,
+     "status": "confirmed"
+    }
+   ],
+   "search": "AI agents Linux glibc flaw",
+   "leads": [
+    {
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/glibc-flaw-ai-agents-linux-wakefield",
+     "date": 1798733157.0
+    },
+    {
+     "source": "City AM",
+     "url": "https://www.cityam.com/can-ai-predict-the-january-transfer-window-transferfit-is-banking-on-it/",
+     "date": 1798722000.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/glibc-flaw-ai-agents-linux-wakefield",
+     "title": "AI agents find a 26-year-old Linux flaw that gives any user full control",
+     "date": 1798733157.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "BleepingComputer",
+     "kind": "news",
+     "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+     "title": "26-year-old Linux glibc flaw gives hackers root on most distros",
+     "date": 1798635112.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
    "id": "bb68225c98",
    "category": "security",
    "status": "reported",
    "headline": "Spain holds suspect over traffic authority hack linked to AI tool",
    "summary": "A suspect was detained in connection with a traffic authority hack that involved an AI tool.",
    "unknown": "",
-   "importance": 65,
+   "importance": 70,
    "created": 1798678636.3190587,
    "updated": 1798714322.1553075,
    "history": [
@@ -334,6 +439,11 @@
      "source": "The Next Web",
      "url": "https://thenextweb.com/news/dgt-cyberattack-suspect-barcelona-ai-tool-guardia-civil",
      "date": 1798672672.0
+    },
+    {
+     "source": "Hacker News",
+     "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+     "date": 1798729285.0
     }
    ],
    "evidence": [
@@ -815,7 +925,7 @@
    "status": "official",
    "headline": "Dario Amodei says Anthropic prioritises security",
    "summary": "Anthropic CEO Dario Amodei stated the company is making security its top priority.",
-   "unknown": "Whether Anthropic supports such legislation remains unclear.",
+   "unknown": "",
    "importance": 60,
    "created": 1798706491.276163,
    "updated": 1798706491.276163,
@@ -1155,8 +1265,8 @@
    "id": "0e2e06dc82",
    "category": "security",
    "status": "reported",
-   "headline": "Anthropic foiled cyberattack attempts similar to Google Gemini theft",
-   "summary": "Reuters reports Anthropic detected and blocked intrusion attempts that resembled the Google Gemini 4 code theft. The company said no data was stolen.",
+   "headline": "Anthropic says it foiled attempted hacks concurrent with Google breach",
+   "summary": "Reuters reports Anthropic detected and blocked intrusion attempts that occurred at the same time as the Google Gemini code theft. The company said the attacks were unsuccessful and no data was stolen.",
    "unknown": "",
    "importance": 70,
    "created": 1798672494.9210153,
@@ -1225,6 +1335,15 @@
      "date": 1798707091.0,
      "stance": "supports",
      "derivative": true
+    },
+    {
+     "publisher": "BleepingComputer",
+     "kind": "news",
+     "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+     "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+     "date": 1798733651.0,
+     "stance": "supports",
+     "derivative": false
     }
    ]
   },
@@ -1232,9 +1351,9 @@
    "id": "26ec49759d",
    "category": "incident",
    "status": "confirmed",
-   "headline": "Anthropic removes hidden Claude desktop fingerprinting module",
-   "summary": "Anthropic said it removed a hidden module that collected device data from Claude users. The company announced it will delete the collected data.",
-   "unknown": "Whether Anthropic is deleting the previously collected data is not confirmed.",
+   "headline": "Anthropic apologizes for secretly collecting Claude users' device data",
+   "summary": "Anthropic admitted a hidden module in Claude Desktop gathered device information. The company says it is deleting the collected data.",
+   "unknown": "",
    "importance": 70,
    "created": 1798678636.3190587,
    "updated": 1798678636.3190587,
@@ -1357,6 +1476,15 @@
      "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
      "title": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
      "date": 1798560705.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+     "title": "Hidden Claude check could read 37 details about a Mac, expert finds",
+     "date": 1798449883.0,
      "stance": "supports",
      "derivative": false
     }
