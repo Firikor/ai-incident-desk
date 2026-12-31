@@ -31,7 +31,7 @@ def iso(t):
     return datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if t else None
 
 
-def message(i, again):
+def message(i, again, correction=False):
     """Plain text with WhatsApp's *bold*, short enough to read in a chat."""
     want = "contradicts" if i["status"] == verify.DISPUTED else "supports"
     seen, links = set(), []
@@ -41,12 +41,14 @@ def message(i, again):
             links.append(f"{e['publisher']}: {e['url']}")
     head = i["headline"].replace("*", "")
     parts = [f"*{head}*", ("Update: now " + LEVEL[i["status"]][0].lower() + LEVEL[i["status"]][1:]) if again else LEVEL[i["status"]]]
+    if correction:
+        parts[1] = "Correction. " + LEVEL[i["status"]]
     if i["summary"]:
         parts.append(clip(i["summary"], 400))
     return "\n".join(parts + links[:3])
 
 
-def save(path, incidents, changed, send_from=0, merged=()):
+def save(path, incidents, changed, send_from=0, merged=(), corrected=()):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     db = sqlite3.connect(path)
     try:
@@ -71,5 +73,11 @@ def save(path, incidents, changed, send_from=0, merged=()):
                 if not last or last[0] != i["status"]:
                     db.execute("INSERT INTO updates (report_id, status, message, created) VALUES (?,?,?,?)",
                                (i["id"], i["status"], message(i, bool(last)), iso(i["updated"])))
+            # A report that was already sent with wrong wording gets a correction, once.
+            for i in live:
+                last = db.execute("SELECT id, message FROM updates WHERE report_id=? ORDER BY id DESC LIMIT 1", (i["id"],)).fetchone()
+                if i["id"] in corrected and last and f"*{i['headline'].replace('*', '')}*" not in last[1]:
+                    db.execute("INSERT INTO updates (report_id, status, message, created) VALUES (?,?,?,?)",
+                               (i["id"], i["status"], message(i, True, True), iso(i["updated"])))
     finally:
         db.close()

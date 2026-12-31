@@ -242,6 +242,7 @@ class Desk:
                 self.settle(inc)
         self.merge_twins()
         self.recheck()
+        self.proofread()
 
     def merge_twins(self):
         """Two reports resting on the same articles are one story, whatever words the AI chose for each."""
@@ -271,7 +272,22 @@ class Desk:
             if self.now - inc["created"] < 5 * 24 * H and inc["evidence"]:
                 for e in inc["evidence"]:
                     e["derivative"] = e["derivative"] or verify.is_derivative({**e, "snippet": ""}, self.names)
+                    if e["stance"] == "supports" and verify.DENIAL.search(e["title"]) and not verify.DENIAL.search(inc["claim"]):
+                        e["stance"] = "contradicts"
                 self.settle(inc)
+
+    def proofread(self):
+        todo = [i for i in self.state["incidents"].values() if i["status"] != verify.HELD and i["headline"]
+                and self.now - i["created"] < 5 * 24 * H and i.get("proofed") != verify.proof_key(i)]
+        for k in range(0, min(len(todo), 30), 6) if self.llm.enabled else ():
+            try:
+                fixed = verify.proofread(self.llm, todo[k:k + 6], self.now)
+            except OutOfQuota:
+                self.log("proofreading paused: no AI available")
+                return
+            for inc, why in fixed:
+                self.corrected.append(inc["id"])
+                self.log(f"corrected  {inc['headline']}  ({why})")
 
     def settle(self, inc):
         status = verify.verdict(inc["evidence"], inc["category"])
@@ -298,7 +314,7 @@ class Desk:
             i["judged"] = [j for j in i["judged"] if j in ids or now - i["created"] < 4 * day]
 
     def run(self):
-        self.changed, self.merged = [], []
+        self.changed, self.merged, self.corrected = [], [], []
         self.collect()
         self.weigh = Index(self.state["index"]).idf
         self.triage()
@@ -325,7 +341,7 @@ def main(root):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path + ".tmp", "w", encoding="utf-8") as f:
         json.dump(desk.state, f, ensure_ascii=False, separators=(",", ":"))
-    store.save(os.path.join(root, "data", "desk.db"), desk.state["incidents"].values(), desk.changed, cfg["site"]["send_min_importance"], desk.merged)
+    store.save(os.path.join(root, "data", "desk.db"), desk.state["incidents"].values(), desk.changed, cfg["site"]["send_min_importance"], desk.merged, desk.corrected)
     os.replace(path + ".tmp", path)  # last, so that a failed save is repeated and no update is lost
     publish.notify(desk)
     working = sum(1 for h in desk.state["health"].values() if not h.get("error"))

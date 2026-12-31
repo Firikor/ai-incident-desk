@@ -73,7 +73,7 @@ class World:
             if self.ai_status != 200:
                 raise net.HttpError(self.ai_status, "", {"Retry-After": "9999"})
             user = json.loads(data["messages"][1]["content"])
-            reply = self.triage(user) if "items" in user else self.judge(user)
+            reply = self.triage(user) if "items" in user else self.judge(user) if "claims" in user else self.proof(user)
             return json.dumps({"choices": [{"message": {"content": "```json\n" + json.dumps(reply) + "\n```"}}]}).encode()
         if h in self.pages:
             return self.pages[h]
@@ -94,6 +94,12 @@ class World:
                     out.append({"n": i["n"], "keep": True, "category": cat, "claim": claim, "search": search, "importance": 80, "same_as": None})
                     break
         return {"items": out}
+
+    wrong = ""
+
+    def proof(self, user):
+        return {"reports": [{"id": r["id"], "ok": False, "problem": "misread", "headline": "Corrected headline", "summary": "Corrected summary."}
+                            if self.wrong and self.wrong in r["headline"] else {"id": r["id"], "ok": True} for r in user["reports"]]}
 
     def judge(self, user):
         out = []
@@ -210,6 +216,31 @@ class DeskTest(unittest.TestCase):
             c = sqlite3.connect(path)
             self.assertEqual(c.execute("SELECT count(*) FROM reports WHERE id='twin'").fetchone()[0], 0)
             c.close()
+
+    def test_correction_is_sent_once(self):
+        with tempfile.TemporaryDirectory() as t:
+            path, state = os.path.join(t, "desk.db"), {}
+            for n in range(4):
+                self.w.wrong = "acme" if n == 2 else ""
+                if n == 2:
+                    for i in state["incidents"].values():
+                        i["proofed"] = ""  # as if it had been written before proofreading existed
+                d = self.run_desk(state, now=NOW + n * 60)
+                store.save(path, d.state["incidents"].values(), d.changed, 0, d.merged, d.corrected)
+                state = d.state
+            c = sqlite3.connect(path)
+            got = [m for m, in c.execute("SELECT message FROM updates") if "Correct" in m]
+            c.close()
+        self.assertEqual(len(got), 1)
+        self.assertIn("Correction. Confirmed", got[0])
+
+    def test_denial_in_a_title_is_never_support(self):
+        d = collect.doc("https://www.bbc.co.uk/1", "Acme disputes report on stolen files", "", {"name": "BBC"}, "news", NOW)
+        i = {"id": "a", "claim": "Acme had files stolen", "category": "security", "evidence": [], "judged": [], "headline": "", "summary": "", "unknown": ""}
+        fake = mock.Mock(enabled=True)
+        fake.ask.return_value = {"claims": [{"id": "a", "stances": [{"n": 1, "stance": "supports", "quote": "report on stolen files"}]}]}
+        verify.judge(fake, [(i, [d])], ["BBC"])
+        self.assertEqual(i["evidence"][0]["stance"], "contradicts")
 
     def test_database(self):
         with tempfile.TemporaryDirectory() as t:
