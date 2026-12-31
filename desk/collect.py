@@ -175,20 +175,32 @@ class Collector:
         leads, docs = [], []
         for i in parse_feed(net.request(src["url"])):
             m = re.search(r'<b>\s*<a\s+href="([^"]+)"[^>]*>(.*?)</a>\s*</b>(.*)', i["summary"], re.S | re.I)
-            if not m:
-                continue
-            url, title = clean_url(m.group(1)), strip_html(m.group(2))
-            extra = strip_html(m.group(3)).lstrip("—- ")
-            if not url:
-                continue
-            p, kind = self.publisher(url)
-            x = x_post(url)
-            if not p and not x:  # Techmeme's editors chose this link, so its address can be trusted to be the real one
-                p, kind = self.own_site(url, title)
-            leads.append(lead(x[1] if x else url, title, f"{p['name']} via Techmeme" if p else src["name"], i["date"], kind or "lead", extra, x))
-            if p:
-                docs.append(doc(url, title, extra, p, kind, i["date"]))
+            if m:
+                self.techmeme_item(m, i["date"], leads, docs)
         return leads, docs
+
+    def read_techmeme_page(self, src):
+        """The front page holds a day or more of headlines; the feed only the last few hours, too few for two runs a day."""
+        page, leads, docs = net.request(src["url"]).decode("utf-8", "replace"), [], []
+        for m in re.finditer(r'<strong class="L\d"><a\b[^>]*?href="([^"]+)"[^>]*>(.*?)</a></strong>(.*?)</div>', page, re.S):
+            day = re.findall(r"/(\d\d)(\d\d)(\d\d)/[pi]\d+", page[max(0, m.start() - 900):m.start()])
+            date = when("20{}-{}-{}T12:00:00Z".format(*day[-1])) if day else None
+            self.techmeme_item(m, min(date or self.now, self.now), leads, docs)
+        if len(leads) < 5:
+            raise ValueError("too few headlines found; the page layout may have changed")
+        return leads, docs
+
+    def techmeme_item(self, m, date, leads, docs):
+        url, title, extra = clean_url(m.group(1)), strip_html(m.group(2)), strip_html(m.group(3)).lstrip("—- ")
+        if not url:
+            return
+        p, kind = self.publisher(url)
+        x = x_post(url)
+        if not p and not x:  # Techmeme's editors chose this link, so its address can be trusted to be the real one
+            p, kind = self.own_site(url, title)
+        leads.append(lead(x[1] if x else url, title, f"{p['name']} via Techmeme" if p else "Techmeme", date, kind or "lead", extra, x))
+        if p:
+            docs.append(doc(url, title, extra, p, kind, date))
 
     def read_newsletter(self, src):
         """Newsletters that recap AI Twitter: every paragraph that links an X post becomes a lead."""

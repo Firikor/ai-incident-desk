@@ -366,6 +366,7 @@ class Desk:
 
 def main(root):
     env = os.environ
+    gap = float(env.get("SKIP_IF_RUN_WITHIN_HOURS") or 0)
     with open(os.path.join(root, "config.json"), encoding="utf-8") as f:
         cfg = json.load(f)
     path = os.path.join(root, "data", "state.json")
@@ -374,6 +375,10 @@ def main(root):
             state = json.load(f)
     except FileNotFoundError:
         state = {}
+    since = (time.time() - state.get("last_run", 0)) / H
+    if since < gap:
+        print(f"Last run was {since:.1f} hours ago, so this back-up start is not needed.")
+        return False
     desk = Desk(cfg, state, env)
     if not desk.llm.enabled:
         print("No AI key found: running on keyword matching only. See README.md to add a free key.")
@@ -381,7 +386,7 @@ def main(root):
     publish.write(desk, os.path.join(root, "docs"))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path + ".tmp", "w", encoding="utf-8") as f:
-        json.dump(desk.state, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(dict(desk.state, last_run=time.time()), f, ensure_ascii=False, separators=(",", ":"))
     store.save(os.path.join(root, "data", "desk.db"), desk.state["incidents"].values(), desk.changed, cfg["site"]["send_min_importance"], desk.merged, desk.corrected)
     os.replace(path + ".tmp", path)  # last, so that a failed save is repeated and no update is lost
     publish.notify(desk)
@@ -396,3 +401,4 @@ def main(root):
         print(f"  AI: {n}: {e}")
     if working == 0:
         raise SystemExit("No source could be reached.")
+    return True

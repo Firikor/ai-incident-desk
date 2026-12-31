@@ -11,11 +11,11 @@
     "first_run_lookback_hours": 36,
     "max_signal_age_hours": 72,
     "triage_batch": 12,
-    "triage_batches_per_run": 5,
+    "triage_batches_per_run": 8,
     "verify_batch": 3,
-    "verify_batches_per_run": 5,
+    "verify_batches_per_run": 10,
     "x_lookups_per_run": 20,
-    "news_searches_per_run": 6,
+    "news_searches_per_run": 0,
     "x_monthly_budget_usd": 5
   },
   "ai_providers": [
@@ -146,6 +146,7 @@
   },
   "leads": [
     {"name": "Techmeme", "type": "techmeme", "url": "https://www.techmeme.com/feed.xml"},
+    {"name": "Techmeme front page", "type": "techmeme_page", "url": "https://www.techmeme.com/"},
     {"name": "Latent Space AI Twitter recap", "type": "newsletter", "url": "https://www.latent.space/feed"},
     {"name": "Zvi (Substack)", "type": "newsletter", "url": "https://thezvi.substack.com/feed"},
     {"name": "Simon Willison", "type": "feed", "url": "https://simonwillison.net/atom/everything/"},

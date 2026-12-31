@@ -20,6 +20,7 @@ NOW = time.time()
 with open(os.path.join(ROOT, "config.json"), encoding="utf-8") as _f:
     CFG = json.load(_f)
 # Everyone and everything in these tests is invented.
+CFG["limits"]["news_searches_per_run"] = 6  # switched off in real use, still tested
 CFG["people"]["dana_example"] = "Dana Example"
 CFG["companies"].append({"name": "Example Labs", "domains": ["labs.example"], "x": ["examplelabs"], "feed": "https://labs.example/feed"})
 
@@ -237,6 +238,27 @@ class DeskTest(unittest.TestCase):
             d = self.run_desk(lost, env)
             self.by(d, "AI agents invest")
             self.assertEqual(self.run_desk(d.state, env, NOW + 60).changed, [])
+
+    def test_techmeme_front_page(self):
+        row = '<a href="/261230/p{0}#a261230p{0}"></a><div class="ii"><strong class="L3"><a class="ourh" href="https://www.reuters.com/{0}">Acme AI story {0}</a></strong>&nbsp; —&nbsp; Details {0}</div>'
+        self.w.pages["www.techmeme.com"] = "".join(row.format(n) for n in range(6)).encode()
+        leads, docs = collect.Collector(CFG, {}, now=1798700000).read_techmeme_page({"url": "https://www.techmeme.com/"})
+        self.assertEqual((len(leads), docs[0]["publisher"], docs[0]["title"], docs[0]["snippet"]), (6, "Reuters", "Acme AI story 0", "Details 0"))
+        self.assertEqual(leads[0]["date"], collect.when("2026-12-30T12:00:00Z"))
+        self.w.pages["www.techmeme.com"] = b"<html></html>"
+        with self.assertRaises(ValueError):
+            collect.Collector(CFG, {}).read_techmeme_page({"url": "https://www.techmeme.com/"})
+
+    def test_backup_start_steps_aside(self):
+        with tempfile.TemporaryDirectory() as t:
+            os.makedirs(os.path.join(t, "docs"))
+            with open(os.path.join(t, "config.json"), "w", encoding="utf-8") as f:
+                json.dump(CFG, f)
+            with mock.patch("builtins.print"), mock.patch.dict(os.environ, {"GROQ_API_KEY": "k", "SKIP_IF_RUN_WITHIN_HOURS": "13"}):
+                self.assertTrue(pipeline.main(t), "nothing has run yet")
+                self.assertFalse(pipeline.main(t), "just ran")
+                os.environ["SKIP_IF_RUN_WITHIN_HOURS"] = "0"
+                self.assertTrue(pipeline.main(t), "a real start always runs")
 
     def test_correction_is_sent_once(self):
         with tempfile.TemporaryDirectory() as t:

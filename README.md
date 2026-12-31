@@ -1,13 +1,13 @@
 # AI Incident Desk
 
-Every 30 minutes this looks for AI hacks, broken records, new capabilities, failures and important statements. It checks each claim against a list of trusted sources, then updates a web page and a database that a messaging app can read. It is free to run on GitHub with a free AI key.
+Twice a day this looks for AI hacks, broken records, new capabilities, failures and important statements. It checks each claim against a list of trusted sources, then updates a web page and a database that a messaging app can read. It is free to run on GitHub with a free AI key.
 
 ## Set it up
 
 1. **Make a public GitHub repository** and put these files in it, including the `.github` folder. (On a Mac, press Cmd+Shift+. in Finder to see that folder.)
 2. **Add a free AI key.** Create one at https://console.groq.com/keys. In the repository, open Settings > Secrets and variables > Actions > New repository secret. Name it `GROQ_API_KEY` and paste the key there. Never put a key in a file.
 3. **Turn on the page.** Settings > Pages > Deploy from a branch > `main`, folder `/docs` > Save.
-4. **Start it.** Actions > Incident desk > Run workflow. After that it runs by itself.
+4. **Start it.** Actions > Incident desk > Run workflow. After that GitHub starts it by itself, two or three times a day. Nothing of yours needs to be switched on. The times vary, because GitHub skips many scheduled starts; the desk asks four times an hour and does a full run once 7 hours have passed since the last.
 
 The page address is `https://YOUR-NAME.github.io/YOUR-REPOSITORY/`. The first run takes a few minutes.
 
@@ -72,7 +72,7 @@ See `BACKTEST.md` for how it did on October to December 2026.
 
 - **X, for free:** daily AI Twitter recaps in newsletters, X posts linked on Techmeme and Hacker News (under either `x.com` or `twitter.com`), and X's public embed service to read the original post. This finds what is widely shared, often hours later. It does not see all of X.
 - **Companies and news:** the feeds in `config.json`.
-- **Wider search:** GDELT, a free index of world news. It often refuses requests, so nothing depends on it. Google News does not allow automated reading, so each report has a Google News link to click instead.
+- **Wider search:** switched off. GDELT refused every request (`news_searches_per_run` turns it back on). Google News does not allow automated reading, so each report has a Google News link to click instead.
 
 - **Regulators and safety agencies:** UK (FCA, CMA, NCSC, Bank of England, government), US (FTC, SEC, FDA, CISA, NIST, FBI) and EU. Their AI warnings are always kept, whatever the AI thinks of them. The UK's ICO blocks automated readers, so its news only arrives through other outlets.
 
