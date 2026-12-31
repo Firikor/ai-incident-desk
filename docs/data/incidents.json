@@ -1,6 +1,6 @@
 {
  "title": "AI Incident Desk",
- "generated": 1798706491.276163,
+ "generated": 1798706635.5998225,
  "ai": true,
  "catching_up": false,
  "checking": 4,
@@ -8,72 +8,72 @@
   {
    "name": "404 Media",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "Anthropic",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "Ars Technica",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "BBC",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "BleepingComputer",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "Bluesky: Ethan Mollick",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "Bluesky: Gary Marcus",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "Bluesky: Nathan Lambert",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "Bluesky: Simon Willison",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "CNBC",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "Courthouse News",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "CyberScoop",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "Engadget",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "FBI",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "GDELT news search",
@@ -83,130 +83,330 @@
   {
    "name": "Google",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "Google DeepMind",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "Hacker News: X posts",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "Hacker News: top stories",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "Krebs on Security",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "Latent Space AI Twitter recap",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "METR",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "MIT Technology Review",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "Microsoft",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "NVIDIA",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "New York Times",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "SecurityWeek",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "SiliconANGLE",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "Simon Willison",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "TechCrunch",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "Techmeme",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "The Decoder",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "The Guardian",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "The Hacker News",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "The Next Web",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "The Record",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "The Verge",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "Wired",
    "ok": true,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798706635.5998225
   },
   {
    "name": "Zvi (Substack)",
-   "ok": true,
+   "ok": false,
    "last_ok": 1798706491.276163
   }
  ],
  "incidents": [
+  {
+   "id": "9467b2c099",
+   "category": "statement",
+   "status": "confirmed",
+   "headline": "NSA urges action on cryptographic systems after AI discoveries",
+   "summary": "The NSA named several cryptographic algorithms as vulnerable to AI‑assisted discoveries and urged a faster shift to post‑quantum standards.",
+   "unknown": "",
+   "importance": 80,
+   "created": 1798672494.9210153,
+   "updated": 1798706635.5998225,
+   "history": [
+    {
+     "t": 1798672494.9210153,
+     "status": "confirmed"
+    }
+   ],
+   "search": "NSA AI assisted cryptography",
+   "leads": [
+    {
+     "source": "Reuters via Techmeme",
+     "url": "https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/",
+     "date": 1798669800.0
+    },
+    {
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/nsa-encryption-list-ai-p-256-nist-2027",
+     "date": 1798672243.0
+    },
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/kimmonismus/status/2138406322781487180",
+     "date": 1798670771.676,
+     "x": "kimmonismus"
+    },
+    {
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+     "date": 1798683470.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Reuters",
+     "kind": "news",
+     "url": "https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/",
+     "title": "The NSA names cryptographic algorithms vulnerable to AI-assisted discoveries, including P-256-based ones and Ed25519, and urges a faster shift to PQC standards",
+     "date": 1798669800.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/nsa-encryption-list-ai-p-256-nist-2027",
+     "title": "NSA names encryption at risk from AI, and much of the web relies on it",
+     "date": 1798672243.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "BleepingComputer",
+     "kind": "news",
+     "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+     "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+     "date": 1798670848.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/",
+     "title": "US agencies name the cryptographic algorithms most at risk from AI lab discoveries",
+     "date": 1798673445.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Record",
+     "kind": "news",
+     "url": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades",
+     "title": "Intelligence and security agencies specify four cryptologic algorithms that need attention now",
+     "date": 1798668000.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Hacker News",
+     "kind": "news",
+     "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
+     "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
+     "date": 1798683470.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "SecurityWeek",
+     "kind": "news",
+     "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/",
+     "title": "US Government Names Crypto Algorithms at Risk From AI Discoveries",
+     "date": 1798705999.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "37eccff671",
+   "category": "statement",
+   "status": "disputed",
+   "headline": "Report says SpaceX may have limited employee use of Anthropic models",
+   "summary": "SiliconANGLE reported SpaceX blocked staff from Anthropic’s models, while The Next Web noted Elon Musk disputed the claim.",
+   "unknown": "",
+   "importance": 60,
+   "created": 1798678636.3190587,
+   "updated": 1798706635.5998225,
+   "history": [
+    {
+     "t": 1798678636.3190587,
+     "status": "confirmed"
+    },
+    {
+     "t": 1798679423.4837947,
+     "status": "disputed"
+    }
+   ],
+   "search": "SpaceX Anthropic suspended",
+   "leads": [
+    {
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/30/report-spacex-suspended-employees-access-to-anthropic-models-over-ai-distillation/",
+     "date": 1798673836.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/30/report-spacex-suspended-employees-access-to-anthropic-models-over-ai-distillation/",
+     "title": "Report: SpaceX suspended employees’ access to Anthropic models over AI distillation",
+     "date": 1798673836.0,
+     "stance": "supports",
+     "derivative": true
+    },
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation",
+     "title": "Musk disputes report on SpaceX’s use of Claude to train Grok",
+     "date": 1798649257.0,
+     "stance": "contradicts",
+     "derivative": false
+    },
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/",
+     "title": "Elon Musk's SpaceXSI reportedly trained Grok on Claude's answers",
+     "date": 1798652115.0,
+     "stance": "supports",
+     "derivative": true
+    }
+   ]
+  },
+  {
+   "id": "bb68225c98",
+   "category": "security",
+   "status": "reported",
+   "headline": "Spain holds suspect in traffic authority hack linked to AI tool",
+   "summary": "A court ordered the suspect to remain in custody after police said an AI hacking tool was used.",
+   "unknown": "",
+   "importance": 65,
+   "created": 1798678636.3190587,
+   "updated": 1798706635.5998225,
+   "history": [
+    {
+     "t": 1798678636.3190587,
+     "status": "reported"
+    }
+   ],
+   "search": "Spain traffic authority AI tool",
+   "leads": [
+    {
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/dgt-cyberattack-suspect-barcelona-ai-tool-guardia-civil",
+     "date": 1798672672.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/dgt-cyberattack-suspect-barcelona-ai-tool-guardia-civil",
+     "title": "Spain holds suspect over traffic authority hack linked to AI tool",
+     "date": 1798672672.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
   {
    "id": "c10a844a7c",
    "category": "statement",
@@ -248,7 +448,7 @@
    "category": "statement",
    "status": "official",
    "headline": "Dario Amodei says Anthropic prioritises security",
-   "summary": "Anthropic CEO Dario Amodei stated the company is making security its top priority. He did not mention any legislation linking compute to security milestones.",
+   "summary": "Anthropic CEO Dario Amodei stated the company is making security its top priority.",
    "unknown": "Whether Anthropic supports such legislation remains unclear.",
    "importance": 60,
    "created": 1798706491.276163,
@@ -460,64 +660,6 @@
      "date": 1798640927.0,
      "stance": "supports",
      "derivative": false
-    }
-   ]
-  },
-  {
-   "id": "37eccff671",
-   "category": "statement",
-   "status": "disputed",
-   "headline": "SpaceX suspends employee access to Anthropic models over AI distillation",
-   "summary": "SiliconANGLE reports SpaceX blocked staff from using Anthropic’s models. The Next Web notes Musk disputed related claims.",
-   "unknown": "",
-   "importance": 60,
-   "created": 1798678636.3190587,
-   "updated": 1798679562.8305235,
-   "history": [
-    {
-     "t": 1798678636.3190587,
-     "status": "confirmed"
-    },
-    {
-     "t": 1798679423.4837947,
-     "status": "disputed"
-    }
-   ],
-   "search": "SpaceX Anthropic suspended",
-   "leads": [
-    {
-     "source": "SiliconANGLE",
-     "url": "https://siliconangle.com/2026/12/30/report-spacex-suspended-employees-access-to-anthropic-models-over-ai-distillation/",
-     "date": 1798673836.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "SiliconANGLE",
-     "kind": "news",
-     "url": "https://siliconangle.com/2026/12/30/report-spacex-suspended-employees-access-to-anthropic-models-over-ai-distillation/",
-     "title": "Report: SpaceX suspended employees’ access to Anthropic models over AI distillation",
-     "date": 1798673836.0,
-     "stance": "supports",
-     "derivative": true
-    },
-    {
-     "publisher": "The Next Web",
-     "kind": "news",
-     "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation",
-     "title": "Musk disputes report on SpaceX’s use of Claude to train Grok",
-     "date": 1798649257.0,
-     "stance": "contradicts",
-     "derivative": false
-    },
-    {
-     "publisher": "The Decoder",
-     "kind": "news",
-     "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/",
-     "title": "Elon Musk's SpaceXSI reportedly trained Grok on Claude's answers",
-     "date": 1798652115.0,
-     "stance": "supports",
-     "derivative": true
     }
    ]
   },
@@ -739,42 +881,6 @@
      "date": 1798657500.0,
      "stance": "supports",
      "derivative": true
-    }
-   ]
-  },
-  {
-   "id": "bb68225c98",
-   "category": "security",
-   "status": "reported",
-   "headline": "Barcelona court holds 21‑year‑old without bail for AI‑linked traffic hack",
-   "summary": "A court ordered the suspect to remain in custody after police said he used an AI hacking tool in the attack on Spain’s traffic authority. The Next Web reported the detention.",
-   "unknown": "",
-   "importance": 65,
-   "created": 1798678636.3190587,
-   "updated": 1798678636.3190587,
-   "history": [
-    {
-     "t": 1798678636.3190587,
-     "status": "reported"
-    }
-   ],
-   "search": "Spain traffic authority AI tool",
-   "leads": [
-    {
-     "source": "The Next Web",
-     "url": "https://thenextweb.com/news/dgt-cyberattack-suspect-barcelona-ai-tool-guardia-civil",
-     "date": 1798672672.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "The Next Web",
-     "kind": "news",
-     "url": "https://thenextweb.com/news/dgt-cyberattack-suspect-barcelona-ai-tool-guardia-civil",
-     "title": "Spain holds suspect over traffic authority hack linked to AI tool",
-     "date": 1798672672.0,
-     "stance": "supports",
-     "derivative": false
     }
    ]
   },
@@ -1395,112 +1501,6 @@
      "url": "https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html",
      "title": "Google Says Attacker Stole Code From Two Gemini A.I. Models",
      "date": 1798571820.0,
-     "stance": "supports",
-     "derivative": false
-    }
-   ]
-  },
-  {
-   "id": "9467b2c099",
-   "category": "statement",
-   "status": "confirmed",
-   "headline": "NSA urges action on cryptographic systems after AI discoveries",
-   "summary": "The NSA and CISA called for immediate action on three cryptographic systems after AI‑assisted discoveries, according to The Hacker News. The agencies highlighted concerns about the security of these algorithms.",
-   "unknown": "",
-   "importance": 80,
-   "created": 1798672494.9210153,
-   "updated": 1798672494.9210153,
-   "history": [
-    {
-     "t": 1798672494.9210153,
-     "status": "confirmed"
-    }
-   ],
-   "search": "NSA AI assisted cryptography",
-   "leads": [
-    {
-     "source": "Reuters via Techmeme",
-     "url": "https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/",
-     "date": 1798669800.0
-    },
-    {
-     "source": "The Next Web",
-     "url": "https://thenextweb.com/news/nsa-encryption-list-ai-p-256-nist-2027",
-     "date": 1798672243.0
-    },
-    {
-     "source": "Latent Space AI Twitter recap",
-     "url": "https://x.com/kimmonismus/status/2138406322781487180",
-     "date": 1798670771.676,
-     "x": "kimmonismus"
-    },
-    {
-     "source": "The Hacker News",
-     "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
-     "date": 1798683470.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "Reuters",
-     "kind": "news",
-     "url": "https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/",
-     "title": "The NSA names cryptographic algorithms vulnerable to AI-assisted discoveries, including P-256-based ones and Ed25519, and urges a faster shift to PQC standards",
-     "date": 1798669800.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "The Next Web",
-     "kind": "news",
-     "url": "https://thenextweb.com/news/nsa-encryption-list-ai-p-256-nist-2027",
-     "title": "NSA names encryption at risk from AI, and much of the web relies on it",
-     "date": 1798672243.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "BleepingComputer",
-     "kind": "news",
-     "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
-     "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
-     "date": 1798670848.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "SiliconANGLE",
-     "kind": "news",
-     "url": "https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/",
-     "title": "US agencies name the cryptographic algorithms most at risk from AI lab discoveries",
-     "date": 1798673445.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "The Record",
-     "kind": "news",
-     "url": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades",
-     "title": "Intelligence and security agencies specify four cryptologic algorithms that need attention now",
-     "date": 1798668000.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "The Hacker News",
-     "kind": "news",
-     "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
-     "title": "NSA, CISA Urge Immediate Action on 3 Cryptographic Systems After AI Discoveries",
-     "date": 1798683470.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "SecurityWeek",
-     "kind": "news",
-     "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/",
-     "title": "US Government Names Crypto Algorithms at Risk From AI Discoveries",
-     "date": 1798705999.0,
      "stance": "supports",
      "derivative": false
     }
