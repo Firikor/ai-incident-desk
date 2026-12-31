@@ -250,6 +250,15 @@ class DeskTest(unittest.TestCase):
         self.assertEqual((leads[0]["title"], docs[0]["publisher"], docs[0]["url"]), ("Acme AI story 0", "Reuters", "https://www.reuters.com/0?a=1&b=2"))
         self.assertEqual(leads[0]["date"], collect.when("2026-12-29T03:40:00Z"))
 
+    def test_company_speaking_through_its_staff(self):
+        c = collect.Collector(CFG, {}, now=NOW)
+        for title, backed in (("Example Labs says a bug sent user code to its servers", 1), ("Researcher says Example Labs spies on users", 0), ("Example Labs critics say it spies on users", 0)):
+            leads, docs = [], []
+            c.techmeme_item(("https://x.com/someone/status/2138705110570336332", title, ""), NOW, leads, docs)
+            self.assertEqual((len(leads), len(docs)), (1, backed))
+        c.techmeme_item(("https://x.com/someone/status/2138705110570336332", "Example Labs says a bug sent user code to its servers", ""), NOW, leads, docs)
+        self.assertEqual((docs[0]["publisher"], docs[0]["kind"], docs[0]["id"]), ("Example Labs staff on X", "company", leads[-1]["id"]))
+
     def test_backup_start_steps_aside(self):
         with tempfile.TemporaryDirectory() as t:
             os.makedirs(os.path.join(t, "docs"))

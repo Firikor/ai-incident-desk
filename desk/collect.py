@@ -17,6 +17,9 @@ from .text import X_LINK, clean_url, clip, host, on_domain, strip_html, x_post
 SHARED_HOSTS = {"substack", "github", "medium", "youtube", "wordpress", "blogspot", "google", "arxiv", "linkedin", "reddit", "twitter"}
 
 
+SPEAKS = r" (says|said|confirms|admits|announces|apologi[sz]es|releases|launches|unveils|discloses|acknowledges|denies)\b"
+
+
 def sid(url):
     return hashlib.sha1(url.encode()).hexdigest()[:14]
 
@@ -200,9 +203,14 @@ class Collector:
         x = x_post(url)
         if not p and not x:  # Techmeme's editors chose this link, so its address can be trusted to be the real one
             p, kind = self.own_site(url, title)
+        if x and not p:
+            # "OpenAI says ..." above an X post by one of its staff: the editors vouch that the company is speaking.
+            who = next((c for c, k in self.publishers if k == "company" and re.match(re.escape(c["name"]) + SPEAKS, title)), None)
+            if who:
+                p, kind = dict(who, name=who["name"] + " staff on X", group=who["name"]), "company"
         leads.append(lead(x[1] if x else url, title, f"{p['name']} via Techmeme" if p else "Techmeme", date, kind or "lead", extra, x))
         if p:
-            docs.append(doc(url, title, extra, p, kind, date))
+            docs.append(doc(x[1] if x else url, title, extra, p, kind, date))
 
     def read_newsletter(self, src):
         """Newsletters that recap AI Twitter: every paragraph that links an X post becomes a lead."""
