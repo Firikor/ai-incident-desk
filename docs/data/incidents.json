@@ -1,212 +1,419 @@
 {
  "title": "AI Incident Desk",
- "generated": 1798678636.3190587,
+ "generated": 1798679423.4837947,
  "ai": true,
  "catching_up": false,
- "checking": 7,
+ "checking": 4,
  "sources": [
   {
    "name": "404 Media",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "Anthropic",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "Ars Technica",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "BBC",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "BleepingComputer",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "Bluesky: Ethan Mollick",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "Bluesky: Gary Marcus",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "Bluesky: Nathan Lambert",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "Bluesky: Simon Willison",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "CNBC",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "Courthouse News",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "CyberScoop",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "Engadget",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "FBI",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "GDELT news search",
    "ok": false,
-   "last_ok": 1798678636.3190587
+   "last_ok": null
   },
   {
    "name": "Google",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "Google DeepMind",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "Hacker News: X posts",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "Hacker News: top stories",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "Krebs on Security",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "Latent Space AI Twitter recap",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "METR",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "MIT Technology Review",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "Microsoft",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "NVIDIA",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "New York Times",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "SecurityWeek",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "SiliconANGLE",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "Simon Willison",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "TechCrunch",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "Techmeme",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "The Decoder",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "The Guardian",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "The Hacker News",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "The Next Web",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "The Record",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "The Verge",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "Wired",
    "ok": true,
-   "last_ok": 1798678636.3190587
+   "last_ok": 1798679423.4837947
   },
   {
    "name": "Zvi (Substack)",
-   "ok": false,
-   "last_ok": 1798672494.9210153
+   "ok": true,
+   "last_ok": 1798679423.4837947
   }
  ],
  "incidents": [
+  {
+   "id": "37eccff671",
+   "category": "statement",
+   "status": "disputed",
+   "headline": "SpaceX halted employee access to Anthropic models after a terms‑of‑service breach",
+   "summary": "SiliconANGLE and other outlets report that SpaceX employees were barred from using Anthropic’s AI models after the company discovered a breach of Anthropic’s terms of service. The suspension followed internal use of the models to train SpaceX’s Grok system.",
+   "unknown": "",
+   "importance": 60,
+   "created": 1798678636.3190587,
+   "updated": 1798679423.4837947,
+   "history": [
+    {
+     "t": 1798678636.3190587,
+     "status": "confirmed"
+    },
+    {
+     "t": 1798679423.4837947,
+     "status": "disputed"
+    }
+   ],
+   "search": "SpaceX Anthropic suspended",
+   "leads": [
+    {
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/30/report-spacex-suspended-employees-access-to-anthropic-models-over-ai-distillation/",
+     "date": 1798673836.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/30/report-spacex-suspended-employees-access-to-anthropic-models-over-ai-distillation/",
+     "title": "Report: SpaceX suspended employees’ access to Anthropic models over AI distillation",
+     "date": 1798673836.0,
+     "stance": "supports",
+     "derivative": true
+    },
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation",
+     "title": "Musk disputes report on SpaceX’s use of Claude to train Grok",
+     "date": 1798649257.0,
+     "stance": "contradicts",
+     "derivative": false
+    },
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/",
+     "title": "Elon Musk's SpaceXSI reportedly trained Grok on Claude's answers",
+     "date": 1798652115.0,
+     "stance": "supports",
+     "derivative": true
+    }
+   ]
+  },
+  {
+   "id": "6489a1334b",
+   "category": "capability",
+   "status": "reported",
+   "headline": "Alibaba releases Qwen-Image-3.5 model preserving details across edits",
+   "summary": "Alibaba announced the Qwen‑Image‑3.5 model, which keeps image details through many edits and can output transparent backgrounds. The company said the model can combine up to ten reference images.",
+   "unknown": "",
+   "importance": 55,
+   "created": 1798678636.3190587,
+   "updated": 1798679423.4837947,
+   "history": [
+    {
+     "t": 1798679423.4837947,
+     "status": "reported"
+    }
+   ],
+   "search": "Alibaba Qwen-Image-3.5",
+   "leads": [
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+     "date": 1798637214.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/",
+     "title": "Alibaba says Qwen-Image-3.5 can preserve image details through hundreds of edits",
+     "date": 1798637214.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "334462ee3c",
+   "category": "statement",
+   "status": "confirmed",
+   "headline": "Congress calls top AI CEOs to testify",
+   "summary": "Congress invites AI leaders such as Musk, Altman, Amodei, and Zuckerberg to testify on AI regulation.",
+   "unknown": "",
+   "importance": 80,
+   "created": 1798678636.3190587,
+   "updated": 1798679423.4837947,
+   "history": [
+    {
+     "t": 1798678636.3190587,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Congress AI CEOs testify",
+   "leads": [
+    {
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/",
+     "date": 1798596162.0
+    },
+    {
+     "source": "Engadget",
+     "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
+     "date": 1798568639.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/",
+     "title": "Congress calls on top tech CEOs to testify on AI regulation",
+     "date": 1798596162.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Engadget",
+     "kind": "news",
+     "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
+     "title": "Elon Musk, Mark Zuckerberg and Sam Altman will testify in Congress about AI safety",
+     "date": 1798568639.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Guardian",
+     "kind": "news",
+     "url": "https://www.theguardian.com/us-news/2026/dec/29/congressional-hearing-ai-musk-zuckerberg-altman-amodei",
+     "title": "Musk, Zuckerberg, Altman, Amodei to face US congressional hearing on AI",
+     "date": 1798567907.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "CNBC",
+     "kind": "news",
+     "url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
+     "title": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
+     "date": 1798581223.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "New York Times",
+     "kind": "news",
+     "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
+     "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
+     "date": 1798579886.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "9d31433489",
+   "category": "statement",
+   "status": "reported",
+   "headline": "South Korea issues guidelines letting officials hang up on AI agents",
+   "summary": "South Korean authorities released emergency guidelines that give government employees the discretion to end calls from AI agents. The policy follows rapid growth in the use of such applications.",
+   "unknown": "",
+   "importance": 60,
+   "created": 1798678636.3190587,
+   "updated": 1798679423.4837947,
+   "history": [
+    {
+     "t": 1798679423.4837947,
+     "status": "reported"
+    }
+   ],
+   "search": "South Korea emergency guidelines AI agents",
+   "leads": [
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/",
+     "date": 1798648736.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/",
+     "title": "When AI agents call, South Korea says it's OK to hang up",
+     "date": 1798648736.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
   {
    "id": "0e2e06dc82",
    "category": "security",
@@ -266,60 +473,6 @@
      "title": "Source: Anthropic detected and foiled attempts to break into its systems similar to those disclosed by Google, and has no indication that anything was stolen",
      "date": 1798657500.0,
      "stance": "supports",
-     "derivative": false
-    }
-   ]
-  },
-  {
-   "id": "37eccff671",
-   "category": "statement",
-   "status": "confirmed",
-   "headline": "SpaceX halted employee access to Anthropic models after a terms‑of‑service breach",
-   "summary": "SiliconANGLE and other outlets report that SpaceX employees were barred from using Anthropic’s AI models after the company discovered a breach of Anthropic’s terms of service. The suspension followed internal use of the models to train SpaceX’s Grok system.",
-   "unknown": "",
-   "importance": 60,
-   "created": 1798678636.3190587,
-   "updated": 1798678636.3190587,
-   "history": [
-    {
-     "t": 1798678636.3190587,
-     "status": "confirmed"
-    }
-   ],
-   "search": "SpaceX Anthropic suspended",
-   "leads": [
-    {
-     "source": "SiliconANGLE",
-     "url": "https://siliconangle.com/2026/12/30/report-spacex-suspended-employees-access-to-anthropic-models-over-ai-distillation/",
-     "date": 1798673836.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "SiliconANGLE",
-     "kind": "news",
-     "url": "https://siliconangle.com/2026/12/30/report-spacex-suspended-employees-access-to-anthropic-models-over-ai-distillation/",
-     "title": "Report: SpaceX suspended employees’ access to Anthropic models over AI distillation",
-     "date": 1798673836.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "The Next Web",
-     "kind": "news",
-     "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation",
-     "title": "Musk disputes report on SpaceX’s use of Claude to train Grok",
-     "date": 1798649257.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "The Decoder",
-     "kind": "news",
-     "url": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/",
-     "title": "Elon Musk's SpaceXSI reportedly trained Grok on Claude's answers",
-     "date": 1798652115.0,
-     "stance": "supports",
      "derivative": true
     }
    ]
@@ -364,9 +517,9 @@
    "id": "26ec49759d",
    "category": "incident",
    "status": "confirmed",
-   "headline": "Anthropic apologizes and deletes data from hidden Claude device‑fingerprinting test",
-   "summary": "Anthropic confirmed it had a hidden module in Claude Desktop that collected device data from a minority of users and said it is removing the feature and deleting the gathered information. The company described the test as a fraud‑prevention measure.",
-   "unknown": "",
+   "headline": "Anthropic removes hidden Claude desktop fingerprinting module",
+   "summary": "Anthropic said it removed a hidden module that collected device data from Claude users. The company announced it will delete the collected data.",
+   "unknown": "Whether Anthropic is deleting the previously collected data is not confirmed.",
    "importance": 70,
    "created": 1798678636.3190587,
    "updated": 1798678636.3190587,
@@ -403,6 +556,11 @@
      "source": "CyberScoop",
      "url": "https://cyberscoop.com/anthropic-removes-system-fingerprinting-check-claude-apps-apology/",
      "date": 1798565659.0
+    },
+    {
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
+     "date": 1798560705.0
     }
    ],
    "evidence": [
@@ -477,6 +635,15 @@
      "date": 1798583098.0,
      "stance": "supports",
      "derivative": false
+    },
+    {
+     "publisher": "The Hacker News",
+     "kind": "news",
+     "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
+     "title": "Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code",
+     "date": 1798560705.0,
+     "stance": "supports",
+     "derivative": false
     }
    ]
   },
@@ -507,6 +674,16 @@
      "source": "The Decoder",
      "url": "https://the-decoder.com/meta-ai-chief-alexandr-wang-says-his-remarks-about-humans-being-so-stupid-that-ai-will-replace-them-were-a-thought-experiment/",
      "date": 1798623694.0
+    },
+    {
+     "source": "New York Times",
+     "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+     "date": 1798583069.0
+    },
+    {
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/29/metas-ai-chief-alexandr-wang-said-humans-are-retards-and-predicted-theyll-soon-become-obsolete/",
+     "date": 1798596806.0
     }
    ],
    "evidence": [
@@ -563,83 +740,15 @@
      "date": 1798583069.0,
      "stance": "supports",
      "derivative": false
-    }
-   ]
-  },
-  {
-   "id": "334462ee3c",
-   "category": "statement",
-   "status": "confirmed",
-   "headline": "Congress summons top AI CEOs to testify on Feb. 9",
-   "summary": "Multiple outlets report that Dario Amodei, Sam Altman, Elon Musk and other AI leaders were invited to appear before Congress on February 9 for an AI‑regulation hearing. The hearing is part of Democratic efforts to increase oversight of the industry.",
-   "unknown": "",
-   "importance": 80,
-   "created": 1798678636.3190587,
-   "updated": 1798678636.3190587,
-   "history": [
-    {
-     "t": 1798678636.3190587,
-     "status": "confirmed"
-    }
-   ],
-   "search": "Congress AI CEOs testify",
-   "leads": [
-    {
-     "source": "SiliconANGLE",
-     "url": "https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/",
-     "date": 1798596162.0
     },
     {
-     "source": "Engadget",
-     "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
-     "date": 1798568639.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "SiliconANGLE",
+     "publisher": "The Decoder",
      "kind": "news",
-     "url": "https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/",
-     "title": "Congress calls on top tech CEOs to testify on AI regulation",
-     "date": 1798596162.0,
+     "url": "https://the-decoder.com/meta-ai-chief-alexandr-wang-says-his-remarks-about-humans-being-so-stupid-that-ai-will-replace-them-were-a-thought-experiment/",
+     "title": "Meta AI chief Alexandr Wang says his remarks about humans being \"so stupid\" that AI will replace them were a thought experiment",
+     "date": 1798623694.0,
      "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "Engadget",
-     "kind": "news",
-     "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
-     "title": "Elon Musk, Mark Zuckerberg and Sam Altman will testify in Congress about AI safety",
-     "date": 1798568639.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "The Guardian",
-     "kind": "news",
-     "url": "https://www.theguardian.com/us-news/2026/dec/29/congressional-hearing-ai-musk-zuckerberg-altman-amodei",
-     "title": "Musk, Zuckerberg, Altman, Amodei to face US congressional hearing on AI",
-     "date": 1798567907.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "CNBC",
-     "kind": "news",
-     "url": "https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html",
-     "title": "House Democrats call Musk, Amodei, Altman, Zuckerberg to testify in February",
-     "date": 1798581223.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "New York Times",
-     "kind": "news",
-     "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
-     "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
-     "date": 1798579886.0,
-     "stance": "supports",
-     "derivative": false
+     "derivative": true
     }
    ]
   },
