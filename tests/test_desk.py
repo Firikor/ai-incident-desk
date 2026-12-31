@@ -239,15 +239,16 @@ class DeskTest(unittest.TestCase):
             self.by(d, "AI agents invest")
             self.assertEqual(self.run_desk(d.state, env, NOW + 60).changed, [])
 
-    def test_techmeme_front_page(self):
-        row = '<A HREF="/261230/p{0}#a261230p{0}"></A><DIV CLASS="ii"><STRONG CLASS="L3"><A CLASS="ourh" HREF="https://www.reuters.com/{0}">Acme AI story {0}</A></STRONG>&nbsp; —&nbsp; Details {0}</DIV>'
-        self.w.pages["www.techmeme.com"] = "".join(row.format(n) for n in range(6)).encode()
-        leads, docs = collect.Collector(CFG, {}, now=1798700000).read_techmeme_page({"url": "https://www.techmeme.com/"})
-        self.assertEqual((len(leads), docs[0]["publisher"], docs[0]["title"], docs[0]["snippet"]), (6, "Reuters", "Acme AI story 0", "Details 0"))
-        self.assertEqual(leads[0]["date"], collect.when("2026-12-30T12:00:00Z"))
-        self.w.pages["www.techmeme.com"] = b"<html></html>"
+    def test_techmeme_full_list(self):
+        row = '<tr class="ritem"><td>10:4{0} PM &nbsp;&bull;</td><td><div class="rshr" id="s{0}" pml="261228p{0}"></div><cite>A B / <A HREF="https://www.reuters.com/">Reuters</A>:</cite>&nbsp; <a href="https://www.reuters.com/{0}?a=1&amp;b=2">Acme AI story {0}</a></td></tr>'
+        self.w.pages["www.techmeme.com"] = "\n".join(row.format(n) for n in range(10)).encode()
+        src = {"url": "https://www.techmeme.com/river"}
         with self.assertRaises(ValueError):
-            collect.Collector(CFG, {}).read_techmeme_page({"url": "https://www.techmeme.com/"})
+            collect.Collector(CFG, {}).read_techmeme_page(src)
+        self.w.pages["www.techmeme.com"] *= 2
+        leads, docs = collect.Collector(CFG, {}, now=1798700000).read_techmeme_page(src)
+        self.assertEqual((leads[0]["title"], docs[0]["publisher"], docs[0]["url"]), ("Acme AI story 0", "Reuters", "https://www.reuters.com/0?a=1&b=2"))
+        self.assertEqual(leads[0]["date"], collect.when("2026-12-29T03:40:00Z"))
 
     def test_backup_start_steps_aside(self):
         with tempfile.TemporaryDirectory() as t:

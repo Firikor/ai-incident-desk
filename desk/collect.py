@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from urllib.parse import quote, urljoin
+from zoneinfo import ZoneInfo
 
 from . import net
 from .text import X_LINK, clean_url, clip, host, on_domain, strip_html, x_post
@@ -176,22 +177,23 @@ class Collector:
         for i in parse_feed(net.request(src["url"])):
             m = re.search(r'<b>\s*<a\s+href="([^"]+)"[^>]*>(.*?)</a>\s*</b>(.*)', i["summary"], re.S | re.I)
             if m:
-                self.techmeme_item(m, i["date"], leads, docs)
+                self.techmeme_item(m.groups(), i["date"], leads, docs)
         return leads, docs
 
     def read_techmeme_page(self, src):
-        """The front page holds a day or more of headlines; the feed only the last few hours, too few for two runs a day."""
+        """Techmeme's list of every headline of the last few days. The feed only holds the newest 15, too few for a few runs a day."""
         page, leads, docs = net.request(src["url"]).decode("utf-8", "replace"), [], []
-        for m in re.finditer(r'<strong class="L\d"><a\b[^>]*?href="([^"]+)"[^>]*>(.*?)</a></strong>(.*?)</div>', page, re.S | re.I):
-            day = re.findall(r"/(\d\d)(\d\d)(\d\d)/[pi]\d+", page[max(0, m.start() - 900):m.start()])
-            date = when("20{}-{}-{}T12:00:00Z".format(*day[-1])) if day else None
-            self.techmeme_item(m, min(date or self.now, self.now), leads, docs)
-        if len(leads) < 5:
+        row = r'^\s*<td>\s*(\d+):(\d\d) ([AP])M.*?pml="(\d\d)(\d\d)(\d\d)p\d+".*?</cite>.*?<a\b[^>]*?href="([^"]+)"[^>]*>(.*?)</a>()'
+        for m in filter(None, (re.match(row, r, re.S | re.I) for r in re.split(r'<tr class="ritem">', page, flags=re.I)[1:])):
+            hour, minute, half, *day = m.groups()[:6]
+            t = datetime(2000 + int(day[0]), int(day[1]), int(day[2]), int(hour) % 12 + 12 * (half.upper() == "P"), int(minute), tzinfo=ZoneInfo("America/New_York"))
+            self.techmeme_item(m.groups()[6:], min(t.timestamp(), self.now), leads, docs)
+        if len(leads) < 15:
             raise ValueError("too few headlines found; the page layout may have changed")
         return leads, docs
 
     def techmeme_item(self, m, date, leads, docs):
-        url, title, extra = clean_url(m.group(1)), strip_html(m.group(2)), strip_html(m.group(3)).lstrip("—- ")
+        url, title, extra = clean_url(html.unescape(m[0])), strip_html(m[1]), strip_html(m[2]).lstrip("—- ")
         if not url:
             return
         p, kind = self.publisher(url)

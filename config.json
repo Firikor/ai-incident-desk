@@ -146,7 +146,7 @@
   },
   "leads": [
     {"name": "Techmeme", "type": "techmeme", "url": "https://www.techmeme.com/feed.xml"},
-    {"name": "Techmeme front page", "type": "techmeme_page", "url": "https://www.techmeme.com/"},
+    {"name": "Techmeme full list", "type": "techmeme_page", "url": "https://www.techmeme.com/river"},
     {"name": "Latent Space AI Twitter recap", "type": "newsletter", "url": "https://www.latent.space/feed"},
     {"name": "Zvi (Substack)", "type": "newsletter", "url": "https://thezvi.substack.com/feed"},
     {"name": "Simon Willison", "type": "feed", "url": "https://simonwillison.net/atom/everything/"},
