@@ -4,6 +4,9 @@ on:
     branches: [backtest]
 permissions:
   contents: read
+  models: read
+concurrency:
+  group: backtest
 jobs:
   replay:
     runs-on: ubuntu-latest
@@ -14,4 +17,5 @@ jobs:
         with: {python-version: "3.12"}
       - env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: python bt/run.py
+          GH: ${{ github.token }}
+        run: python bt/probe.py
