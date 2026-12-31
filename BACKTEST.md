@@ -78,13 +78,13 @@ What this does and does not show:
 
 The replay found three faults, since fixed: stories dropped although their own article came from a trusted outlet, "Disputed" labels where nobody had denied anything, and one hearing filed as many reports. Two more of the 13 events should now get through, but that has not been measured with the AI.
 
-## Second test of the AI's judgement (31 December)
+# Third test, evening of 31 December 2026: after fixing the AI's judgement
 
 Past weeks were replayed again with the real free AI. The free quota ran out before the December part was finished.
 
 | Period | Events | Reported | Notes |
 |---|---|---|---|
-| 5-7 October | 5 | 5 | Before the fixes below, on the strongest model. One of the five covers the right hearing but not its main revelation. The first test found 2 |
+| 5-7 October | 5 | 5 | Before the fixes below, on the strongest model. One of the five covers the right hearing but not its main revelation. The morning test found 2 |
 | 26-29 October, never tested before | 3 | 3 | After the fixes, on the two weaker models only |
 | 1-5 and 16-18 December | 13 | not finished | |
 
