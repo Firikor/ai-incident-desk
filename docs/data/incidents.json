@@ -1,6 +1,6 @@
 {
  "title": "AI Incident Desk",
- "generated": 1798708656.2176905,
+ "generated": 1798713769.1848426,
  "ai": true,
  "catching_up": false,
  "checking": 4,
@@ -8,197 +8,197 @@
   {
    "name": "404 Media",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "Anthropic",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "Ars Technica",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "BBC",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "BleepingComputer",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "Bluesky: Ethan Mollick",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "Bluesky: Gary Marcus",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "Bluesky: Nathan Lambert",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "Bluesky: Simon Willison",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "CNBC",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "Courthouse News",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "CyberScoop",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "Engadget",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "FBI",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "GDELT news search",
    "ok": false,
-   "last_ok": 1798708656.2176905
+   "last_ok": null
   },
   {
    "name": "Google",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "Google DeepMind",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "Hacker News: X posts",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "Hacker News: top stories",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "Krebs on Security",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "Latent Space AI Twitter recap",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "METR",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "MIT Technology Review",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "Microsoft",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "NVIDIA",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "New York Times",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "SecurityWeek",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "SiliconANGLE",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "Simon Willison",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "TechCrunch",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "Techmeme",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "The Decoder",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "The Guardian",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "The Hacker News",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "The Next Web",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "The Record",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "The Verge",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "Wired",
    "ok": true,
-   "last_ok": 1798708656.2176905
+   "last_ok": 1798713769.1848426
   },
   {
    "name": "Zvi (Substack)",
@@ -208,12 +208,48 @@
  ],
  "incidents": [
   {
+   "id": "5daa5aee6b",
+   "category": "incident",
+   "status": "reported",
+   "headline": "European banks restrict online services amid AI‑enabled cyberattacks",
+   "summary": "At least 18 banks in six European countries have limited their online banking services in the past two weeks. The restrictions are a precaution against possible AI‑driven cyberattacks.",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798713769.1848426,
+   "updated": 1798713769.1848426,
+   "history": [
+    {
+     "t": 1798713769.1848426,
+     "status": "reported"
+    }
+   ],
+   "search": "European banks cyberattacks",
+   "leads": [
+    {
+     "source": "The Record",
+     "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
+     "date": 1798675200.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Record",
+     "kind": "news",
+     "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
+     "title": "European banks shut off online services as cyberattacks surge",
+     "date": 1798675200.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
    "id": "9467b2c099",
    "category": "statement",
    "status": "confirmed",
-   "headline": "NSA urges action on cryptographic systems after AI discoveries",
-   "summary": "The NSA named several cryptographic algorithms as vulnerable to AI‑assisted discoveries and urged a faster shift to post‑quantum standards.",
-   "unknown": "",
+   "headline": "NSA identifies AI‑vulnerable algorithms and urges faster PQC shift",
+   "summary": "Reuters reports the NSA publicly named cryptographic algorithms it deems vulnerable to AI‑assisted discoveries and called for an accelerated transition to post‑quantum standards. The warning includes algorithms such as P‑256 and Ed25519.",
+   "unknown": "Specific timelines for the transition remain unclear.",
    "importance": 80,
    "created": 1798672494.9210153,
    "updated": 1798706635.5998225,
@@ -245,6 +281,11 @@
      "source": "The Hacker News",
      "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html",
      "date": 1798683470.0
+    },
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/washingtons-latest-encryption-warning-names-the-algorithms-companies-should-replace-first/",
+     "date": 1798710957.0
     }
    ],
    "evidence": [
@@ -308,6 +349,15 @@
      "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/",
      "title": "US Government Names Crypto Algorithms at Risk From AI Discoveries",
      "date": 1798705999.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/washingtons-latest-encryption-warning-names-the-algorithms-companies-should-replace-first/",
+     "title": "Washington's latest encryption warning names the algorithms companies should replace first",
+     "date": 1798710957.0,
      "stance": "supports",
      "derivative": false
     }
