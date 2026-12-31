@@ -1,79 +1,114 @@
 {
  "title": "AI Incident Desk",
- "generated": 1798713769.1848426,
+ "generated": 1798714078.540716,
  "ai": true,
  "catching_up": false,
- "checking": 4,
+ "checking": 5,
  "sources": [
   {
    "name": "404 Media",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
+  },
+  {
+   "name": "Al Jazeera",
+   "ok": true,
+   "last_ok": 1798714078.540716
   },
   {
    "name": "Anthropic",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "Ars Technica",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "BBC",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
+  },
+  {
+   "name": "BBC (2)",
+   "ok": true,
+   "last_ok": 1798714078.540716
+  },
+  {
+   "name": "Bank of England",
+   "ok": true,
+   "last_ok": 1798714078.540716
   },
   {
    "name": "BleepingComputer",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "Bluesky: Ethan Mollick",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "Bluesky: Gary Marcus",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "Bluesky: Nathan Lambert",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "Bluesky: Simon Willison",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "CNBC",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
+  },
+  {
+   "name": "City AM",
+   "ok": true,
+   "last_ok": 1798714078.540716
   },
   {
    "name": "Courthouse News",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "CyberScoop",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
+  },
+  {
+   "name": "EU data protection board",
+   "ok": true,
+   "last_ok": 1798714078.540716
   },
   {
    "name": "Engadget",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
+  },
+  {
+   "name": "European Commission",
+   "ok": true,
+   "last_ok": 1798714078.540716
+  },
+  {
+   "name": "European Commission (2)",
+   "ok": true,
+   "last_ok": 1798714078.540716
   },
   {
    "name": "FBI",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "GDELT news search",
@@ -83,122 +118,182 @@
   {
    "name": "Google",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "Google DeepMind",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "Hacker News: X posts",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "Hacker News: top stories",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "Krebs on Security",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "Latent Space AI Twitter recap",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "METR",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "MIT Technology Review",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "Microsoft",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
+  },
+  {
+   "name": "NIST",
+   "ok": true,
+   "last_ok": 1798714078.540716
   },
   {
    "name": "NVIDIA",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "New York Times",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "SecurityWeek",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "SiliconANGLE",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "Simon Willison",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
+  },
+  {
+   "name": "Sky News",
+   "ok": true,
+   "last_ok": 1798714078.540716
+  },
+  {
+   "name": "Sky News (2)",
+   "ok": true,
+   "last_ok": 1798714078.540716
   },
   {
    "name": "TechCrunch",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "Techmeme",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "The Decoder",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "The Guardian",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "The Hacker News",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "The Next Web",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "The Record",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "The Verge",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
+  },
+  {
+   "name": "UK FCA",
+   "ok": true,
+   "last_ok": 1798714078.540716
+  },
+  {
+   "name": "UK ICO",
+   "ok": false,
+   "last_ok": null
+  },
+  {
+   "name": "UK NCSC",
+   "ok": true,
+   "last_ok": 1798714078.540716
+  },
+  {
+   "name": "UK government",
+   "ok": true,
+   "last_ok": 1798714078.540716
+  },
+  {
+   "name": "UK government (2)",
+   "ok": true,
+   "last_ok": 1798714078.540716
+  },
+  {
+   "name": "US CISA",
+   "ok": true,
+   "last_ok": 1798714078.540716
+  },
+  {
+   "name": "US FDA",
+   "ok": true,
+   "last_ok": 1798714078.540716
+  },
+  {
+   "name": "US FTC",
+   "ok": true,
+   "last_ok": 1798714078.540716
+  },
+  {
+   "name": "US SEC",
+   "ok": true,
+   "last_ok": 1798714078.540716
   },
   {
    "name": "Wired",
    "ok": true,
-   "last_ok": 1798713769.1848426
+   "last_ok": 1798714078.540716
   },
   {
    "name": "Zvi (Substack)",
@@ -207,6 +302,114 @@
   }
  ],
  "incidents": [
+  {
+   "id": "a45211184b",
+   "category": "security",
+   "status": "confirmed",
+   "headline": "Google investigated by FBI after Gemini code theft",
+   "summary": "Sky News reports a hacker stole code from two of Google’s Gemini AI models and the FBI is now investigating. The Verge also notes the FBI is looking into the breach.",
+   "unknown": "",
+   "importance": 80,
+   "created": 1798672494.9210153,
+   "updated": 1798714078.540716,
+   "history": [
+    {
+     "t": 1798672494.9210153,
+     "status": "reported"
+    },
+    {
+     "t": 1798714078.540716,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Google Gemini hack",
+   "leads": [
+    {
+     "source": "The Verge",
+     "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+     "date": 1798640927.0
+    },
+    {
+     "source": "Sky News",
+     "url": "https://news.sky.com/story/code-stolen-from-advanced-ai-model-in-hack-on-google-13628561",
+     "date": 1798594440.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Verge",
+     "kind": "news",
+     "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+     "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+     "date": 1798640927.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Sky News",
+     "kind": "news",
+     "url": "https://news.sky.com/story/code-stolen-from-advanced-ai-model-in-hack-on-google-13628561",
+     "title": "Code stolen from advanced AI model as Google hacked",
+     "date": 1798594440.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Hacker News",
+     "kind": "news",
+     "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+     "title": "Google Confirms Hackers Stole Gemini 4 AI Model Code in Christmas Cyberattack",
+     "date": 1798560708.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/29/hackers-steal-code-of-googles-carbon-and-hydrogen-models/",
+     "title": "Hackers steal code of Google’s Carbon and Hydrogen models",
+     "date": 1798586665.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Guardian",
+     "kind": "news",
+     "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
+     "title": "Cyber-attackers steal code linked to Google’s Gemini AI models",
+     "date": 1798566611.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "BleepingComputer",
+     "kind": "news",
+     "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
+     "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
+     "date": 1798556416.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "SecurityWeek",
+     "kind": "news",
+     "url": "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/",
+     "title": "Google Working to Identify Hacker Who Stole Gemini AI Code",
+     "date": 1798567108.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "ABC Australia",
+     "kind": "news",
+     "url": "https://www.abc.net.au/news/2026-12-30/google-gemini-hack-stolen-code/107544416",
+     "title": "Google says hacker stole code of two Gemini AI models in data breach",
+     "date": 1798578900.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
   {
    "id": "5daa5aee6b",
    "category": "incident",
@@ -286,6 +489,16 @@
      "source": "The Decoder",
      "url": "https://the-decoder.com/washingtons-latest-encryption-warning-names-the-algorithms-companies-should-replace-first/",
      "date": 1798710957.0
+    },
+    {
+     "source": "Techmeme",
+     "url": "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/",
+     "date": 1798677302.0
+    },
+    {
+     "source": "Engadget",
+     "url": "https://www.engadget.com/2360813/us-lists-cybersecurity-standards-ai-risk/",
+     "date": 1798713778.0
     }
    ],
    "evidence": [
@@ -358,6 +571,15 @@
      "url": "https://the-decoder.com/washingtons-latest-encryption-warning-names-the-algorithms-companies-should-replace-first/",
      "title": "Washington's latest encryption warning names the algorithms companies should replace first",
      "date": 1798710957.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Engadget",
+     "kind": "news",
+     "url": "https://www.engadget.com/2360813/us-lists-cybersecurity-standards-ai-risk/",
+     "title": "US lists which cybersecurity standards are most at risk from AI cracking",
+     "date": 1798713778.0,
      "stance": "supports",
      "derivative": false
     }
@@ -452,42 +674,6 @@
      "url": "https://thenextweb.com/news/dgt-cyberattack-suspect-barcelona-ai-tool-guardia-civil",
      "title": "Spain holds suspect over traffic authority hack linked to AI tool",
      "date": 1798672672.0,
-     "stance": "supports",
-     "derivative": false
-    }
-   ]
-  },
-  {
-   "id": "c10a844a7c",
-   "category": "statement",
-   "status": "reported",
-   "headline": "US agencies flag Diffie‑Hellman, DSA and pairing‑based crypto as AI‑risk",
-   "summary": "SecurityWeek reported that U.S. agencies identified old Diffie‑Hellman groups, digital signature algorithms and pairing‑based cryptography as the most vulnerable to discoveries from AI labs. They urged immediate mitigation of these algorithms.",
-   "unknown": "",
-   "importance": 70,
-   "created": 1798678636.3190587,
-   "updated": 1798706491.276163,
-   "history": [
-    {
-     "t": 1798706491.276163,
-     "status": "reported"
-    }
-   ],
-   "search": "US agencies AI labs vulnerable",
-   "leads": [
-    {
-     "source": "Techmeme",
-     "url": "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/",
-     "date": 1798677302.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "SecurityWeek",
-     "kind": "news",
-     "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/",
-     "title": "US Government Names Crypto Algorithms at Risk From AI Discoveries",
-     "date": 1798705999.0,
      "stance": "supports",
      "derivative": false
     }
@@ -672,42 +858,6 @@
      "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
      "title": "AI-Assisted Hackers Abused HaloPSA Ticket API Weeks Before Halo2Shell Disclosure",
      "date": 1798679653.0,
-     "stance": "supports",
-     "derivative": false
-    }
-   ]
-  },
-  {
-   "id": "a45211184b",
-   "category": "security",
-   "status": "reported",
-   "headline": "Google’s Gemini AI code breach under FBI investigation",
-   "summary": "The Verge reports that the FBI is investigating the Gemini AI code breach.",
-   "unknown": "",
-   "importance": 80,
-   "created": 1798672494.9210153,
-   "updated": 1798679562.8305235,
-   "history": [
-    {
-     "t": 1798672494.9210153,
-     "status": "reported"
-    }
-   ],
-   "search": "Google Gemini hack",
-   "leads": [
-    {
-     "source": "The Verge",
-     "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
-     "date": 1798640927.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "The Verge",
-     "kind": "news",
-     "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
-     "title": "Google’s Gemini AI code breach is being investigated by the FBI",
-     "date": 1798640927.0,
      "stance": "supports",
      "derivative": false
     }
@@ -1425,7 +1575,7 @@
    "status": "confirmed",
    "headline": "Google says hackers stole code of Gemini 4 Hydrogen and Carbon",
    "summary": "Google disclosed that attackers copied the code for its Gemini 4 Hydrogen and Carbon models. The breach was reported in an SEC filing and company statements.",
-   "unknown": "It is unclear whether the stolen code included model weights.",
+   "unknown": "",
    "importance": 85,
    "created": 1798672494.9210153,
    "updated": 1798672494.9210153,
