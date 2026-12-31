@@ -314,10 +314,10 @@ class Desk:
         todo = [i for i in self.state["incidents"].values() if i["status"] != verify.HELD and i["headline"]
                 and self.now - i["created"] < 5 * 24 * H and i.get("proofed") != verify.proof_key(i)]
         for inc in todo:
-            if verify.fix_counts(inc):
+            if verify.fix_counts(inc) | verify.keep_warning(inc):
                 inc["updated"] = self.now
                 self.corrected.append(inc["id"])
-                self.log(f"corrected  {inc['headline']}  (count not in any source)")
+                self.log(f"corrected  {inc['headline']}  (count not in any source, or warning left out)")
         for k in range(0, min(len(todo), 30), 6) if self.llm.enabled else ():
             try:
                 fixed = verify.proofread(self.llm, todo[k:k + 6], self.now)
@@ -325,6 +325,7 @@ class Desk:
                 self.log("proofreading paused: no AI available")
                 return
             for inc, why in fixed:
+                verify.keep_warning(inc)
                 self.corrected.append(inc["id"])
                 self.log(f"corrected  {inc['headline']}  ({why})")
 

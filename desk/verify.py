@@ -15,6 +15,7 @@ For each claim, go through its numbered sources and give each a stance:
 For supports and contradicts, copy 4 to 12 consecutive words exactly from that source's title or text as "quote".
 Then, using ONLY the supporting sources and "known_support", write:
 - "headline": at most 14 words, plain and specific, no hype. Attribute it ("OpenAI says ...") if only a company says so.
+  For an official warning, the headline says who warns whom about what. A survey figure or background fact comes second.
 - "summary": two short sentences in your own words. No fact, name or figure that is not in those sources.
   If the sources rest on unnamed people or on another outlet's report, say so ("Reuters reports ..."), and never write it as
   the organisation's own statement.
@@ -67,10 +68,22 @@ def proofread(llm, incidents, now):
 
 
 def proof_key(i):
-    return f"3|{i['headline']}|{i['summary']}"
+    return f"4|{i['headline']}|{i['summary']}"
 
 
 NTH_TIME = re.compile(r"\b(?:first|second|third|fourth|fifth|sixth|\d+(?:st|nd|rd|th))\s+time\b", re.I)
+
+
+WARNING = re.compile(r"\b(warn\w*|urg(e|es|ed|ing)|alert\w*|cautions?|beware|advis(es|ory)|bans?|recalls?)\b", re.I)
+
+
+def keep_warning(i):
+    """If a regulator's own title is a warning, the headline must be one too."""
+    title = next((e["title"] for e in i["evidence"] if e["kind"] == "authority" and e["stance"] == "supports" and WARNING.search(e["title"])), None)
+    if not title or WARNING.search(i["headline"]):
+        return False
+    i["headline"] = clip(title, 160)
+    return True
 
 
 def fix_counts(i):

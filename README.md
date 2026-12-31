@@ -74,7 +74,7 @@ See `BACKTEST.md` for how it did on October to December 2026.
 - **Companies and news:** the feeds in `config.json`.
 - **Wider search:** GDELT, a free index of world news. It often refuses requests, so nothing depends on it. Google News does not allow automated reading, so each report has a Google News link to click instead.
 
-- **Regulators and safety agencies:** UK (FCA, ICO, NCSC, Bank of England, government), US (FTC, SEC, FDA, CISA, NIST, FBI) and EU. Their AI warnings are always kept, whatever the AI thinks of them.
+- **Regulators and safety agencies:** UK (FCA, CMA, NCSC, Bank of England, government), US (FTC, SEC, FDA, CISA, NIST, FBI) and EU. Their AI warnings are always kept, whatever the AI thinks of them. The UK's ICO blocks automated readers, so its news only arrives through other outlets.
 
 To catch up after a gap: Actions > Incident desk > Run workflow, and set how many hours to look back.
 

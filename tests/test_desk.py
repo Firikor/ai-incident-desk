@@ -385,6 +385,26 @@ class GuardTest(unittest.TestCase):
         verify.fix_counts(i)
         self.assertEqual(i["summary"], "Acme said security comes first.")
 
+    def test_real_official_warnings_are_recognised(self):
+        official = lambda t: pipeline.Desk.official({"kind": "authority", "title": t})
+        for t in ("FCA urges consumers to stay in control, as 1 in 8 comfortable letting AI agents invest on their behalf",
+                  "Check the firm before you invest, FCA warns, as AI scams rise",
+                  "Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector",
+                  "Defending Against Malicious Use of Agentic Offensive Frameworks",
+                  "CMA launches investigation into Meta's restrictions on AI agents"):
+            self.assertTrue(official(t), t)
+        for t in ("FCA fines Equifax over failures to protect consumer credit data", "FCA makes investment costs clearer and simpler",
+                  "Government announces new AI skills programme", "Making mortgages fit real lives, for all of life"):
+            self.assertFalse(official(t), t)
+
+    def test_warning_stays_in_the_headline(self):
+        ev = [{"kind": "authority", "stance": "supports", "title": "FCA urges consumers to stay in control of AI agents"}]
+        i = {"headline": "FCA says 1 in 8 adults comfortable with AI agents", "evidence": ev}
+        self.assertTrue(verify.keep_warning(i))
+        self.assertEqual(i["headline"], ev[0]["title"])
+        self.assertFalse(verify.keep_warning(i))
+        self.assertFalse(verify.keep_warning({"headline": "AISI tests a model", "evidence": [{"kind": "authority", "stance": "supports", "title": "AISI tests a model"}]}))
+
     def test_same_headline(self):
         self.assertTrue(verify.same_headline("Alibaba launches Qwen-Image-3.5 model preserving details across 100+ edits", "Alibaba releases Qwen-Image-3.5 model preserving details across edits"))
         self.assertFalse(verify.same_headline("Google releases Gemini 4 Neon model for faster coding", "Google releases Gemini 4 Hydrogen model for faster coding"))
