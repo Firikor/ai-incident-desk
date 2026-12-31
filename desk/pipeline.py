@@ -279,6 +279,11 @@ class Desk:
     def proofread(self):
         todo = [i for i in self.state["incidents"].values() if i["status"] != verify.HELD and i["headline"]
                 and self.now - i["created"] < 5 * 24 * H and i.get("proofed") != verify.proof_key(i)]
+        for inc in todo:
+            if verify.fix_counts(inc):
+                inc["updated"] = self.now
+                self.corrected.append(inc["id"])
+                self.log(f"corrected  {inc['headline']}  (count not in any source)")
         for k in range(0, min(len(todo), 30), 6) if self.llm.enabled else ():
             try:
                 fixed = verify.proofread(self.llm, todo[k:k + 6], self.now)

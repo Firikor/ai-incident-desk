@@ -57,6 +57,8 @@ Only reports scoring at least `send_min_importance` (70 in `config.json`) become
 
 - The AI only judges whether an article matches a claim. Fixed rules in `desk/verify.py` set the level.
 - The AI must copy words from the source as proof. If those words are not really there, its answer is ignored.
+- A second AI pass compares each headline with its sources before it is sent. If a sent report turns out to be worded wrongly, a message starting "Correction" follows.
+- An outlet that only repeats another one ("Reuters reports", "reportedly") does not count as a second source.
 - A headline or summary with a number that no source contains is thrown away.
 - An X post is never proof of an event. A listed person's post only proves what that person said.
 
@@ -68,7 +70,7 @@ See `BACKTEST.md` for how it did on October to December 2026.
 
 ## Where it looks
 
-- **X, for free:** daily AI Twitter recaps in newsletters, X posts linked on Techmeme and Hacker News, and X's public embed service to read the original post. This finds what is widely shared, often hours later. It does not see all of X.
+- **X, for free:** daily AI Twitter recaps in newsletters, X posts linked on Techmeme and Hacker News (under either `x.com` or `twitter.com`), and X's public embed service to read the original post. This finds what is widely shared, often hours later. It does not see all of X.
 - **Companies and news:** the feeds in `config.json`.
 - **Wider search:** GDELT, a free index of world news. It often refuses requests, so nothing depends on it. Google News does not allow automated reading, so each report has a Google News link to click instead.
 

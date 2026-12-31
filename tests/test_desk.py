@@ -339,6 +339,13 @@ class GuardTest(unittest.TestCase):
         self.assertEqual([(d["publisher"], d["kind"]) for d in docs], [("Reuters", "news"), ("OpenAI", "company")])
         self.assertEqual(len(top), 4)
 
+    def test_nth_time_needs_a_source(self):
+        i = {"headline": "Wyoming declares emergency for fourth time", "summary": "Fine.", "evidence": [
+            {"stance": "supports", "title": "Wyoming becomes fourth state to declare emergency"}]}
+        self.assertTrue(verify.fix_counts(i))
+        self.assertEqual((i["headline"], i["summary"]), ("Wyoming becomes fourth state to declare emergency", "Fine."))
+        self.assertFalse(verify.fix_counts({"headline": "Hacked for third time", "summary": "", "evidence": [{"stance": "supports", "title": "Acme hacked for a third time"}]}))
+
     def test_own_site(self):
         c = collect.Collector(CFG, {})
         self.assertEqual(c.own_site("https://www.notion.com/help/x", "Notion says customers were affected")[1], "company")

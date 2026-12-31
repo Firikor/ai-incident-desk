@@ -60,9 +60,8 @@ class LLM:
                 self.lanes += [(p, m) for m in chosen]
         return self.lanes
 
-    def ask(self, system, payload, max_tokens=2200, second=False):
-        lanes = self._lanes()
-        for p, model in (lanes[1:] + lanes[:1] if second else lanes):
+    def ask(self, system, payload, max_tokens=2200):
+        for p, model in self._lanes():
             lane = f"{p['name']}/{model}"
             if lane in self.down or self.calls.get(lane, 0) >= p["daily_calls_per_model"]:
                 continue
