@@ -137,6 +137,12 @@ def same_story(a, b, weigh):
     return sum(map(weigh, shared)) / small >= 0.42
 
 
+def same_headline(a, b):
+    """Nearly the same words, and neither names something the other does not: Gemini 4 Neon is not Gemini 4 Hydrogen."""
+    na, nb = names(a), names(b)
+    return jaccard(a, b) >= 0.65 and versions(a) == versions(b) and not (na - nb and nb - na)
+
+
 def evidence_from(d, stance, publishers):
     return {"id": d["id"], "publisher": d["publisher"], "group": d["group"], "kind": d["kind"], "url": d["url"],
             "title": d["title"], "text": clip(d.get("snippet"), 240), "date": d["date"], "stance": stance, "derivative": is_derivative(d, publishers)}

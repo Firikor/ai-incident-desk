@@ -339,6 +339,11 @@ class GuardTest(unittest.TestCase):
         self.assertEqual([(d["publisher"], d["kind"]) for d in docs], [("Reuters", "news"), ("OpenAI", "company")])
         self.assertEqual(len(top), 4)
 
+    def test_same_headline(self):
+        self.assertTrue(verify.same_headline("Alibaba launches Qwen-Image-3.5 model preserving details across 100+ edits", "Alibaba releases Qwen-Image-3.5 model preserving details across edits"))
+        self.assertFalse(verify.same_headline("Google releases Gemini 4 Neon model for faster coding", "Google releases Gemini 4 Hydrogen model for faster coding"))
+        self.assertFalse(verify.same_headline("OpenAI releases GPT-6.2 Astra model today", "OpenAI releases GPT-6.3 Astra model today"))
+
     def test_nth_time_needs_a_source(self):
         i = {"headline": "Wyoming declares emergency for fourth time", "summary": "Fine.", "evidence": [
             {"stance": "supports", "title": "Wyoming becomes fourth state to declare emergency"}]}
