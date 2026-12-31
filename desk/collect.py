@@ -182,7 +182,7 @@ class Collector:
     def read_techmeme_page(self, src):
         """The front page holds a day or more of headlines; the feed only the last few hours, too few for two runs a day."""
         page, leads, docs = net.request(src["url"]).decode("utf-8", "replace"), [], []
-        for m in re.finditer(r'<strong class="L\d"><a\b[^>]*?href="([^"]+)"[^>]*>(.*?)</a></strong>(.*?)</div>', page, re.S):
+        for m in re.finditer(r'<strong class="L\d"><a\b[^>]*?href="([^"]+)"[^>]*>(.*?)</a></strong>(.*?)</div>', page, re.S | re.I):
             day = re.findall(r"/(\d\d)(\d\d)(\d\d)/[pi]\d+", page[max(0, m.start() - 900):m.start()])
             date = when("20{}-{}-{}T12:00:00Z".format(*day[-1])) if day else None
             self.techmeme_item(m, min(date or self.now, self.now), leads, docs)

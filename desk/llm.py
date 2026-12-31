@@ -30,7 +30,7 @@ class LLM:
         if state["ai"].get("day") != day:
             state["ai"] = {"day": day, "calls": {}}
         self.calls, self.lanes, self.down, self.last = state["ai"]["calls"], None, set(), {}
-        self.errors = {}
+        self.errors, self.used = {}, {}
 
     @property
     def enabled(self):
@@ -73,6 +73,11 @@ class LLM:
                 body["reasoning_effort"] = "low"
             for attempt in range(3):
                 wait = 7 - (time.time() - self.last.get(lane, 0))
+                size = len(body["messages"][0]["content"] + body["messages"][1]["content"]) // 4 + 900
+                if p.get("tokens_per_minute"):  # a refused question costs time and gains nothing, so stay under the limit
+                    while (used := [u for u in self.used.get(lane, []) if time.time() - u[0] < 60]) and sum(u[1] for u in used) + size > p["tokens_per_minute"]:
+                        time.sleep(max(1, 61 - (time.time() - used[0][0])))
+                    self.used[lane] = used + [(time.time(), size)]
                 if wait > 0:
                     time.sleep(wait)
                 self.last[lane] = time.time()

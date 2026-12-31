@@ -47,14 +47,16 @@ def clip(s, n):
 
 def drop_absences(s):
     """Removes sentences about what a source left out ("He did not mention ..."). They tell the reader nothing."""
-    keep = [x for x in re.split(r"(?<=[.!?])\s+", s or "") if not re.search(
-        r"\b(?:(?:do|does|did) not|doesn't|didn't|no) (?:mention|specify|state|say|provide|include)\w*\b|\bnot (?:mentioned|specified|stated) in\b", x, re.I)]
+    s = re.sub(r",?\s+(?:but|and|though|although)\s+(?:it\s+)?(?:do|does|did) not (?:mention|specify|state|provide|include|detail|elaborate)\w*\b[^.!?]*", "", s or "", flags=re.I)
+    keep = [x for x in re.split(r"(?<=[.!?])\s+", s) if not re.search(
+        r"\b(?:(?:do|does|did) not|doesn't|didn't|no) (?:mention|specify|state|say|provide|include|detail|elaborate)\w*\b|\bnot (?:mentioned|specified|stated) in\b"
+        r"|\bno (?:further|other|additional) (?:details|information)\b", x, re.I)]
     return " ".join(keep)
 
 
 def tokens(s):
     out = []
-    for w in re.findall(r"[a-z0-9][a-z0-9.+-]*", (s or "").lower().replace("’", "'")):
+    for w in re.findall(r"[a-z0-9][a-z0-9.+-]*", re.sub("[\u2010-\u2013]", "-", (s or "").lower().replace("’", "'"))):  # AI likes odd hyphens
         w = w.strip(".-+")
         if len(w) < 2 or w in STOP:
             continue
@@ -76,12 +78,38 @@ def numbers(s):
 
 def normal(s):
     s = (s or "").lower().replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
-    return re.sub(r"[^a-z0-9%$.' ]+", " ", re.sub(r"\s+", " ", s)).split()
+    # A full stop only counts inside a word or number (5.5), not where a sentence happens to end.
+    return [w for w in (w.strip(".'") for w in re.sub(r"[^a-z0-9%$.' ]+", " ", re.sub(r"\s+", " ", s)).split()) if w]
 
 
 def names(s):
     """Capitalised words and anything with a digit: who and what a headline is about."""
     return set(tokens(" ".join(re.findall(r"\b(?:[A-Z][\w.&'-]*|\w*\d[\w.-]*)", (s or "").replace("’", "'")))))
+
+
+COMMON_NAMES = {"prime minister", "white house", "chief executive", "united states", "united kingdom", "european union", "new year", "big tech"}
+CALENDAR = set("monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december".split())
+
+
+def foreign_names(s, known):
+    """Names in s that the known text does not contain. Free models sometimes fill in a name from memory, such as last
+    year's prime minister. Spelling out an abbreviation that the text does use is fine."""
+    s = (s or "").replace("’", "'")
+    words = s.split()
+    if sum(w[:1].isupper() for w in words) > 0.8 * len(words) and len(words) > 5:
+        return []  # a headline in title case: capitals say nothing here
+    have, short = set(tokens(known)) | set(normal(known)), {w.replace(".", "") for w in re.findall(r"\b[A-Z][A-Z.]+\b", known or "")}
+    out = []
+    for run in re.findall(r"[A-Z][\w'-]*[a-z][\w'-]*(?:\s+[A-Z][\w'-]*[a-z][\w'-]*)+", s):
+        ws = [re.sub(r"'s?$", "", w) for w in run.split()]
+        for a, b in zip(ws, ws[1:]):
+            pair = f"{a} {b}".lower()
+            if any(set(tokens(w)) & have or w.lower() in have or w.lower() in CALENDAR for w in (a, b)) or pair in COMMON_NAMES:
+                continue
+            if any(a[0] + b[0] in x for x in short):
+                continue
+            out.append(f"{a} {b}")
+    return out
 
 
 def versions(s):

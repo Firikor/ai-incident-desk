@@ -1,7 +1,7 @@
 """Decides how well a claim is backed. The AI only says whether a source matches a claim; this file sets the verdict."""
 import re
 
-from .text import clip, contains_quote, drop_absences, jaccard, names, numbers, tokens, versions
+from .text import clip, contains_quote, drop_absences, foreign_names, jaccard, names, numbers, tokens, versions
 
 CONFIRMED, OFFICIAL, REPORTED, DISPUTED, HELD = "confirmed", "official", "reported", "disputed", "held"
 
@@ -86,6 +86,20 @@ def keep_warning(i):
     return True
 
 
+def fix_names(i):
+    """Every person or organisation in a report must be named by one of its sources."""
+    known = " ".join([f"{e['publisher']} {e['title']} {e.get('text', '')}" for e in i["evidence"]]
+                     + [f"{x['source']} {x.get('x_name', '')} {x.get('x_text', '')}" for x in i.get("leads", [])])
+    changed = False
+    if foreign_names(i["headline"], known):
+        i["headline"] = next((e["title"] for e in i["evidence"] if e["stance"] == "supports"), i["headline"])
+        changed = True
+    keep = [x for x in re.split(r"(?<=[.!?])\s+", i["summary"] or "") if not foreign_names(x, known)]
+    if " ".join(keep) != (i["summary"] or ""):
+        i["summary"], changed = " ".join(keep), True
+    return changed
+
+
 def fix_counts(i):
     """'For the fourth time' is only allowed if a source says so. Free models tend to misread 'the fourth state to'."""
     known = " ".join(e["title"] + " " + e.get("text", "") for e in i["evidence"]).lower()
@@ -165,6 +179,20 @@ def evidence_from(d, stance, publishers):
             "title": d["title"], "text": clip(d.get("snippet"), 240), "date": d["date"], "stance": stance, "derivative": is_derivative(d, publishers)}
 
 
+def by_quote(docs, stances):
+    """Free models sometimes quote one source under the number of another. The quote shows which one was meant."""
+    says = [d["title"] + " " + d.get("snippet", "") for d in docs]
+    out = {s.get("n"): s for s in stances}
+    for n, s in list(out.items()):
+        if s.get("stance") not in ("supports", "contradicts") or isinstance(n, int) and 0 < n <= len(says) and contains_quote(says[n - 1], s.get("quote")):
+            continue
+        real = [m for m, t in enumerate(says, 1) if contains_quote(t, s.get("quote"))]
+        if len(real) == 1 and out.get(real[0], {}).get("stance") not in ("supports", "contradicts"):
+            out[real[0]] = s
+            out.pop(n)
+    return out
+
+
 def judge(llm, batch, publishers, weigh=lambda t: 1):
     """batch: [(incident, [candidate docs])]. Adds evidence and wording to each incident."""
     if not llm.enabled:
@@ -188,7 +216,7 @@ def judge(llm, batch, publishers, weigh=lambda t: 1):
         a = answers.get(inc["id"])
         if not a:
             continue  # asked again next time
-        stances = {s.get("n"): s for s in a.get("stances", []) if isinstance(s, dict)}
+        stances = by_quote(docs, [s for s in a.get("stances", []) if isinstance(s, dict)])
         for n, d in enumerate(docs, 1):
             s = stances.get(n, {})
             inc["judged"].append(d["id"])
