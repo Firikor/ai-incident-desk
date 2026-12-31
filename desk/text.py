@@ -13,7 +13,7 @@ reports first using use used""".split())
 AI_TERMS = re.compile(r"""\b(ai|a\.i\.|agi|llms?|gpt[-\w.]*|chatgpt|openai|anthropic|claude|opus|sonnet|fable|mythos|gemini|deepmind|deepseek|qwen|
 mistral|llama|grok|xai|copilot|codex|hugging\s?face|chatbots?|deepfakes?|artificial\s+intelligence|machine\s+learning|
 neural|agentic|language\s+models?|foundation\s+models?|frontier\s+models?|generative|jailbreak\w*|prompt\s+injection|metr|
-arc-agi|benchmarks?|midjourney|perplexity|superintelligence|sora|cursor|nvidia)\b""", re.I | re.X)
+arc-agi|benchmarks?|midjourney|perplexity|super\s?intelligence|ai-\w+|sora|cursor|nvidia)\b""", re.I | re.X)
 
 SIGNAL_TERMS = {
     "security": re.compile(r"\b(hack\w*|breach\w*|leak\w*|exploit\w*|vulnerabilit\w+|malware|ransomware|stolen|exfiltrat\w+|jailbreak\w*|prompt injection|cve-\d+|zero-day|attack\w*|compromis\w+|backdoor\w*)\b", re.I),
@@ -23,6 +23,10 @@ SIGNAL_TERMS = {
     "statement": re.compile(r"\b(warns?|warned|says|said|tells|told|calls (for|on)|pledg\w+|declar\w+|propos\w+|urges?|vows?|demands?|admits?|resign\w*|steps down|quits|predicts?|statement|testif\w+|apologi\w+|risk (report|rating|level)|denies|denied|ceo|co-?founder)\b", re.I),
 }
 CATEGORIES = tuple(SIGNAL_TERMS)
+# What a regulator or safety agency does when something matters to the public.
+OFFICIAL_ACTION = re.compile(r"\b(warn\w*|urg(e|es|ed|ing)|alerts?|advis(es|ed|ory|ories)|caution\w*|beware|stay in control|threats?|unsafe|recall\w*|"
+                             r"ban(s|ned)?|fin(es|ed)|sue[sd]?|charg(es|ed)|investigat\w+|probe\w*|enforcement|suspend\w*|halt\w*|scams?|fraud\w*|"
+                             r"malicious\w*|attack\w*|exploit\w*|vulnerabilit\w+|take action)\b", re.I)
 # Business news and routine product posts. Only used to rank leads when no AI key is set.
 ROUTINE = re.compile(r"\b(raises?|raised|funding|valuation|series [a-f]|ipo|s-1|shares?|stock|bonds?|debt|loan|revenue|earnings|quarter(ly)?|profit|investors?|invests?|"
                      r"acquir\w+|acquisition|merger|stake|deal|lease|data cent(er|re)s?|gigawatts?|hir(es|ing|ed)|appoints?|ads?|advert\w+|pricing|partner\w*|"

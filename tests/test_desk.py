@@ -20,6 +20,7 @@ NOW = time.time()
 with open(os.path.join(ROOT, "config.json"), encoding="utf-8") as _f:
     CFG = json.load(_f)
 # Everyone and everything in these tests is invented.
+CFG["limits"]["news_searches_per_run"] = 6  # switched off in real use, still tested
 CFG["people"]["dana_example"] = "Dana Example"
 CFG["companies"].append({"name": "Example Labs", "domains": ["labs.example"], "x": ["examplelabs"], "feed": "https://labs.example/feed"})
 
@@ -217,6 +218,48 @@ class DeskTest(unittest.TestCase):
             self.assertEqual(c.execute("SELECT count(*) FROM reports WHERE id='twin'").fetchone()[0], 0)
             c.close()
 
+    def test_official_warning_cannot_be_dropped(self):
+        title = "FCA urges consumers to stay in control, as 1 in 8 comfortable letting AI agents invest on their behalf"
+        self.w.pages["www.fca.org.uk"] = rss((title, "https://www.fca.org.uk/news/press-releases/x", 60, "Never share your bank login with an AI agent.", ""),
+                                             ("FCA fines a broker", "https://www.fca.org.uk/news/press-releases/y", 2, "", ""))
+        d = self.run_desk(now=NOW)
+        self.assertFalse([i for i in d.state["incidents"].values() if "FCA" in i["claim"]], "older than the first look back")
+        # The scripted AI knows nothing about the FCA, so it drops the item; it must be kept anyway.
+        with mock.patch.dict(self.w.TOPICS, {"no-such-topic": ("statement", title, "")}):
+            d = self.run_desk(env={"GROQ_API_KEY": "k", "LOOK_BACK_HOURS": "96"})
+            i = self.by(d, "AI agents invest")
+        self.assertEqual((i["status"], i["importance"], i["evidence"][0]["publisher"]), ("official", 75, "UK FCA"))
+        self.assertFalse([i for i in d.state["incidents"].values() if "broker" in i["claim"]])
+        # Once ticked off as seen by mistake, it still gets a second look, but only one.
+        lost = pipeline.Desk(CFG, {}, {}, log=quiet).state
+        lost["seen"] = {collect.sid("https://www.fca.org.uk/news/press-releases/x"): NOW}
+        env = {"GROQ_API_KEY": "k", "LOOK_BACK_HOURS": "96"}
+        with mock.patch.dict(self.w.TOPICS, {"no-such-topic": ("statement", title, "")}):
+            d = self.run_desk(lost, env)
+            self.by(d, "AI agents invest")
+            self.assertEqual(self.run_desk(d.state, env, NOW + 60).changed, [])
+
+    def test_techmeme_front_page(self):
+        row = '<a href="/261230/p{0}#a261230p{0}"></a><div class="ii"><strong class="L3"><a class="ourh" href="https://www.reuters.com/{0}">Acme AI story {0}</a></strong>&nbsp; —&nbsp; Details {0}</div>'
+        self.w.pages["www.techmeme.com"] = "".join(row.format(n) for n in range(6)).encode()
+        leads, docs = collect.Collector(CFG, {}, now=1798700000).read_techmeme_page({"url": "https://www.techmeme.com/"})
+        self.assertEqual((len(leads), docs[0]["publisher"], docs[0]["title"], docs[0]["snippet"]), (6, "Reuters", "Acme AI story 0", "Details 0"))
+        self.assertEqual(leads[0]["date"], collect.when("2026-12-30T12:00:00Z"))
+        self.w.pages["www.techmeme.com"] = b"<html></html>"
+        with self.assertRaises(ValueError):
+            collect.Collector(CFG, {}).read_techmeme_page({"url": "https://www.techmeme.com/"})
+
+    def test_backup_start_steps_aside(self):
+        with tempfile.TemporaryDirectory() as t:
+            os.makedirs(os.path.join(t, "docs"))
+            with open(os.path.join(t, "config.json"), "w", encoding="utf-8") as f:
+                json.dump(CFG, f)
+            with mock.patch("builtins.print"), mock.patch.dict(os.environ, {"GROQ_API_KEY": "k", "SKIP_IF_RUN_WITHIN_HOURS": "13"}):
+                self.assertTrue(pipeline.main(t), "nothing has run yet")
+                self.assertFalse(pipeline.main(t), "just ran")
+                os.environ["SKIP_IF_RUN_WITHIN_HOURS"] = "0"
+                self.assertTrue(pipeline.main(t), "a real start always runs")
+
     def test_correction_is_sent_once(self):
         with tempfile.TemporaryDirectory() as t:
             path, state = os.path.join(t, "desk.db"), {}
@@ -315,6 +358,8 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(v([self.ev("Someone", kind="person")], "security"), "held", "a person's post only backs what they said")
         self.assertEqual(v([self.ev("A", "x"), self.ev("B", "y", stance="contradicts")], "security"), "disputed")
         self.assertEqual(v([], "record"), "held")
+        self.assertEqual(v([self.ev("FCA", kind="authority")], "statement"), "official")
+        self.assertEqual(v([self.ev("FCA", "a b c", kind="authority"), self.ev("BBC", "x y z")], "statement"), "confirmed")
 
     def test_derivative(self):
         d = {"publisher": "The Verge", "title": "Acme was hacked, according to the Wall Street Journal", "snippet": ""}
@@ -339,10 +384,48 @@ class GuardTest(unittest.TestCase):
         self.assertEqual([(d["publisher"], d["kind"]) for d in docs], [("Reuters", "news"), ("OpenAI", "company")])
         self.assertEqual(len(top), 4)
 
+    def check_one(self, title, claim, stance, own=False, quote=""):
+        d = collect.doc("https://www.bbc.co.uk/1", title, "", {"name": "BBC"}, "news", NOW)
+        i = dict(self.inc(), claim=claim, leads=[{"id": d["id"]}] if own else [])
+        fake = mock.Mock(enabled=True)
+        fake.ask.return_value = {"claims": [{"id": "a", "stances": [{"n": 1, "stance": stance, "quote": quote}]}]}
+        verify.judge(fake, [(i, [d])], ["BBC"])
+        return [e["stance"] for e in i["evidence"]]
+
+    def test_a_story_is_backed_by_its_own_article(self):
+        title, claim = "At a hearing, Acme's strategy chief pledged faster safety reports", "Acme's strategy chief pledged faster safety reports at a hearing"
+        self.assertEqual(self.check_one(title, claim, "unrelated", own=True), ["supports"])
+        self.assertEqual(self.check_one(title, claim, "unrelated"), [])
+
+    def test_no_dispute_without_a_denial(self):
+        self.assertEqual(self.check_one("Customers can now run our models", "Acme lets customers run models", "contradicts", quote="can now run our models"), [])
+        self.assertEqual(self.check_one("Acme denies customers can run its models", "Acme lets customers run models", "contradicts"), ["contradicts"])
+        self.assertEqual(self.check_one("The Acme claim was false, court finds", "Acme lets customers run models", "contradicts", quote="Acme claim was false"), ["contradicts"])
+
     def test_absences_are_dropped(self):
         i = {"headline": "Acme puts security first", "summary": "Acme said security comes first. She did not mention any law.", "evidence": []}
         verify.fix_counts(i)
         self.assertEqual(i["summary"], "Acme said security comes first.")
+
+    def test_real_official_warnings_are_recognised(self):
+        official = lambda t: pipeline.Desk.official({"kind": "authority", "title": t})
+        for t in ("FCA urges consumers to stay in control, as 1 in 8 comfortable letting AI agents invest on their behalf",
+                  "Check the firm before you invest, FCA warns, as AI scams rise",
+                  "Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector",
+                  "Defending Against Malicious Use of Agentic Offensive Frameworks",
+                  "CMA launches investigation into Meta's restrictions on AI agents"):
+            self.assertTrue(official(t), t)
+        for t in ("FCA fines Equifax over failures to protect consumer credit data", "FCA makes investment costs clearer and simpler",
+                  "Government announces new AI skills programme", "Making mortgages fit real lives, for all of life"):
+            self.assertFalse(official(t), t)
+
+    def test_warning_stays_in_the_headline(self):
+        ev = [{"kind": "authority", "stance": "supports", "title": "FCA urges consumers to stay in control of AI agents"}]
+        i = {"headline": "FCA says 1 in 8 adults comfortable with AI agents", "evidence": ev}
+        self.assertTrue(verify.keep_warning(i))
+        self.assertEqual(i["headline"], ev[0]["title"])
+        self.assertFalse(verify.keep_warning(i))
+        self.assertFalse(verify.keep_warning({"headline": "AISI tests a model", "evidence": [{"kind": "authority", "stance": "supports", "title": "AISI tests a model"}]}))
 
     def test_same_headline(self):
         self.assertTrue(verify.same_headline("Alibaba launches Qwen-Image-3.5 model preserving details across 100+ edits", "Alibaba releases Qwen-Image-3.5 model preserving details across edits"))
@@ -374,6 +457,14 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(clean_url("https://www.ft.com/a?accessToken=z&sharetype=gift&token=q&id=7"), "https://www.ft.com/a?id=7")
         self.assertEqual(clean_url("https://www.theverge.com/a?view_token=eyJ.x"), "https://www.theverge.com/a")
         self.assertTrue(contains_quote("OpenAI’s model, Lumen, was hacked", "openai's model Lumen was"))
+
+    def test_dates_as_sites_really_write_them(self):
+        want = collect.when("2026-12-29T10:00:00Z")
+        for t in ("Tuesday, December 29, 2026 - 10:00", "Tue, 29 Dec 2026 10:00:00 GMT", "29 December 2026 10:00", "Dec. 29th, 2026, 10:00 a.m.", "29/12/2026 10:00", "12/29/2026 10:00"):
+            self.assertEqual(collect.when(t), want, t)
+        self.assertEqual(collect.when("December 29, 2026 1:30 p.m."), want + 3.5 * 3600)
+        for t in ("", None, "yesterday", "Foo 31, 2026", "31/02/2026"):
+            self.assertIsNone(collect.when(t), t)
 
     def test_damaged_feed_is_salvaged(self):
         self.assertEqual(len(collect.parse_feed(rss(("Good", "https://a.example/1", 1, "", ""), ("Bad & broken", "https://a.example/2", 1, "", "")))), 1)

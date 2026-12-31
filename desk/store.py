@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS updates (
   message TEXT NOT NULL, created TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS updates_by_report ON updates(report_id, id);
 """
-LEVEL = {"confirmed": "Confirmed", "official": "Company or speaker only", "reported": "One source so far", "disputed": "Disputed"}
+LEVEL = {"confirmed": "Confirmed", "official": "Straight from the source", "reported": "One source so far", "disputed": "Disputed"}
 
 
 def iso(t):

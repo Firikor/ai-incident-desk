@@ -20,18 +20,45 @@ def sid(url):
     return hashlib.sha1(url.encode()).hexdigest()[:14]
 
 
+MONTHS = {m: n for n, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
+
+
 def when(s):
+    """Reads the date formats that feeds really use, not only the ones the standards allow. None if there is no date."""
+    s = re.sub(r"\s+", " ", s or "").strip()
     if not s:
         return None
-    s = s.strip()
-    try:
-        d = parsedate_to_datetime(s)
-    except (ValueError, TypeError, IndexError):
+    standard = re.match(r"([A-Za-z]{3,9},? )?\d{1,2} [A-Za-z]{3} \d{2,4} \d", s)  # the mail parser guesses wrongly at anything else
+    for read in ([parsedate_to_datetime] if standard else []) + [lambda x: datetime.fromisoformat(x.replace("Z", "+00:00"))]:
         try:
-            d = datetime.fromisoformat(s.replace("Z", "+00:00"))
-        except ValueError:
-            return None
-    return (d if d.tzinfo else d.replace(tzinfo=timezone.utc)).timestamp()
+            d = read(s)
+            return (d if d.tzinfo else d.replace(tzinfo=timezone.utc)).timestamp()
+        except (ValueError, TypeError, IndexError):
+            continue
+    m = re.search(r"\b(\d{1,2})(?:st|nd|rd|th)? ([A-Za-z]{3})[a-z]*\.?,? (20\d\d)", s)
+    day, month, year = m.groups() if m else (None, None, None)
+    if not m:
+        m = re.search(r"\b([A-Za-z]{3})[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?,? (20\d\d)", s)
+        month, day, year = m.groups() if m else (None, None, None)
+    if not m:
+        m = re.search(r"\b(20\d\d)-(\d\d)-(\d\d)", s)
+        year, month, day = m.groups() if m else (None, None, None)
+    if not m:
+        m = re.search(r"\b(\d{1,2})/(\d{1,2})/(20\d\d)", s)
+        if m and int(m.group(2)) > 12:
+            month, day, year = m.groups()  # American order
+        elif m:
+            day, month, year = m.groups()
+    if not m:
+        return None
+    clock = re.search(r"\b(\d{1,2}):(\d\d)", s)
+    pm = re.search(r"\bp\.?m\b", s, re.I)
+    try:
+        month = int(month) if month.isdigit() else MONTHS[month.lower()]
+        h, mi = (int(clock.group(1)), int(clock.group(2))) if clock else (0, 0)
+        return datetime(int(year), month, int(day), h + 12 if pm and h < 12 else h, mi, tzinfo=timezone.utc).timestamp()
+    except (ValueError, KeyError):
+        return None
 
 
 def parse_feed(raw):
@@ -92,7 +119,7 @@ def doc(url, title, snippet, pub, kind, date):
 class Collector:
     def __init__(self, cfg, state, now=None):
         self.cfg, self.state, self.now = cfg, state, now or time.time()
-        self.publishers = [(p, "news") for p in cfg["trusted"]] + [(p, "company") for p in cfg["companies"]]
+        self.publishers = [(p, p.get("kind", "news")) for p in cfg["trusted"]] + [(p, "company") for p in cfg["companies"]]
 
     def publisher(self, url):
         owner = re.match(r"https://github\.com/([\w-]+)/", url or "")
@@ -110,9 +137,9 @@ class Collector:
         return None, None
 
     # Each reader returns (leads, trusted headlines).
-    def read_publisher(self, p, kind):
-        if "feed" in p:
-            items = parse_feed(net.request(p["feed"]))
+    def read_publisher(self, p, kind, feed=None):
+        if feed:
+            items = parse_feed(net.request(feed))
         else:
             items = self.read_page(p)
         leads, docs = [], []
@@ -148,20 +175,32 @@ class Collector:
         leads, docs = [], []
         for i in parse_feed(net.request(src["url"])):
             m = re.search(r'<b>\s*<a\s+href="([^"]+)"[^>]*>(.*?)</a>\s*</b>(.*)', i["summary"], re.S | re.I)
-            if not m:
-                continue
-            url, title = clean_url(m.group(1)), strip_html(m.group(2))
-            extra = strip_html(m.group(3)).lstrip("—- ")
-            if not url:
-                continue
-            p, kind = self.publisher(url)
-            x = x_post(url)
-            if not p and not x:  # Techmeme's editors chose this link, so its address can be trusted to be the real one
-                p, kind = self.own_site(url, title)
-            leads.append(lead(x[1] if x else url, title, f"{p['name']} via Techmeme" if p else src["name"], i["date"], kind or "lead", extra, x))
-            if p:
-                docs.append(doc(url, title, extra, p, kind, i["date"]))
+            if m:
+                self.techmeme_item(m, i["date"], leads, docs)
         return leads, docs
+
+    def read_techmeme_page(self, src):
+        """The front page holds a day or more of headlines; the feed only the last few hours, too few for two runs a day."""
+        page, leads, docs = net.request(src["url"]).decode("utf-8", "replace"), [], []
+        for m in re.finditer(r'<strong class="L\d"><a\b[^>]*?href="([^"]+)"[^>]*>(.*?)</a></strong>(.*?)</div>', page, re.S):
+            day = re.findall(r"/(\d\d)(\d\d)(\d\d)/[pi]\d+", page[max(0, m.start() - 900):m.start()])
+            date = when("20{}-{}-{}T12:00:00Z".format(*day[-1])) if day else None
+            self.techmeme_item(m, min(date or self.now, self.now), leads, docs)
+        if len(leads) < 5:
+            raise ValueError("too few headlines found; the page layout may have changed")
+        return leads, docs
+
+    def techmeme_item(self, m, date, leads, docs):
+        url, title, extra = clean_url(m.group(1)), strip_html(m.group(2)), strip_html(m.group(3)).lstrip("—- ")
+        if not url:
+            return
+        p, kind = self.publisher(url)
+        x = x_post(url)
+        if not p and not x:  # Techmeme's editors chose this link, so its address can be trusted to be the real one
+            p, kind = self.own_site(url, title)
+        leads.append(lead(x[1] if x else url, title, f"{p['name']} via Techmeme" if p else "Techmeme", date, kind or "lead", extra, x))
+        if p:
+            docs.append(doc(url, title, extra, p, kind, date))
 
     def read_newsletter(self, src):
         """Newsletters that recap AI Twitter: every paragraph that links an X post becomes a lead."""
@@ -251,7 +290,12 @@ class Collector:
         return leads, []
 
     def run(self, x_key="", pasted=""):
-        jobs = [(p["name"], self.read_publisher, (p, k)) for p, k in self.publishers if "feed" in p or "page" in p]
+        jobs = []
+        for p, k in self.publishers:
+            feeds = p.get("feeds") or ([p["feed"]] if "feed" in p else [])
+            jobs += [(p["name"] + (f" ({n})" if n > 1 else ""), self.read_publisher, (p, k, f)) for n, f in enumerate(feeds, 1)]
+            if "page" in p:
+                jobs.append((p["name"], self.read_publisher, (p, k)))
         jobs += [(s["name"], getattr(self, "read_" + s["type"]), (s,)) for s in self.cfg["leads"]]
         if x_key:
             jobs.append(("X API", self.read_x_api, (x_key,)))
@@ -267,6 +311,7 @@ class Collector:
             for name, (ls, ds), err in pool.map(do, jobs):
                 h = health.setdefault(name, {"last_ok": None})
                 h["error"], h["count"] = err, len(ls)
+                h["undated"] = sum(s["date"] is None for s in ls)
                 if not err:
                     h["last_ok"] = self.now
                     # Undated items cannot be told apart from old ones, so the first visit only takes note of them.

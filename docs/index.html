@@ -76,7 +76,7 @@ article p{max-width:42rem;margin:.4rem 0}
 </div>
 <noscript>This page needs JavaScript to show the reports. The same reports are in feed.xml.</noscript>
 <script>
-const KEY={confirmed:["Confirmed","Two separate trusted outlets, or one plus the company or speaker"],official:["Company or speaker only","They said it themselves; nobody has checked it"],reported:["One source","One trusted outlet, or several with the same owner or text"],disputed:["Disputed","A trusted source denies or contradicts it"]};
+const KEY={confirmed:["Confirmed","Two separate trusted outlets, or one plus the company, speaker or regulator"],official:["Straight from the source","The company, person or regulator said it themselves; no outlet has backed it yet"],reported:["One source","One trusted outlet, or several with the same owner or text"],disputed:["Disputed","A trusted source denies or contradicts it"]};
 const CAT={security:"Hack or breach",record:"Record",capability:"New capability",incident:"Failure or harm",statement:"Statement"};
 const $=id=>document.getElementById(id);
 const el=(tag,cls,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids.filter(k=>k!=null&&k!==""));return e};
@@ -120,8 +120,8 @@ function draw(){
 }
 function side(){
   const age=Date.now()/1000-data.generated,f=$("fresh"),bad=data.sources.filter(s=>!s.ok);
-  f.className="fresh"+(age>10800?" stale":"");
-  f.textContent="Last checked "+ago(age)+"."+(age>10800?" The desk may have stopped; newer events could be missing.":"")+(data.checking?" "+data.checking+(data.checking===1?" claim is":" claims are")+" waiting for a trusted source and not shown.":"");
+  f.className="fresh"+(age>86400?" stale":"");
+  f.textContent="Last checked "+ago(age)+"."+(age>86400?" The desk may have stopped; newer events could be missing.":"")+(data.checking?" "+data.checking+(data.checking===1?" claim is":" claims are")+" waiting for a trusted source and not shown.":"");
   const d=el("details","",el("summary","",data.sources.length-bad.length+" of "+data.sources.length+" sources working"));
   d.append(el("ul","",...data.sources.map(s=>el("li",s.ok?"":"bad",s.name+(s.ok?"":" (not answering)")))));
   const rss=el("a","","RSS feed");rss.href="feed.xml";
