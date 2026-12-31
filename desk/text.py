@@ -41,6 +41,13 @@ def clip(s, n):
     return s if len(s) <= n else s[: n - 1].rsplit(" ", 1)[0] + "…"
 
 
+def drop_absences(s):
+    """Removes sentences about what a source left out ("He did not mention ..."). They tell the reader nothing."""
+    keep = [x for x in re.split(r"(?<=[.!?])\s+", s or "") if not re.search(
+        r"\b(?:(?:do|does|did) not|doesn't|didn't|no) (?:mention|specify|state|say|provide|include)\w*\b|\bnot (?:mentioned|specified|stated) in\b", x, re.I)]
+    return " ".join(keep)
+
+
 def tokens(s):
     out = []
     for w in re.findall(r"[a-z0-9][a-z0-9.+-]*", (s or "").lower().replace("’", "'")):

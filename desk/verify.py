@@ -1,7 +1,7 @@
 """Decides how well a claim is backed. The AI only says whether a source matches a claim; this file sets the verdict."""
 import re
 
-from .text import clip, contains_quote, jaccard, names, numbers, tokens, versions
+from .text import clip, contains_quote, drop_absences, jaccard, names, numbers, tokens, versions
 
 CONFIRMED, OFFICIAL, REPORTED, DISPUTED, HELD = "confirmed", "official", "reported", "disputed", "held"
 
@@ -57,6 +57,7 @@ def proofread(llm, incidents, now):
         head, summ = clip(a.get("headline"), 130), clip(a.get("summary"), 420)
         # If the correction is unusable, the source's own headline is the safe choice.
         i["headline"] = head if head and numbers(head) <= numbers(known) else yes[0]["title"]
+        summ = drop_absences(summ)
         i["summary"] = summ if summ and numbers(summ) <= numbers(known) else ""
         i["proofed"] = proof_key(i)
         i["updated"] = now
@@ -65,7 +66,7 @@ def proofread(llm, incidents, now):
 
 
 def proof_key(i):
-    return f"2|{i['headline']}|{i['summary']}"
+    return f"3|{i['headline']}|{i['summary']}"
 
 
 NTH_TIME = re.compile(r"\b(?:first|second|third|fourth|fifth|sixth|\d+(?:st|nd|rd|th))\s+time\b", re.I)
@@ -79,6 +80,7 @@ def fix_counts(i):
     if bad(i["headline"]):
         i["headline"] = next((e["title"] for e in i["evidence"] if e["stance"] == "supports"), i["headline"])
         changed = True
+    i["summary"] = drop_absences(i["summary"])
     if bad(i["summary"]):
         i["summary"], changed = "", True
     return changed

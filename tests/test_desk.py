@@ -339,6 +339,11 @@ class GuardTest(unittest.TestCase):
         self.assertEqual([(d["publisher"], d["kind"]) for d in docs], [("Reuters", "news"), ("OpenAI", "company")])
         self.assertEqual(len(top), 4)
 
+    def test_absences_are_dropped(self):
+        i = {"headline": "Acme puts security first", "summary": "Acme said security comes first. She did not mention any law.", "evidence": []}
+        verify.fix_counts(i)
+        self.assertEqual(i["summary"], "Acme said security comes first.")
+
     def test_same_headline(self):
         self.assertTrue(verify.same_headline("Alibaba launches Qwen-Image-3.5 model preserving details across 100+ edits", "Alibaba releases Qwen-Image-3.5 model preserving details across edits"))
         self.assertFalse(verify.same_headline("Google releases Gemini 4 Neon model for faster coding", "Google releases Gemini 4 Hydrogen model for faster coding"))
