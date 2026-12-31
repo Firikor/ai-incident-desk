@@ -1,6 +1,6 @@
 {
  "title": "AI Incident Desk",
- "generated": 1798679423.4837947,
+ "generated": 1798679562.8305235,
  "ai": true,
  "catching_up": false,
  "checking": 4,
@@ -8,72 +8,72 @@
   {
    "name": "404 Media",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "Anthropic",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "Ars Technica",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "BBC",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "BleepingComputer",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "Bluesky: Ethan Mollick",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "Bluesky: Gary Marcus",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "Bluesky: Nathan Lambert",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "Bluesky: Simon Willison",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "CNBC",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "Courthouse News",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "CyberScoop",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "Engadget",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "FBI",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "GDELT news search",
@@ -83,140 +83,176 @@
   {
    "name": "Google",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "Google DeepMind",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "Hacker News: X posts",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "Hacker News: top stories",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "Krebs on Security",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "Latent Space AI Twitter recap",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "METR",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "MIT Technology Review",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "Microsoft",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "NVIDIA",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "New York Times",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "SecurityWeek",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "SiliconANGLE",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "Simon Willison",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "TechCrunch",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "Techmeme",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "The Decoder",
-   "ok": true,
+   "ok": false,
    "last_ok": 1798679423.4837947
   },
   {
    "name": "The Guardian",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "The Hacker News",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "The Next Web",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "The Record",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "The Verge",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "Wired",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   },
   {
    "name": "Zvi (Substack)",
    "ok": true,
-   "last_ok": 1798679423.4837947
+   "last_ok": 1798679562.8305235
   }
  ],
  "incidents": [
   {
+   "id": "a45211184b",
+   "category": "security",
+   "status": "reported",
+   "headline": "Google’s Gemini AI code breach under FBI investigation",
+   "summary": "The Verge reports that the FBI is investigating the Gemini AI code breach.",
+   "unknown": "",
+   "importance": 80,
+   "created": 1798672494.9210153,
+   "updated": 1798679562.8305235,
+   "history": [
+    {
+     "t": 1798672494.9210153,
+     "status": "reported"
+    }
+   ],
+   "search": "Google Gemini hack",
+   "leads": [
+    {
+     "source": "The Verge",
+     "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+     "date": 1798640927.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Verge",
+     "kind": "news",
+     "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+     "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+     "date": 1798640927.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
    "id": "37eccff671",
    "category": "statement",
    "status": "disputed",
-   "headline": "SpaceX halted employee access to Anthropic models after a terms‑of‑service breach",
-   "summary": "SiliconANGLE and other outlets report that SpaceX employees were barred from using Anthropic’s AI models after the company discovered a breach of Anthropic’s terms of service. The suspension followed internal use of the models to train SpaceX’s Grok system.",
+   "headline": "SpaceX suspends employee access to Anthropic models over AI distillation",
+   "summary": "SiliconANGLE reports SpaceX blocked staff from using Anthropic’s models. The Next Web notes Musk disputed related claims.",
    "unknown": "",
    "importance": 60,
    "created": 1798678636.3190587,
-   "updated": 1798679423.4837947,
+   "updated": 1798679562.8305235,
    "history": [
     {
      "t": 1798678636.3190587,
@@ -262,6 +298,51 @@
      "date": 1798652115.0,
      "stance": "supports",
      "derivative": true
+    }
+   ]
+  },
+  {
+   "id": "b752b6a3d0",
+   "category": "security",
+   "status": "confirmed",
+   "headline": "Wyoming Becomes Fourth State to Declare Cyber Emergency in December",
+   "summary": "Wyoming announced a state of emergency after a series of cyberattacks in December, becoming the fourth state to do so that month. The attacks disrupted services and exposed personal data.",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798678636.3190587,
+   "updated": 1798679562.8305235,
+   "history": [
+    {
+     "t": 1798678636.3190587,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Wyoming cyber emergency December",
+   "leads": [
+    {
+     "source": "SecurityWeek",
+     "url": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
+     "date": 1798621401.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "SecurityWeek",
+     "kind": "news",
+     "url": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
+     "title": "Wyoming Becomes Fourth State to Declare Cyber Emergency in December",
+     "date": 1798621401.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "BleepingComputer",
+     "kind": "news",
+     "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
+     "title": "Wyoming declares state of emergency after flood of cyberattacks",
+     "date": 1798561963.0,
+     "stance": "supports",
+     "derivative": false
     }
    ]
   },
@@ -789,51 +870,6 @@
    ]
   },
   {
-   "id": "b752b6a3d0",
-   "category": "security",
-   "status": "confirmed",
-   "headline": "Wyoming declares cyber emergency for fourth time in December",
-   "summary": "Wyoming announced a state of emergency after a series of cyberattacks in December, becoming the fourth state to do so that month. The attacks disrupted services and exposed personal data.",
-   "unknown": "",
-   "importance": 70,
-   "created": 1798678636.3190587,
-   "updated": 1798678636.3190587,
-   "history": [
-    {
-     "t": 1798678636.3190587,
-     "status": "confirmed"
-    }
-   ],
-   "search": "Wyoming cyber emergency December",
-   "leads": [
-    {
-     "source": "SecurityWeek",
-     "url": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
-     "date": 1798621401.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "SecurityWeek",
-     "kind": "news",
-     "url": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
-     "title": "Wyoming Becomes Fourth State to Declare Cyber Emergency in December",
-     "date": 1798621401.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "BleepingComputer",
-     "kind": "news",
-     "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
-     "title": "Wyoming declares state of emergency after flood of cyberattacks",
-     "date": 1798561963.0,
-     "stance": "supports",
-     "derivative": false
-    }
-   ]
-  },
-  {
    "id": "1ee00bde59",
    "category": "statement",
    "status": "reported",
@@ -864,42 +900,6 @@
      "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation",
      "title": "Musk disputes report on SpaceX’s use of Claude to train Grok",
      "date": 1798649257.0,
-     "stance": "supports",
-     "derivative": false
-    }
-   ]
-  },
-  {
-   "id": "a45211184b",
-   "category": "security",
-   "status": "reported",
-   "headline": "Google’s Gemini AI code breach under FBI investigation",
-   "summary": "The Verge reports that the FBI is investigating the breach of Google’s Gemini AI code. Google confirmed that hackers stole code from two Gemini models.",
-   "unknown": "",
-   "importance": 80,
-   "created": 1798672494.9210153,
-   "updated": 1798672494.9210153,
-   "history": [
-    {
-     "t": 1798672494.9210153,
-     "status": "reported"
-    }
-   ],
-   "search": "Google Gemini hack",
-   "leads": [
-    {
-     "source": "The Verge",
-     "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
-     "date": 1798640927.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "The Verge",
-     "kind": "news",
-     "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
-     "title": "Google’s Gemini AI code breach is being investigated by the FBI",
-     "date": 1798640927.0,
      "stance": "supports",
      "derivative": false
     }
