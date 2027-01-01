@@ -661,6 +661,12 @@ class GuardTest(unittest.TestCase):
         for fine in ("The incoming Senate Majority Leader called for laws.", "Jane Roe called for laws."):
             self.assertEqual(keep_qualifiers(fine, src), fine)
 
+    def test_abbreviations_vouch_only_for_their_full_name(self):
+        src = "UK PM Jane Roe warns AI may outpace control, citing an AISI finding that RSI has accelerated, as NIST and DOD agree"
+        self.assertEqual(foreign_names("UK PM Rex Stone warns AI could outpace human control", src), ["Rex Stone"])
+        for fine in ("The National Institute of Standards and Technology agrees", "The Department of Defense agrees"):
+            self.assertEqual(foreign_names(fine, src), [])
+
     def test_quotes_find_their_source(self):
         self.assertTrue(contains_quote("Meet Orbit 5, aka Big Cheese. It has 1T parameters.", "Meet Orbit 5, aka Big Cheese"))
         self.assertFalse(contains_quote("Orbit 5.5 is here today", "Orbit 5 is here"))

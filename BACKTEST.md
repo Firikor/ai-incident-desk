@@ -86,7 +86,7 @@ Past weeks were replayed again with the real free AI. The free quota ran out bef
 |---|---|---|---|
 | 5-7 October | 5 | 5 | Before the fixes below, on the strongest model. One of the five covers the right hearing but not its main revelation. The morning test found 2 |
 | 26-29 October, never tested before | 3 | 3 | After the fixes, on the two weaker models only |
-| 1-5 and 16-18 December | 13 | not finished | |
+| 1-5 and 16-18 December | 13 | not finished | Tested on 1 January, see below |
 
 What went wrong, and what was done about it:
 
@@ -96,3 +96,12 @@ What went wrong, and what was done about it:
 - One story could appear as two reports. Reports resting on the same articles are now joined.
 
 All 23 reports of the retest were compared with the source headlines by hand. None contradicted its source and none was a duplicate.
+
+# Fourth test, 1 January 2027: December
+
+| Period | Events | Reported | Notes |
+|---|---|---|---|
+| 16-18 December, never tested before | 5 | 5 | Complete. The strongest model ran out after a day and a half, the weaker ones did the rest |
+| 1-5 December | 8 | 2 | Not a fair score: the free AI ran out on 2 December. Four more were picked out as important and were waiting to be checked. One came after that, and one (New Mexico) has no source in the data |
+
+All 80 reports with a source were compared with their source headlines. One was wrong: it again named the wrong British prime minister. The check for names accepted it because the letters of the name also occur inside an abbreviation in the article. An abbreviation now only vouches for its own full name. Run over the 169 sourced reports of the last three tests, the new check finds both wrong names.
