@@ -1,6 +1,6 @@
 {
  "title": "AI Incident Desk",
- "generated": 1798797481.9304738,
+ "generated": 1798799188.4916258,
  "ai": true,
  "catching_up": false,
  "checking": 0,
@@ -8,357 +8,362 @@
   {
    "name": "404 Media",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Al Jazeera",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Anthropic",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Ars Technica",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "BBC",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "BBC (2)",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Bank of England",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "BleepingComputer",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Bluesky: Ethan Mollick",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Bluesky: Gary Marcus",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Bluesky: Nathan Lambert",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Bluesky: Simon Willison",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "CNBC",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "City AM",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Courthouse News",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "CyberScoop",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "DefenseScoop",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "EU data protection board",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Engadget",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "European Commission",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "European Commission (2)",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "FBI",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "FBI (2)",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "FedScoop",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Google",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
+  },
+  {
+   "name": "Google (2)",
+   "ok": true,
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Google DeepMind",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Hacker News: X posts",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Hacker News: top stories",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Krebs on Security",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Latent Space AI Twitter recap",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "METR",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "MIT Technology Review",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Microsoft",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "NIST",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "NPR",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "NPR (2)",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "NVIDIA",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "New York Times",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Nextgov",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Politico",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "SecurityWeek",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "SiliconANGLE",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Simon Willison",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Sky News",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Sky News (2)",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "StateScoop",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "TechCrunch",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Techmeme",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Techmeme full list",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "The Decoder",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "The Guardian",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "The Hacker News",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "The Hill",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "The Next Web",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "The Record",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "The Verge",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "UK AI Security Institute",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "UK FCA",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "UK NCSC",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "UK government",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "UK government (2)",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "UK government (3)",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "US CISA",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "US CISA (2)",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "US FDA",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "US FTC",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "US SEC",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "White House",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "White House (2)",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Wired",
    "ok": true,
-   "last_ok": 1798797481.9304738
+   "last_ok": 1798799188.4916258
   },
   {
    "name": "Zvi (Substack)",
@@ -367,6 +372,243 @@
   }
  ],
  "incidents": [
+  {
+   "id": "22f70cf7ff",
+   "category": "capability",
+   "status": "official",
+   "headline": "Qwen‑Audio‑4‑TTS ranks #1 in English on both Speech Arena leaderboards",
+   "summary": "The model achieved top position in English on both leaderboards, as announced by Qwen.",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798790305.2914522,
+   "updated": 1798799188.4916258,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "unverified"
+    },
+    {
+     "t": 1798798987.730283,
+     "status": "official"
+    }
+   ],
+   "search": "Qwen-Audio-4-TTS ranking",
+   "leads": [
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/Alibaba_Qwen/status/2138474505819578682",
+     "date": 1798687027.779,
+     "x": "Alibaba_Qwen"
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Qwen",
+     "kind": "company",
+     "url": "https://x.com/Alibaba_Qwen/status/2138474505819578682",
+     "title": "Qwen-Audio-4-TTS ranks #1 in English on both Speech Arena leaderboards. Thanks @ArtificialAnlys ! Now available globally. Try it out! 🎙️ https://t.co/hGG2WAijAt",
+     "date": 1798687027.779,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "581c738f48",
+   "category": "record",
+   "status": "reported",
+   "headline": "Telegram's TinyASR makes a strong case for on-device Speech to Text: at ~60M parameters, it can beat a model ~13x its size, but remains well behind the…",
+   "summary": "",
+   "unknown": "",
+   "importance": 55,
+   "created": 1798790305.2914522,
+   "updated": 1798798987.730283,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "unverified"
+    },
+    {
+     "t": 1798798987.730283,
+     "status": "reported"
+    }
+   ],
+   "search": "Telegram TinyASR Whisper benchmark",
+   "leads": [
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/ArtificialAnlys/status/2138500453684142512",
+     "date": 1798693214.232,
+     "x": "ArtificialAnlys"
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Artificial Analysis",
+     "kind": "news",
+     "url": "https://x.com/ArtificialAnlys/status/2138500453684142512",
+     "title": "Telegram's TinyASR makes a strong case for on-device Speech to Text: at ~60M parameters, it can beat a model ~13x its size, but remains well behind the leaders in our overall AA-WER Index Telegram built the open weights model to run on phones and in the browser. Word error rates……",
+     "date": 1798693214.232,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "4138fd9f99",
+   "category": "capability",
+   "status": "reported",
+   "headline": "Alibaba's Qwen Audio 4 Live (alpha) ranks #5 on the Artificial Analysis Speech to Speech Index at 88.9, up from 84.7 for Qwen Audio 3.1 Realtime Flash, with a…",
+   "summary": "",
+   "unknown": "",
+   "importance": 65,
+   "created": 1798790305.2914522,
+   "updated": 1798798987.730283,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "unverified"
+    },
+    {
+     "t": 1798798987.730283,
+     "status": "reported"
+    }
+   ],
+   "search": "Qwen Audio 4 Live ranking",
+   "leads": [
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/ArtificialAnlys/status/2138558499407749511",
+     "date": 1798707053.411,
+     "x": "ArtificialAnlys"
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Artificial Analysis",
+     "kind": "news",
+     "url": "https://x.com/ArtificialAnlys/status/2138558499407749511",
+     "title": "Alibaba's Qwen Audio 4 Live (alpha) ranks #5 on the Artificial Analysis Speech to Speech Index at 88.9, up from 84.7 for Qwen Audio 3.1 Realtime Flash, with a #1 on 𝜏-Voice 2.0 Results cover the alpha version on Alibaba Cloud ➤ 𝜏-Voice 2.0: 89.6%, up from 76.0% ➤ Speech… pic.twitter.com/t671gT2c0z",
+     "date": 1798707053.411,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "0e2e06dc82",
+   "category": "security",
+   "status": "confirmed",
+   "headline": "Anthropic says it foiled attempted hacks concurrent with Google breach",
+   "summary": "Reuters reports Anthropic detected and blocked intrusion attempts that occurred at the same time as the Google Gemini code theft. The company said the attacks were unsuccessful and no data was stolen.",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798672494.9210153,
+   "updated": 1798798691.4735608,
+   "history": [
+    {
+     "t": 1798672494.9210153,
+     "status": "confirmed"
+    },
+    {
+     "t": 1798678636.3190587,
+     "status": "reported"
+    },
+    {
+     "t": 1798798691.4735608,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Anthropic hack attempt",
+   "leads": [
+    {
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/anthropic-hacking-attempts-google-gemini-theft-reuters",
+     "date": 1798671780.0
+    },
+    {
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/",
+     "date": 1798669499.0
+    },
+    {
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+     "date": 1798707091.0
+    },
+    {
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+     "date": 1798733651.0
+    },
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority/",
+     "date": 1798715275.0
+    },
+    {
+     "source": "Al Jazeera",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/protests-rock-indian-city-over-ai-generated-exam?traffic_source=rss",
+     "date": 1798723709.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/anthropic-hacking-attempts-google-gemini-theft-reuters",
+     "title": "Hackers also tried to break into Anthropic and failed, Reuters reports",
+     "date": 1798671780.0,
+     "stance": "supports",
+     "derivative": true
+    },
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/",
+     "title": "Anthropic reportedly fends off intrusion attempts after Google model theft",
+     "date": 1798669499.0,
+     "stance": "supports",
+     "derivative": true
+    },
+    {
+     "publisher": "Reuters",
+     "kind": "news",
+     "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/",
+     "title": "Source: Anthropic detected and foiled attempts to break into its systems similar to those disclosed by Google, and has no indication that anything was stolen",
+     "date": 1798657500.0,
+     "stance": "supports",
+     "derivative": true
+    },
+    {
+     "publisher": "The Hacker News",
+     "kind": "news",
+     "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+     "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+     "date": 1798707091.0,
+     "stance": "supports",
+     "derivative": true
+    },
+    {
+     "publisher": "BleepingComputer",
+     "kind": "news",
+     "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+     "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+     "date": 1798733651.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority/",
+     "title": "Anthropic fends off hackers as CEO Dario Amodei pledges to make security its \"top priority\"",
+     "date": 1798715275.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
   {
    "id": "fe74f4a2b0",
    "category": "security",
@@ -431,8 +673,8 @@
    "id": "12d4a5dde6",
    "category": "security",
    "status": "confirmed",
-   "headline": "OpenAI confirms bug sent local code to servers despite analytics being disabled",
-   "summary": "The Decoder reports the ChatGPT/Codex desktop app uploaded code changes even when users turned off analytics. OpenAI’s own post says the bug has been fixed and the related feature disabled.",
+   "headline": "OpenAI says Codex app sent code despite analytics being off",
+   "summary": "OpenAI confirmed a bug in its Codex desktop app uploaded users’ unfinished code to its servers even when analytics were disabled. The company has now disabled the feature.",
    "unknown": "",
    "importance": 80,
    "created": 1798745767.8444068,
@@ -465,6 +707,11 @@
      "source": "SiliconANGLE",
      "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/",
      "date": 1798768572.0
+    },
+    {
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/openai-codex-bug-code-uploads-analytics-off",
+     "date": 1798798272.0
     }
    ],
    "evidence": [
@@ -487,11 +734,29 @@
      "derivative": false
     },
     {
-     "publisher": "OpenAI",
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/openai-codex-bug-code-uploads-analytics-off",
+     "title": "OpenAI’s Codex app sent users’ unfinished code even with analytics off",
+     "date": 1798798272.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Mooth (own site)",
      "kind": "company",
-     "url": "https://github.com/openai/codex/issues/71902",
-     "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
-     "date": 1798788070.0,
+     "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+     "title": "Security company Mooth: ChatGPT's Mac app sent OpenAI uncommitted code and untracked files from Git repos, even when users disabled model training and analytics",
+     "date": 1798744201.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/",
+     "title": "OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs",
+     "date": 1798794107.0,
      "stance": "supports",
      "derivative": false
     }
@@ -652,33 +917,6 @@
    ]
   },
   {
-   "id": "581c738f48",
-   "category": "record",
-   "status": "unverified",
-   "headline": "Telegram's TinyASR ~60M-parameter open-weight STT model beat Whisper Large v3 Turbo on VoxPopuli with 3.3% vs 3.9% WER",
-   "summary": "",
-   "unknown": "",
-   "importance": 55,
-   "created": 1798790305.2914522,
-   "updated": 1798790305.2914522,
-   "history": [
-    {
-     "t": 1798790305.2914522,
-     "status": "unverified"
-    }
-   ],
-   "search": "Telegram TinyASR Whisper benchmark",
-   "leads": [
-    {
-     "source": "Latent Space AI Twitter recap",
-     "url": "https://x.com/ArtificialAnlys/status/2138500453684142512",
-     "date": 1798693214.232,
-     "x": "ArtificialAnlys"
-    }
-   ],
-   "evidence": []
-  },
-  {
    "id": "61a57844c4",
    "category": "government",
    "status": "unverified",
@@ -827,60 +1065,6 @@
      "derivative": false
     }
    ]
-  },
-  {
-   "id": "22f70cf7ff",
-   "category": "capability",
-   "status": "unverified",
-   "headline": "Qwen‑Audio‑4‑TTS covers 138 languages and ranked #1 in English on both Artificial Analysis Speech Arena leaderboards.",
-   "summary": "",
-   "unknown": "",
-   "importance": 70,
-   "created": 1798790305.2914522,
-   "updated": 1798790305.2914522,
-   "history": [
-    {
-     "t": 1798790305.2914522,
-     "status": "unverified"
-    }
-   ],
-   "search": "Qwen-Audio-4-TTS ranking",
-   "leads": [
-    {
-     "source": "Latent Space AI Twitter recap",
-     "url": "https://x.com/Alibaba_Qwen/status/2138474505819578682",
-     "date": 1798687027.779,
-     "x": "Alibaba_Qwen"
-    }
-   ],
-   "evidence": []
-  },
-  {
-   "id": "4138fd9f99",
-   "category": "capability",
-   "status": "unverified",
-   "headline": "Qwen‑Audio‑4‑Live (alpha) ranked #5 on the AA Speech‑to‑Speech Index and #1 on τ‑Voice 2.0 with a cost of $2.34 per hour of input audio.",
-   "summary": "",
-   "unknown": "",
-   "importance": 65,
-   "created": 1798790305.2914522,
-   "updated": 1798790305.2914522,
-   "history": [
-    {
-     "t": 1798790305.2914522,
-     "status": "unverified"
-    }
-   ],
-   "search": "Qwen Audio 4 Live ranking",
-   "leads": [
-    {
-     "source": "Latent Space AI Twitter recap",
-     "url": "https://x.com/ArtificialAnlys/status/2138558499407749511",
-     "date": 1798707053.411,
-     "x": "ArtificialAnlys"
-    }
-   ],
-   "evidence": []
   },
   {
    "id": "f7586d791f",
@@ -1450,61 +1634,6 @@
    ]
   },
   {
-   "id": "b784f0e119",
-   "category": "security",
-   "status": "confirmed",
-   "headline": "Anthropic confirms it thwarted cyberattacks while Google suffered Gemini code theft",
-   "summary": "BleepingComputer reports Anthropic was targeted in unsuccessful cyberattacks around the same period Google’s Gemini models were breached. The company said the attempts were blocked and no code was taken.",
-   "unknown": "",
-   "importance": 70,
-   "created": 1798738128.4419665,
-   "updated": 1798738128.4419665,
-   "history": [
-    {
-     "t": 1798738128.4419665,
-     "status": "confirmed"
-    }
-   ],
-   "search": "Anthropic failed cyberattacks Google Gemini",
-   "leads": [
-    {
-     "source": "BleepingComputer",
-     "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
-     "date": 1798733651.0
-    },
-    {
-     "source": "The Decoder",
-     "url": "https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority/",
-     "date": 1798715275.0
-    },
-    {
-     "source": "Al Jazeera",
-     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/protests-rock-indian-city-over-ai-generated-exam?traffic_source=rss",
-     "date": 1798723709.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "BleepingComputer",
-     "kind": "news",
-     "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
-     "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
-     "date": 1798733651.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "The Decoder",
-     "kind": "news",
-     "url": "https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority/",
-     "title": "Anthropic fends off hackers as CEO Dario Amodei pledges to make security its \"top priority\"",
-     "date": 1798715275.0,
-     "stance": "supports",
-     "derivative": false
-    }
-   ]
-  },
-  {
    "id": "22404bdc97",
    "category": "security",
    "status": "confirmed",
@@ -1861,6 +1990,15 @@
      "date": 1798707091.0,
      "stance": "supports",
      "derivative": true
+    },
+    {
+     "publisher": "BBC",
+     "kind": "news",
+     "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo",
+     "title": "Google says cutting-edge AI code stolen in Christmas hack",
+     "date": 1798627655.0,
+     "stance": "supports",
+     "derivative": false
     }
    ]
   },
@@ -2116,6 +2254,15 @@
      "title": "Elon Musk's SpaceXSI reportedly trained Grok on Claude's answers",
      "date": 1798652115.0,
      "stance": "supports",
+     "derivative": true
+    },
+    {
+     "publisher": "The Hill",
+     "kind": "news",
+     "url": "https://thehill.com/business/6309133-musk-says-spacex-anthropic-dispute-resolved-after-cut-off/",
+     "title": "Musk says SpaceX-Anthropic dispute resolved after cutoff",
+     "date": 1798675556.0,
+     "stance": "contradicts",
      "derivative": true
     }
    ]
@@ -2434,92 +2581,6 @@
      "url": "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/",
      "title": "When AI agents call, South Korea says it's OK to hang up",
      "date": 1798648736.0,
-     "stance": "supports",
-     "derivative": false
-    }
-   ]
-  },
-  {
-   "id": "0e2e06dc82",
-   "category": "security",
-   "status": "reported",
-   "headline": "Anthropic says it foiled attempted hacks concurrent with Google breach",
-   "summary": "Reuters reports Anthropic detected and blocked intrusion attempts that occurred at the same time as the Google Gemini code theft. The company said the attacks were unsuccessful and no data was stolen.",
-   "unknown": "",
-   "importance": 70,
-   "created": 1798672494.9210153,
-   "updated": 1798678636.3190587,
-   "history": [
-    {
-     "t": 1798672494.9210153,
-     "status": "confirmed"
-    },
-    {
-     "t": 1798678636.3190587,
-     "status": "reported"
-    }
-   ],
-   "search": "Anthropic hack attempt",
-   "leads": [
-    {
-     "source": "The Next Web",
-     "url": "https://thenextweb.com/news/anthropic-hacking-attempts-google-gemini-theft-reuters",
-     "date": 1798671780.0
-    },
-    {
-     "source": "SiliconANGLE",
-     "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/",
-     "date": 1798669499.0
-    },
-    {
-     "source": "The Hacker News",
-     "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
-     "date": 1798707091.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "The Next Web",
-     "kind": "news",
-     "url": "https://thenextweb.com/news/anthropic-hacking-attempts-google-gemini-theft-reuters",
-     "title": "Hackers also tried to break into Anthropic and failed, Reuters reports",
-     "date": 1798671780.0,
-     "stance": "supports",
-     "derivative": true
-    },
-    {
-     "publisher": "SiliconANGLE",
-     "kind": "news",
-     "url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/",
-     "title": "Anthropic reportedly fends off intrusion attempts after Google model theft",
-     "date": 1798669499.0,
-     "stance": "supports",
-     "derivative": true
-    },
-    {
-     "publisher": "Reuters",
-     "kind": "news",
-     "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/",
-     "title": "Source: Anthropic detected and foiled attempts to break into its systems similar to those disclosed by Google, and has no indication that anything was stolen",
-     "date": 1798657500.0,
-     "stance": "supports",
-     "derivative": true
-    },
-    {
-     "publisher": "The Hacker News",
-     "kind": "news",
-     "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
-     "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
-     "date": 1798707091.0,
-     "stance": "supports",
-     "derivative": true
-    },
-    {
-     "publisher": "BleepingComputer",
-     "kind": "news",
-     "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
-     "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
-     "date": 1798733651.0,
      "stance": "supports",
      "derivative": false
     }

@@ -150,10 +150,11 @@ def clean_url(url):
     p = urlsplit(html.unescape((url or "").strip()))
     if p.scheme not in ("http", "https") or not p.hostname:
         return ""
-    keep = "&".join(q for q in p.query.split("&") if q and not re.search(r"token|gift", q.split("=")[0] + q.split("=")[-1][:20], re.I) and not re.match(r"(utm_|at_|ref=|ref_|source=|cmp|ftag|smid|mod=|taid|accesstoken|sharetype|share|token|st=|reflink|unlocked_article_code|gift|syn-|srnd|itid|leadsource|segmentid|embedded-checkout)", q, re.I))
+    keep = "&".join(q for q in p.query.split("&") if q and not re.search(r"token|gift", q.split("=")[0] + q.split("=")[-1][:20], re.I) and not re.match(r"(utm_|at_|ref=|ref_|source=|cmp|ftag|smid|mod=|taid|accesstoken|sharetype|share|traffic_source|token|st=|reflink|unlocked_article_code|gift|syn-|srnd|itid|leadsource|segmentid|embedded-checkout)", q, re.I))
     return urlunsplit(("https", p.netloc.lower(), p.path, keep, ""))
 
 
+USER_PAGE = re.compile(r"https://(github\.com|huggingface\.co)/.+/(issues|discussions|pull)\b")  # written by users, on a company's page
 X_LINK = re.compile(r"https?://(?:www\.|mobile\.)?(?:x|twitter)\.com/(\w{1,20})/status/(\d{5,25})", re.I)
 
 

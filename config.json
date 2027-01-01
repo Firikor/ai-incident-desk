@@ -7,7 +7,8 @@
     "keep_days": 30,
     "send_min_importance": 70
   },
-  "roundup": {"time_zone": "Europe/London", "from_hour": 6, "look_back_hours": 36, "min_importance": 60, "max_per_part": 5, "max_unverified": 3},
+  "roundup": {"time_zone": "Europe/London", "from_hour": 6, "look_back_hours": 36, "min_importance": 60, "max_per_part": 5, "max_unverified": 3, "max_links": 5,
+    "strongest_news": ["Reuters", "Associated Press", "BBC", "Financial Times", "Bloomberg", "New York Times", "Wall Street Journal", "Washington Post", "The Guardian", "The Economist", "Nature", "Science", "CNBC", "NPR", "Politico", "Axios", "Sky News", "The Record", "CyberScoop", "BleepingComputer", "The Verge", "Ars Technica", "Wired"]},
   "limits": {
     "first_run_lookback_hours": 36,
     "max_signal_age_hours": 72,
@@ -119,7 +120,7 @@
     {"name": "OpenAI", "domains": ["openai.com"], "x": ["OpenAI", "OpenAINewsroom"], "feed": "https://openai.com/news/rss.xml", "github": ["openai"]},
     {"name": "Anthropic", "domains": ["anthropic.com", "claude.com"], "x": ["AnthropicAI", "claudeai"], "page": "https://www.anthropic.com/news", "github": ["anthropics"]},
     {"name": "Google DeepMind", "group": "Google", "domains": ["deepmind.google"], "x": ["GoogleDeepMind"], "feed": "https://deepmind.google/blog/rss.xml", "github": ["google-deepmind"]},
-    {"name": "Google", "domains": ["blog.google", "cloud.google.com"], "x": ["Google", "GoogleAI"], "feed": "https://blog.google/technology/ai/rss/"},
+    {"name": "Google", "domains": ["blog.google", "cloud.google.com"], "x": ["Google", "GoogleAI"], "feeds": ["https://blog.google/technology/ai/rss/", "https://blog.google/technology/safety-security/rss/"]},
     {"name": "Microsoft", "domains": ["microsoft.com", "microsoft.ai"], "x": ["Microsoft", "MSFTResearch"], "feed": "https://blogs.microsoft.com/feed/"},
     {"name": "NVIDIA", "domains": ["nvidia.com"], "x": ["nvidia"], "feed": "https://blogs.nvidia.com/feed/"},
     {"name": "Hugging Face", "domains": ["huggingface.co"], "x": ["huggingface"]},

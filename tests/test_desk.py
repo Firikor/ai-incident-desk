@@ -332,10 +332,10 @@ class DeskTest(unittest.TestCase):
         safety, rest = text.split("*CAPABILITIES*")
         capable, rest = rest.split("*GOVERNMENT*")
         government, rumours = rest.split("*NOT VERIFIED*")
-        self.assertIn("• *Acme chatbot leaked patient files*\nAcme chatbot leaked patient files today.\n_Confirmed: BBC_\nhttps://bbc.co.uk/a\n", safety)
+        self.assertIn("• *Acme chatbot leaked patient files*\nAcme chatbot leaked patient files today.\n_Confirmed_\nBBC: https://bbc.co.uk/a\n", safety)
         self.assertIn("Orbit 5", capable)
         self.assertIn("Freedonia", government)
-        self.assertIn("_Automation failed to find a good source: seen on Hacker News_", rumours)
+        self.assertIn("_Automation failed to find a good source_\nHacker News: https://x.example/d", rumours)
         for no in ("again", "Volt", "Nimbus", "Hidden", "cars"):
             self.assertNotIn(no, text)
         # The next day: nothing is repeated, but a story that is now denied gets a correction.
@@ -345,6 +345,32 @@ class DeskTest(unittest.TestCase):
         self.assertEqual(text.count("Nothing notable."), 3)
         self.assertIn("*CORRECTIONS TO EARLIER ROUND-UPS*\n• *Orbit 5", text)
         self.assertNotIn("CORRECTIONS", roundup.build(d)[1], "corrected once")
+
+    def test_a_post_is_never_used_as_a_headline(self):
+        i = {"claim": "Acme releases Orbit 5"}
+        post = {"title": "Orbit 5 is here! Try it https://t.co/abc", "url": "https://x.com/acme/status/1"}
+        self.assertEqual(verify.plain_title(i, [post]), "Acme releases Orbit 5")
+        self.assertEqual(verify.plain_title(i, [post, {"title": "Acme ships Orbit 5", "url": "https://bbc.co.uk/1"}]), "Acme ships Orbit 5")
+
+    def test_same_headline_as_accepted_ones_is_the_same_story(self):
+        ok = ["Acme says hacker stole code of two Orbit AI models in data breach", "Acme says attacker stole code of Orbit AI models in cyber breach"]
+        one = lambda t: 1
+        self.assertTrue(verify.echoes("Acme says hacker stole code of two Orbit AI models in data breach", ok, one))
+        self.assertFalse(verify.echoes("Volt confirms failed cyberattacks amid Acme AI breach", ok, one))
+        self.assertFalse(verify.echoes("Claim that hacker stole code of two Orbit AI models from Acme is false", ok, one))
+        self.assertFalse(verify.echoes(ok[0], ok[:1], one))
+
+    def test_the_most_convincing_source_comes_first(self):
+        ev = lambda n, kind="news", url="", **k: dict(GuardTest.ev(None, n, "t"), kind=kind, url=url or "https://e.example/" + n.replace(" ", ""), **k)
+        i = {"status": "confirmed", "headline": "Acme hacked", "summary": "", "leads": [], "evidence": [ev("Small Site"), ev("Reuters"), ev("Acme", "company", "https://x.com/acme/status/1"), ev("Acme", "company", "https://acme.example/statement"), ev("BBC"), ev("Blog"), ev("Other"), ev("Finder (own site)", "company")]}
+        i["evidence"][1]["derivative"] = True  # "Source: ..." from a big newsroom is its own reporting
+        cfg = dict(CFG["roundup"], max_links=4)
+        self.assertEqual(roundup.links(i, cfg), ["Acme (direct source): https://acme.example/statement", "Finder (own site): https://e.example/Finder(ownsite)", "Reuters: https://e.example/Reuters", "BBC: https://e.example/BBC", "and 3 more"])
+
+    def test_user_posts_on_a_companys_page_are_not_the_company(self):
+        c = collect.Collector(CFG, {})
+        self.assertEqual(c.publisher("https://github.com/openai/codex/issues/71902"), (None, None))
+        self.assertEqual(c.publisher("https://github.com/openai/codex/releases/tag/1")[0]["name"], "OpenAI")
 
     def test_past_round_ups_are_kept(self):
         with tempfile.TemporaryDirectory() as t:
