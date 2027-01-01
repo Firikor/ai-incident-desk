@@ -1,16 +1,13 @@
-import sys, json
+import sys, re, time
 sys.path.insert(0, ".")
 from desk import net
 from urllib.parse import quote
-def w(q): return net.get_json("https://www.wikidata.org/w/api.php?format=json&" + q)
-for name, handle in [("Anne Neuberger","AnneNeuberger"),("Chuck Schumer","SenSchumer"),("Sam Altman","sama"),("Yann LeCun","ylecun"),("Gary Marcus","GaryMarcus"),("Tibo","thsottiaux"),("Dario Amodei","DarioAmodei"),("Jan Leike","janleike"),("Andrej Karpathy","karpathy"),("Ethan Mollick","emollick"),("Marsha Blackburn","MarshaBlackburn"),("Kevin Bass","kevinnbass")]:
+for u in ("https://a16z.com/author/anne-neuberger/", "https://www.csis.org/people/anne-neuberger", "https://www.cnas.org/people/anne-neuberger", "https://igp.sipa.columbia.edu/distinguished-fellows/anne-neuberger", "https://cisac.fsi.stanford.edu/node/37699", "https://en.wikipedia.org/wiki/Anne_Neuberger"):
     try:
-        ids = [x["id"] for x in w("action=wbsearchentities&language=en&type=item&limit=5&search=" + quote(name))["search"]]
-        e = w("action=wbgetentities&props=claims|labels|descriptions&languages=en&ids=" + "|".join(ids))["entities"] if ids else {}
-        for i, v in e.items():
-            hs = [(c["mainsnak"].get("datavalue", {}).get("value"), c["rank"], "P582" in c.get("qualifiers", {})) for c in v.get("claims", {}).get("P2002", [])]
-            if hs: print("WD", name, handle, i, v["labels"].get("en", {}).get("value"), "|", v["descriptions"].get("en", {}).get("value"), hs)
-        print("WD-", name, len(ids), "results")
-        r = w("action=query&list=search&srsearch=" + quote("haswbstatement:P2002=" + handle)); print("WDH", handle, [x["title"] for x in r["query"]["search"]])
-    except Exception as x: print("WD fail", name, repr(x)[:150])
-for u in ("https://cyber.fsi.stanford.edu/people/anne-neuberger","https://x.com/AnneNeuberger"): pass
+        b = net.request(u).decode("utf-8", "replace"); print("WD", u, len(b), sorted(set(re.findall(r"(?:twitter|x)\.com/@?(\w{2,20})", b)))[:12])
+    except Exception as x: print("WD fail", u, repr(x)[:80])
+time.sleep(5)
+for h in ("GaryMarcus", "DarioAmodei", "karpathy", "emollick", "MarshaBlackburn", "kevinnbass", "SenSchumer", "thsottiaux"):
+    try: print("WDH", h, [x["title"] for x in net.get_json("https://www.wikidata.org/w/api.php?format=json&action=query&list=search&srsearch=" + quote("haswbstatement:P2002=" + h))["query"]["search"]])
+    except Exception as x: print("WDH fail", h, repr(x)[:60])
+    time.sleep(6)
