@@ -4,12 +4,12 @@
 • *Google investigated by FBI after Gemini code theft*
 Sky News reports a hacker stole code from two of Google’s Gemini AI models and the FBI is now investigating. The Verge also notes the FBI is looking into the breach.
 _Confirmed_
+Google (direct source): https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/
+BBC: https://www.bbc.co.uk/news/articles/cw3dd82971jgo
 Financial Times: https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54
 New York Times: https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html
 The Guardian: https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas
-CNBC: https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html
-Sky News: https://news.sky.com/story/code-stolen-from-advanced-ai-model-in-hack-on-google-13628561
-and 9 more
+and 12 more
 
 • *OpenAI says Codex app sent code despite analytics being off*
 OpenAI confirmed a bug in its Codex desktop app uploaded users’ unfinished code to its servers even when analytics were disabled. The company has now disabled the feature.
@@ -30,11 +30,6 @@ The Next Web: https://thenextweb.com/news/nsa-encryption-list-ai-p-256-nist-2027
 SiliconANGLE: https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/
 and 6 more
 
-• *FCA urges consumers to stay in control, as 1 in 8 comfortable letting AI agents invest on their behalf*
-FCA research found 12% of UK adults would let a personal AI agent invest without approving each trade. The regulator urges consumers to stay in control.
-_Straight from the source_
-UK FCA (direct source): https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf
-
 • *Anthropic says it foiled attempted hacks concurrent with Google breach*
 Reuters reports Anthropic detected and blocked intrusion attempts that occurred at the same time as the Google Gemini code theft. The company said the attacks were unsuccessful and no data was stolen.
 _Confirmed_
@@ -44,6 +39,12 @@ The Decoder: https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-am
 The Next Web: https://thenextweb.com/news/anthropic-hacking-attempts-google-gemini-theft-reuters
 SiliconANGLE: https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/
 and 1 more
+
+• *Anthropic's Claude sent private chat titles to Sift tracker in plaintext*
+The Decoder reports that Claude leaked page URLs and chat titles to the Sift fraud‑detection vendor. Tom's Hardware notes the titles were transmitted in plaintext via a cloaked Anthropic subdomain.
+_Confirmed_
+Tom's Hardware: https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers
+The Decoder: https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/
 
 *CAPABILITIES*
 • *River AI releases River-1-Base model with 2.66 trillion parameters*
@@ -64,14 +65,14 @@ _Confirmed_
 Qwen (direct source): https://qwen.ai/blog?id=qwen-image-3.5
 The Decoder: https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/
 
+• *Qwen-Audio-4-TTS ranks #1 in English on both Speech Arena leaderboards. Thanks @ArtificialAnlys ! Now available globally. Try it out! 🎙️ https://t.co/hGG2WAijAt*
+_Straight from the source_
+Qwen (direct source): https://x.com/Alibaba_Qwen/status/2138474505819578682
+
 • *Alibaba launches Qwen-Audio-4 series with three real‑time models*
 Qwen’s post states the Qwen‑Audio‑4 series includes live, recognition and synthesis models for real‑time speech interaction.
 _Straight from the source_
 Qwen (direct source): https://x.com/Alibaba_Qwen/status/2138470285439598687
-
-• *Qwen-Image-3.5 ranks #3 in Image Edit and #4 in Multi Image Edit*
-_One source so far_
-Arena: https://x.com/arena/status/2138185083374764109
 
 *GOVERNMENT*
 • *Congress summons top AI CEOs to testify on regulation*
@@ -89,6 +90,21 @@ Schumer called on Congress to pass legislation strengthening AI guardrails after
 _One source so far_
 The Hill: https://thehill.com/policy/technology/6308899-schumer-calls-ai-guardrails/
 
+• *FCA urges consumers to stay in control, as 1 in 8 comfortable letting AI agents invest on their behalf*
+FCA research found 12% of UK adults would let a personal AI agent invest without approving each trade. The regulator urges consumers to stay in control.
+_Straight from the source_
+UK FCA (direct source): https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf
+
+• *FCC approves Starcloud's launch of 88,000 orbital AI data center satellites*
+The Federal Communications Commission gave Starcloud approval to deploy 88,000 satellites for orbital data centers. The authorization covers a second set of low‑Earth‑orbit data center satellites.
+_Confirmed_
+Bloomberg: https://www.bloomberg.com/news/articles/2026-12-31/nvidia-backed-startup-wins-fcc-approval-for-orbital-data-centers
+SiliconANGLE: https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/
+The Hill: https://thehill.com/policy/technology/6310443-fcc-space-x-data-centers-plan-approval/
+Al Jazeera: https://www.aljazeera.com/economy/2026/12/31/fcc-approves-second-us-data-centre-project-in-space?traffic_source=rss
+Engadget: https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center/
+and 1 more
+
 • *Virginia becomes fifth state to declare emergency over AI‑driven cyberattacks*
 Virginia Governor Abigail Spanberger declared a state of emergency in response to AI‑driven cyberattacks, making it the fifth state to do so. BleepingComputer and The Hill report the declaration.
 _Confirmed_
@@ -104,8 +120,8 @@ X (@kuhhbin): https://x.com/kuhhbin/status/2138656793756606738
 _Automation failed to find a good source_
 X (@AnneNeuberger): https://x.com/AnneNeuberger/status/2138429980354777119
 
-• *Qwen‑Audio‑4‑TTS covers 138 languages and ranked #1 in English on both Artificial Analysis Speech Arena leaderboards*
+• *California signed SB 1000 removing the 1M monthly user threshold and exposing open-source modifiers and small developers to $5,000 per day penalties*
 _Automation failed to find a good source_
-X (@Alibaba_Qwen): https://x.com/Alibaba_Qwen/status/2138474505819578682
+X (@kevinnbass): https://x.com/kevinnbass/status/2138471098840744312
 
 Put together automatically. Open the links before relying on a story.

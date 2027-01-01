@@ -1,6 +1,6 @@
 {
  "title": "AI Incident Desk",
- "generated": 1798798905.4150958,
+ "generated": 1798798987.730283,
  "ai": true,
  "catching_up": false,
  "checking": 0,
@@ -8,362 +8,362 @@
   {
    "name": "404 Media",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Al Jazeera",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Anthropic",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Ars Technica",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "BBC",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "BBC (2)",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Bank of England",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "BleepingComputer",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Bluesky: Ethan Mollick",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Bluesky: Gary Marcus",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Bluesky: Nathan Lambert",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Bluesky: Simon Willison",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "CNBC",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "City AM",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Courthouse News",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "CyberScoop",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "DefenseScoop",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "EU data protection board",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Engadget",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "European Commission",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "European Commission (2)",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "FBI",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "FBI (2)",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "FedScoop",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Google",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Google (2)",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Google DeepMind",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Hacker News: X posts",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Hacker News: top stories",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Krebs on Security",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Latent Space AI Twitter recap",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "METR",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "MIT Technology Review",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Microsoft",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "NIST",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "NPR",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "NPR (2)",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "NVIDIA",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "New York Times",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Nextgov",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Politico",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "SecurityWeek",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "SiliconANGLE",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Simon Willison",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Sky News",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Sky News (2)",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "StateScoop",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "TechCrunch",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Techmeme",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Techmeme full list",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "The Decoder",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "The Guardian",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "The Hacker News",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "The Hill",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "The Next Web",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "The Record",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "The Verge",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "UK AI Security Institute",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "UK FCA",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "UK NCSC",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "UK government",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "UK government (2)",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "UK government (3)",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "US CISA",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "US CISA (2)",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "US FDA",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "US FTC",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "US SEC",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "White House",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "White House (2)",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Wired",
    "ok": true,
-   "last_ok": 1798798905.4150958
+   "last_ok": 1798798987.730283
   },
   {
    "name": "Zvi (Substack)",
@@ -372,6 +372,129 @@
   }
  ],
  "incidents": [
+  {
+   "id": "581c738f48",
+   "category": "record",
+   "status": "reported",
+   "headline": "Telegram's TinyASR makes a strong case for on-device Speech to Text: at ~60M parameters, it can beat a model ~13x its size, but remains well behind the…",
+   "summary": "",
+   "unknown": "",
+   "importance": 55,
+   "created": 1798790305.2914522,
+   "updated": 1798798987.730283,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "unverified"
+    },
+    {
+     "t": 1798798987.730283,
+     "status": "reported"
+    }
+   ],
+   "search": "Telegram TinyASR Whisper benchmark",
+   "leads": [
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/ArtificialAnlys/status/2138500453684142512",
+     "date": 1798693214.232,
+     "x": "ArtificialAnlys"
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Artificial Analysis",
+     "kind": "news",
+     "url": "https://x.com/ArtificialAnlys/status/2138500453684142512",
+     "title": "Telegram's TinyASR makes a strong case for on-device Speech to Text: at ~60M parameters, it can beat a model ~13x its size, but remains well behind the leaders in our overall AA-WER Index Telegram built the open weights model to run on phones and in the browser. Word error rates……",
+     "date": 1798693214.232,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "22f70cf7ff",
+   "category": "capability",
+   "status": "official",
+   "headline": "Qwen-Audio-4-TTS ranks #1 in English on both Speech Arena leaderboards. Thanks @ArtificialAnlys ! Now available globally. Try it out! 🎙️ https://t.co/hGG2WAijAt",
+   "summary": "",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798790305.2914522,
+   "updated": 1798798987.730283,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "unverified"
+    },
+    {
+     "t": 1798798987.730283,
+     "status": "official"
+    }
+   ],
+   "search": "Qwen-Audio-4-TTS ranking",
+   "leads": [
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/Alibaba_Qwen/status/2138474505819578682",
+     "date": 1798687027.779,
+     "x": "Alibaba_Qwen"
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Qwen",
+     "kind": "company",
+     "url": "https://x.com/Alibaba_Qwen/status/2138474505819578682",
+     "title": "Qwen-Audio-4-TTS ranks #1 in English on both Speech Arena leaderboards. Thanks @ArtificialAnlys ! Now available globally. Try it out! 🎙️ https://t.co/hGG2WAijAt",
+     "date": 1798687027.779,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "4138fd9f99",
+   "category": "capability",
+   "status": "reported",
+   "headline": "Alibaba's Qwen Audio 4 Live (alpha) ranks #5 on the Artificial Analysis Speech to Speech Index at 88.9, up from 84.7 for Qwen Audio 3.1 Realtime Flash, with a…",
+   "summary": "",
+   "unknown": "",
+   "importance": 65,
+   "created": 1798790305.2914522,
+   "updated": 1798798987.730283,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "unverified"
+    },
+    {
+     "t": 1798798987.730283,
+     "status": "reported"
+    }
+   ],
+   "search": "Qwen Audio 4 Live ranking",
+   "leads": [
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/ArtificialAnlys/status/2138558499407749511",
+     "date": 1798707053.411,
+     "x": "ArtificialAnlys"
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Artificial Analysis",
+     "kind": "news",
+     "url": "https://x.com/ArtificialAnlys/status/2138558499407749511",
+     "title": "Alibaba's Qwen Audio 4 Live (alpha) ranks #5 on the Artificial Analysis Speech to Speech Index at 88.9, up from 84.7 for Qwen Audio 3.1 Realtime Flash, with a #1 on 𝜏-Voice 2.0 Results cover the alpha version on Alibaba Cloud ➤ 𝜏-Voice 2.0: 89.6%, up from 76.0% ➤ Speech… pic.twitter.com/t671gT2c0z",
+     "date": 1798707053.411,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
   {
    "id": "0e2e06dc82",
    "category": "security",
@@ -794,33 +917,6 @@
    ]
   },
   {
-   "id": "581c738f48",
-   "category": "record",
-   "status": "unverified",
-   "headline": "Telegram's TinyASR ~60M-parameter open-weight STT model beat Whisper Large v3 Turbo on VoxPopuli with 3.3% vs 3.9% WER",
-   "summary": "",
-   "unknown": "",
-   "importance": 55,
-   "created": 1798790305.2914522,
-   "updated": 1798790305.2914522,
-   "history": [
-    {
-     "t": 1798790305.2914522,
-     "status": "unverified"
-    }
-   ],
-   "search": "Telegram TinyASR Whisper benchmark",
-   "leads": [
-    {
-     "source": "Latent Space AI Twitter recap",
-     "url": "https://x.com/ArtificialAnlys/status/2138500453684142512",
-     "date": 1798693214.232,
-     "x": "ArtificialAnlys"
-    }
-   ],
-   "evidence": []
-  },
-  {
    "id": "61a57844c4",
    "category": "government",
    "status": "unverified",
@@ -969,60 +1065,6 @@
      "derivative": false
     }
    ]
-  },
-  {
-   "id": "22f70cf7ff",
-   "category": "capability",
-   "status": "unverified",
-   "headline": "Qwen‑Audio‑4‑TTS covers 138 languages and ranked #1 in English on both Artificial Analysis Speech Arena leaderboards.",
-   "summary": "",
-   "unknown": "",
-   "importance": 70,
-   "created": 1798790305.2914522,
-   "updated": 1798790305.2914522,
-   "history": [
-    {
-     "t": 1798790305.2914522,
-     "status": "unverified"
-    }
-   ],
-   "search": "Qwen-Audio-4-TTS ranking",
-   "leads": [
-    {
-     "source": "Latent Space AI Twitter recap",
-     "url": "https://x.com/Alibaba_Qwen/status/2138474505819578682",
-     "date": 1798687027.779,
-     "x": "Alibaba_Qwen"
-    }
-   ],
-   "evidence": []
-  },
-  {
-   "id": "4138fd9f99",
-   "category": "capability",
-   "status": "unverified",
-   "headline": "Qwen‑Audio‑4‑Live (alpha) ranked #5 on the AA Speech‑to‑Speech Index and #1 on τ‑Voice 2.0 with a cost of $2.34 per hour of input audio.",
-   "summary": "",
-   "unknown": "",
-   "importance": 65,
-   "created": 1798790305.2914522,
-   "updated": 1798790305.2914522,
-   "history": [
-    {
-     "t": 1798790305.2914522,
-     "status": "unverified"
-    }
-   ],
-   "search": "Qwen Audio 4 Live ranking",
-   "leads": [
-    {
-     "source": "Latent Space AI Twitter recap",
-     "url": "https://x.com/ArtificialAnlys/status/2138558499407749511",
-     "date": 1798707053.411,
-     "x": "ArtificialAnlys"
-    }
-   ],
-   "evidence": []
   },
   {
    "id": "f7586d791f",
@@ -1733,7 +1775,7 @@
    "status": "confirmed",
    "headline": "Google investigated by FBI after Gemini code theft",
    "summary": "Sky News reports a hacker stole code from two of Google’s Gemini AI models and the FBI is now investigating. The Verge also notes the FBI is looking into the breach.",
-   "unknown": "Whether the FBI is investigating the breach is not confirmed.",
+   "unknown": "",
    "importance": 85,
    "created": 1798672494.9210153,
    "updated": 1798714078.540716,
@@ -1948,6 +1990,15 @@
      "date": 1798707091.0,
      "stance": "supports",
      "derivative": true
+    },
+    {
+     "publisher": "BBC",
+     "kind": "news",
+     "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo",
+     "title": "Google says cutting-edge AI code stolen in Christmas hack",
+     "date": 1798627655.0,
+     "stance": "supports",
+     "derivative": false
     }
    ]
   },
