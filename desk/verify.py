@@ -65,7 +65,7 @@ def proofread(llm, incidents, now):
         # If the correction is unusable, the source's own headline is the safe choice. One that is already word for word
         # a source's headline needs no correction.
         if not any(normal(i["headline"]) == normal(e["title"]) for e in yes):
-            i["headline"] = head if head and numbers(head) <= numbers(known) else yes[0]["title"]
+            i["headline"] = head if head and numbers(head) <= numbers(known) else plain_title(i, yes)
         summ = drop_absences(summ)
         i["summary"] = summ if summ and numbers(summ) <= numbers(known) else ""
         i["proofed"] = proof_key(i)
@@ -93,13 +93,19 @@ def keep_warning(i):
     return True
 
 
+def plain_title(i, sources):
+    """The wording to fall back on: a source's own headline, or the bare claim if the source is a post and has none."""
+    e = next((e for e in sources if "//x.com/" not in e.get("url", "")), None)
+    return clip(e["title"] if e else i["claim"], 200)
+
+
 def fix_names(i):
     """Every person or organisation in a report must be named by one of its sources."""
     known = " ".join([f"{e['publisher']} {e['title']} {e.get('text', '')}" for e in i["evidence"]]
                      + [f"{x['source']} {x.get('x_name', '')} {x.get('x_text', '')}" for x in i.get("leads", [])])
     changed = False
     if foreign_names(i["headline"], known):
-        i["headline"] = next((e["title"] for e in i["evidence"] if e["stance"] == "supports"), i["headline"])
+        i["headline"] = plain_title(i, [e for e in i["evidence"] if e["stance"] == "supports"])
         changed = True
     keep = [x for x in re.split(r"(?<=[.!?])\s+", i["summary"] or "") if not foreign_names(x, known)]
     if " ".join(keep) != (i["summary"] or ""):
@@ -117,7 +123,7 @@ def fix_counts(i):
     bad = lambda s: any(m.lower() not in known for m in NTH_TIME.findall(s or ""))
     changed = False
     if bad(i["headline"]):
-        i["headline"] = next((e["title"] for e in i["evidence"] if e["stance"] == "supports"), i["headline"])
+        i["headline"] = plain_title(i, [e for e in i["evidence"] if e["stance"] == "supports"])
         changed = True
     i["summary"] = drop_absences(i["summary"])
     if bad(i["summary"]):
@@ -305,7 +311,7 @@ def judge(llm, batch, publishers, weigh=lambda t: 1):
         if ok(head):
             inc["headline"] = head
         elif not inc["headline"]:
-            inc["headline"] = clip(yes[0]["title"], 160)
+            inc["headline"] = plain_title(inc, yes)
         if ok(summ):
             inc["summary"] = summ
         inc["unknown"] = unk if not numbers(unk) - numbers(known) else ""

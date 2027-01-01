@@ -346,6 +346,12 @@ class DeskTest(unittest.TestCase):
         self.assertIn("*CORRECTIONS TO EARLIER ROUND-UPS*\n• *Orbit 5", text)
         self.assertNotIn("CORRECTIONS", roundup.build(d)[1], "corrected once")
 
+    def test_a_post_is_never_used_as_a_headline(self):
+        i = {"claim": "Acme releases Orbit 5"}
+        post = {"title": "Orbit 5 is here! Try it https://t.co/abc", "url": "https://x.com/acme/status/1"}
+        self.assertEqual(verify.plain_title(i, [post]), "Acme releases Orbit 5")
+        self.assertEqual(verify.plain_title(i, [post, {"title": "Acme ships Orbit 5", "url": "https://bbc.co.uk/1"}]), "Acme ships Orbit 5")
+
     def test_same_headline_as_accepted_ones_is_the_same_story(self):
         ok = ["Acme says hacker stole code of two Orbit AI models in data breach", "Acme says attacker stole code of Orbit AI models in cyber breach"]
         one = lambda t: 1

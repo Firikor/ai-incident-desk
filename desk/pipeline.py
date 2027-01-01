@@ -364,6 +364,8 @@ class Desk:
     def recheck(self):
         """Applies the current rules to evidence gathered earlier, so that a stricter rule also corrects old reports."""
         for inc in self.state["incidents"].values():
+            if "https://t.co/" in inc["headline"]:
+                inc["headline"] = verify.plain_title(inc, [e for e in inc["evidence"] if e["stance"] == "supports"])
             inc["evidence"] = [e for e in inc["evidence"] if not USER_PAGE.match(e["url"])]
             if self.now - inc["created"] < 5 * 24 * H and inc["evidence"]:
                 for e in inc["evidence"]:
