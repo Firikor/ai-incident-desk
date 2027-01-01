@@ -73,31 +73,29 @@ def first_sentences(s, n=220):
     return out
 
 
-def links(i):
-    """The best link, and who is behind the report."""
+def links(i, cfg):
+    """One line per source, the most convincing first."""
     if not i["evidence"]:
-        x = next((x for x in i["leads"] if not x.get("x_gone")), i["leads"][0])
-        return x.get("x_url") or x["url"], "seen on " + verify.seen_on(x)
-    want = "contradicts" if i["status"] == verify.DISPUTED else "supports"
-    ev = sorted(i["evidence"], key=lambda e: (e["stance"] != want, bool(e.get("derivative")), e["kind"] != "news"))
-    who = list(dict.fromkeys(e["publisher"] for e in ev if e["stance"] == want))[:3]
-    return ev[0]["url"], ", ".join(who)
+        return [f"{verify.seen_on(x)}: {x.get('x_url') or x['url']}" for x in i["leads"] if not x.get("x_gone")][:cfg["max_links"]]
+    ev = verify.strongest_first(i, cfg["strongest_news"])
+    note = lambda e: " (denies it)" if e["stance"] == "contradicts" else " (direct source)" if verify.is_direct(e) else ""
+    more = len(ev) - cfg["max_links"]
+    return [f"{e['publisher']}{note(e)}: {e['url']}" for e in ev[:cfg["max_links"]]] + ([f"and {more} more"] if more > 0 else [])
 
 
-def entry(i):
-    url, who = links(i)
+def entry(i, cfg):
     head = i["headline"].replace("*", "").rstrip(".")
-    return "\n".join(filter(None, [f"• *{head}*", first_sentences(i["summary"]), f"_{LEVEL[i['status']]}: {who}_", url]))
+    return "\n".join(filter(None, [f"• *{head}*", first_sentences(i["summary"]), f"_{LEVEL[i['status']]}_", *links(i, cfg)]))
 
 
-def compose(day, chosen, unsourced, fixes):
+def compose(day, chosen, unsourced, fixes, cfg):
     out = [f"*AI round-up: {day:%A} {day.day} {day:%B %Y}*"]
     for p in PARTS:
-        out.append(f"*{p.upper()}*\n" + ("\n\n".join(entry(i) for i in chosen[p]) or "Nothing notable."))
+        out.append(f"*{p.upper()}*\n" + ("\n\n".join(entry(i, cfg) for i in chosen[p]) or "Nothing notable."))
     if unsourced:
-        out.append("*NOT VERIFIED*\n" + "\n\n".join(entry(i) for i in unsourced))
+        out.append("*NOT VERIFIED*\n" + "\n\n".join(entry(i, cfg) for i in unsourced))
     if fixes:
-        out.append("*CORRECTIONS TO EARLIER ROUND-UPS*\n" + "\n\n".join(entry(i) for i in fixes))
+        out.append("*CORRECTIONS TO EARLIER ROUND-UPS*\n" + "\n\n".join(entry(i, cfg) for i in fixes))
     return "\n\n".join(out + ["Put together automatically. Open the links before relying on a story."])
 
 
@@ -126,7 +124,7 @@ def build(desk, keep=True):
     fixes = [i for i in desk.state["incidents"].values() if told.get(i["id"]) not in (None, verify.UNVERIFIED)
              and (i["id"] in memory.get("fix", []) or i["status"] == verify.DISPUTED != told[i["id"]])][:3]
     day = local(desk.now, desk.cfg)
-    text = compose(day, chosen, unsourced, fixes)
+    text = compose(day, chosen, unsourced, fixes, cfg)
     if keep:
         told.update({i["id"]: i["status"] for i in settled + fixes})
         memory.update(day=day.date().isoformat(), fix=[], told={k: v for k, v in told.items() if k in desk.state["incidents"]})

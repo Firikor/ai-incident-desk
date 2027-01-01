@@ -36,12 +36,7 @@ def iso(t):
 
 def message(i, again, correction=False):
     """Plain text with WhatsApp's *bold*, short enough to read in a chat."""
-    want = "contradicts" if i["status"] == verify.DISPUTED else "supports"
-    seen, links = set(), []
-    for e in sorted(i["evidence"], key=lambda e: e["stance"] != want):
-        if e["publisher"] not in seen:
-            seen.add(e["publisher"])
-            links.append(f"{e['publisher']}: {e['url']}")
+    seen, links = set(), [f"{e['publisher']}: {e['url']}" for e in verify.strongest_first(i)]
     if not i["evidence"]:
         for x in i["leads"]:
             where = "Seen on " + verify.seen_on(x)

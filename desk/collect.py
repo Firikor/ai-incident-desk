@@ -12,7 +12,7 @@ from urllib.parse import quote, urljoin
 from zoneinfo import ZoneInfo
 
 from . import net
-from .text import X_LINK, clean_url, clip, host, on_domain, strip_html, x_post
+from .text import USER_PAGE, X_LINK, clean_url, clip, host, on_domain, strip_html, x_post
 
 SHARED_HOSTS = {"substack", "github", "medium", "youtube", "wordpress", "blogspot", "google", "arxiv", "linkedin", "reddit", "twitter"}
 
@@ -126,6 +126,8 @@ class Collector:
         self.publishers = [(p, p.get("kind", "news")) for p in cfg["trusted"]] + [(p, "company") for p in cfg["companies"]]
 
     def publisher(self, url):
+        if USER_PAGE.match(url or ""):
+            return None, None
         owner = re.match(r"https://github\.com/([\w-]+)/", url or "")
         for p, kind in self.publishers:
             if on_domain(url, p["domains"]) or (owner and owner.group(1).lower() in p.get("github", [])):

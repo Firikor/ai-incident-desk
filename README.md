@@ -15,7 +15,7 @@ If the run log lists a source as "not working", the desk carries on without it. 
 
 ## The daily round-up
 
-Once a day, on the first start after 6:00 UK time, the desk writes one message with everything new since the last one, in three parts: safety, capabilities and government. Each part has up to five stories, with how well each is backed and a link. Stories without a good source come last, under "Not verified", and mistakes in earlier round-ups are corrected at the end.
+Once a day, on the first start after 6:00 UK time, the desk writes one message with everything new since the last one, in three parts: safety, capabilities and government. Each part has up to five stories, with how well each is backed and links to its sources, the most convincing first (the organisation's own statement, then the big newsrooms listed in `strongest_news`). Stories without a good source come last, under "Not verified", and mistakes in earlier round-ups are corrected at the end.
 
 - **To copy and paste:** `docs/roundup.txt` always holds the latest one. Its address is `https://raw.githubusercontent.com/YOUR-NAME/YOUR-REPOSITORY/main/docs/roundup.txt`
 - **Past ones:** the folder `docs/roundups` keeps one file per day, named by date.

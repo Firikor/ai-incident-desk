@@ -188,6 +188,21 @@ def evidence_from(d, stance, publishers):
             "title": d["title"], "text": clip(d.get("snippet"), 240), "date": d["date"], "stance": stance, "derivative": is_derivative(d, publishers)}
 
 
+def is_direct(e):
+    """The organisation or person the story is about, or an authority, speaking for itself."""
+    return e["kind"] in ("company", "authority", "person") and not e.get("derivative")
+
+
+def strongest_first(i, top=()):
+    """One source per publisher, the most convincing first: the organisation's own word, then the big newsrooms, then the rest."""
+    want = "contradicts" if i["status"] == DISPUTED else "supports"
+    rank = lambda e: (e["stance"] != want, not is_direct(e), "//x.com/" in e["url"], bool(e.get("derivative")), top.index(e["publisher"]) if e["publisher"] in top else len(top))
+    out = {}
+    for e in sorted((e for e in i["evidence"] if e["stance"] in ("supports", "contradicts")), key=rank):
+        out.setdefault(e["publisher"], e)
+    return list(out.values())
+
+
 SPEECH = re.compile(r"^(.{3,110}?)\s(?:says?|said|urge[sd]?|call(?:s|ed) (?:for|on)|warn(?:s|ed)|claim(?:s|ed)|predict(?:s|ed)|pledge[sd]?|vow(?:s|ed)|demand(?:s|ed)|propose[sd]?|apologi[sz]e[sd]?|admit(?:s|ted)|den(?:ies|ied)|testifie[sd])\b", re.I)
 SAYING = re.compile(r"\b(says?|said|call(s|ed|ing)?|urg(e[sd]?|ing)|warn\w*|claim\w*|predict\w*|pledg\w*|vow\w*|demand\w*|propos\w*|apolog\w*|admit\w*|den(y|ies|ied)|testif\w*|t(ell|old)s?|summons?|speech|statement|remarks)\b", re.I)
 NOBODY = set("""the a an us uk eu new state states united national incoming outgoing former acting senior top senate house majority minority leader president vice prime

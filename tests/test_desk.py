@@ -332,10 +332,10 @@ class DeskTest(unittest.TestCase):
         safety, rest = text.split("*CAPABILITIES*")
         capable, rest = rest.split("*GOVERNMENT*")
         government, rumours = rest.split("*NOT VERIFIED*")
-        self.assertIn("• *Acme chatbot leaked patient files*\nAcme chatbot leaked patient files today.\n_Confirmed: BBC_\nhttps://bbc.co.uk/a\n", safety)
+        self.assertIn("• *Acme chatbot leaked patient files*\nAcme chatbot leaked patient files today.\n_Confirmed_\nBBC: https://bbc.co.uk/a\n", safety)
         self.assertIn("Orbit 5", capable)
         self.assertIn("Freedonia", government)
-        self.assertIn("_Automation failed to find a good source: seen on Hacker News_", rumours)
+        self.assertIn("_Automation failed to find a good source_\nHacker News: https://x.example/d", rumours)
         for no in ("again", "Volt", "Nimbus", "Hidden", "cars"):
             self.assertNotIn(no, text)
         # The next day: nothing is repeated, but a story that is now denied gets a correction.
@@ -345,6 +345,17 @@ class DeskTest(unittest.TestCase):
         self.assertEqual(text.count("Nothing notable."), 3)
         self.assertIn("*CORRECTIONS TO EARLIER ROUND-UPS*\n• *Orbit 5", text)
         self.assertNotIn("CORRECTIONS", roundup.build(d)[1], "corrected once")
+
+    def test_the_most_convincing_source_comes_first(self):
+        ev = lambda n, kind="news", url="", **k: dict(GuardTest.ev(None, n, "t"), kind=kind, url=url or "https://e.example/" + n.replace(" ", ""), **k)
+        i = {"status": "confirmed", "headline": "Acme hacked", "summary": "", "leads": [], "evidence": [ev("Small Site"), ev("Reuters"), ev("Acme", "company", "https://x.com/acme/status/1"), ev("Acme", "company", "https://acme.example/statement"), ev("BBC"), ev("Blog"), ev("Other")]}
+        cfg = dict(CFG["roundup"], max_links=4)
+        self.assertEqual(roundup.links(i, cfg), ["Acme (direct source): https://acme.example/statement", "Reuters: https://e.example/Reuters", "BBC: https://e.example/BBC", "Small Site: https://e.example/SmallSite", "and 2 more"])
+
+    def test_user_posts_on_a_companys_page_are_not_the_company(self):
+        c = collect.Collector(CFG, {})
+        self.assertEqual(c.publisher("https://github.com/openai/codex/issues/71902"), (None, None))
+        self.assertEqual(c.publisher("https://github.com/openai/codex/releases/tag/1")[0]["name"], "OpenAI")
 
     def test_past_round_ups_are_kept(self):
         with tempfile.TemporaryDirectory() as t:
