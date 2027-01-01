@@ -69,11 +69,15 @@ class LLM:
         return self.lanes
 
     def best(self):
-        """The same, but only ever the strongest model. Raises OutOfQuota when that one is not available."""
+        """The same, but only ever a strong model: the first choice of a provider marked "strong"."""
         return Best(self)
 
     def ask(self, system, payload, max_tokens=2200, best_only=False):
-        for p, model in self._lanes()[:1 if best_only else None]:
+        lanes = self._lanes()
+        if best_only:  # the first choice of each provider
+            lanes = [x for n, x in enumerate(lanes) if x[0]["name"] not in [y[0]["name"] for y in lanes[:n]]]
+            lanes = [x for x in lanes if x[0].get("strong")]
+        for p, model in lanes:
             lane = f"{p['name']}/{model}"
             if lane in self.down or self.calls.get(lane, 0) >= p["daily_calls_per_model"]:
                 continue

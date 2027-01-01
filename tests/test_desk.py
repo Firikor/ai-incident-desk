@@ -435,6 +435,12 @@ class DeskTest(unittest.TestCase):
             roundup.put_plainly(d, [i])
         self.assertEqual((i["title"], i["plain"]), ("Acme hacked", "Volt hacked Acme."))
 
+    def test_gemini_models_are_chosen_from_the_free_ones(self):
+        d = pipeline.Desk(CFG, {}, {"GEMINI_API_KEY": "k"}, now=NOW, log=quiet)
+        offered = ["gemini-4-carbon", "gemini-4-neon", "gemini-4-hydrogen", "gemini-helium", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-pro-preview"]
+        with mock.patch.object(net, "get_json", return_value={"data": [{"id": "models/" + m} for m in offered]}):
+            self.assertEqual([m for _, m in d.llm._lanes()], ["gemini-4-hydrogen", "gemini-helium", "gemini-3.8-flash", "gemini-3.5-flash-lite"])
+
     def test_plain_words_may_not_add_anything(self):
         d = pipeline.Desk(CFG, {}, {"GROQ_API_KEY": "k"}, now=NOW, log=quiet)
         r = [{"id": x, "headline": "Acme robots exploit flaw CVE-7", "summary": "Volt says Acme robots exploit a flaw.", "claim": "", "evidence": [GuardTest.ev(None, "BBC", "Volt says Acme robots exploit flaw CVE-7")], "status": "confirmed"} for x in "abcd"]
