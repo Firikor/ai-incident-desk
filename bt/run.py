@@ -2,11 +2,8 @@ import gzip, json, os, re, sys, time, urllib.request
 sys.path.insert(0, ".")
 from desk import verify, net
 from desk.pipeline import Desk
-b = net.request("https://www.techmeme.com/river").decode("utf-8", "replace")
-print("TMR", len(b), b.lower().count("<tr"), b.lower().count("ritem"))
-for i in (int(len(b) * .1), int(len(b) * .7)): print("TMHTML", re.sub(r"\s+", " ", b[i:i + 1800]), flush=True)
 cfg = json.load(open("config.json")); W = json.load(gzip.open("bt/data.json.gz"))
-day = time.strftime("%Y-%m-%d", time.gmtime()); calls = {"Groq/openai/gpt-oss-120b": 90, "Groq/qwen/qwen3.8-27b": 48, "Groq/openai/gpt-oss-20b": 78}
+day = time.strftime("%Y-%m-%d", time.gmtime()); calls = {"Groq/openai/gpt-oss-120b": 62, "Groq/qwen/qwen3.8-27b": 10, "Groq/openai/gpt-oss-20b": 20}
 name = ""
 def out(tag, **k): print(tag + " " + json.dumps({"w": name, **k}, ensure_ascii=False), flush=True)
 tri = Desk.triage_ai
@@ -29,7 +26,7 @@ def init(self, *a, **k):
         return r
     self.llm.ask = spy
 Desk.__init__ = init
-for name in ("new1", "new2"):
+for name in ("new2", "dec"):
     w = W[name]; st = {"ai": {"day": day, "calls": calls}}; t = w["start"]; its = w["items"]; k = 0; first = {}; seen = {}; paused = 0
     while t < w["end"]:
         t = min(t + 8 * 3600, w["end"]); ls, ds = [], []
