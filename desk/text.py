@@ -116,6 +116,16 @@ def foreign_names(s, known):
     return out
 
 
+def keep_qualifiers(s, known):
+    """Puts back a dropped "incoming", "former" or "acting": without it, somebody is given a job they do not hold."""
+    for m in re.finditer(r"\b((?i:incoming|outgoing|former|acting|interim))\s+([A-Z][\w'.-]*\s+[A-Z][\w'-]*)", known or ""):
+        word, title = m.group(1).lower(), re.escape(m.group(2))
+        bare = rf"(?<!{word} )(?<!{word.capitalize()} )\b{title}\b"
+        if not re.search(bare, known):
+            s = re.sub(bare, lambda t: (word if t.start() else word.capitalize()) + " " + t.group(0), s or "")
+    return s
+
+
 def versions(s):
     """Model versions such as gpt-6.2 or 5.6. Two headlines naming different versions are about different things."""
     return set(re.findall(r"\b\d{1,2}\.\d{1,2}\b", s or ""))

@@ -15,7 +15,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from desk import roundup, collect, llm, net, pipeline, publish, store, verify  # noqa: E402
-from desk.text import clean_url, contains_quote, drop_absences, foreign_names, on_domain  # noqa: E402
+from desk.text import clean_url, contains_quote, drop_absences, foreign_names, keep_qualifiers, on_domain  # noqa: E402
 
 NOW = time.time()
 with open(os.path.join(ROOT, "config.json"), encoding="utf-8") as _f:
@@ -510,6 +510,12 @@ class GuardTest(unittest.TestCase):
         i = dict(self.inc(), headline="UK PM John Doe says attack was AI-enabled", summary="An attack was AI-enabled. John Doe said so.", leads=[], evidence=[self.ev("BBC", title)])
         self.assertTrue(verify.fix_names(i))
         self.assertEqual((i["headline"], i["summary"]), (title, "An attack was AI-enabled."))
+
+    def test_qualifiers_are_kept(self):
+        src = "Incoming Senate Majority Leader Jane Roe called on Congress to act. Former Acme chief John Doe agreed."
+        self.assertEqual(keep_qualifiers("Senate Majority Leader Jane Roe called for laws. Jane Roe spoke.", src), "Incoming Senate Majority Leader Jane Roe called for laws. Jane Roe spoke.")
+        for fine in ("The incoming Senate Majority Leader called for laws.", "Jane Roe called for laws."):
+            self.assertEqual(keep_qualifiers(fine, src), fine)
 
     def test_quotes_find_their_source(self):
         self.assertTrue(contains_quote("Meet Orbit 5, aka Big Cheese. It has 1T parameters.", "Meet Orbit 5, aka Big Cheese"))

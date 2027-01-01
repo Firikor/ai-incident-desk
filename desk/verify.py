@@ -1,7 +1,7 @@
 """Decides how well a claim is backed. The AI only says whether a source matches a claim; this file sets the verdict."""
 import re
 
-from .text import clip, contains_quote, drop_absences, foreign_names, jaccard, names, numbers, tokens, versions
+from .text import clip, contains_quote, drop_absences, foreign_names, jaccard, keep_qualifiers, names, numbers, tokens, versions
 
 CONFIRMED, OFFICIAL, REPORTED, DISPUTED, HELD = "confirmed", "official", "reported", "disputed", "held"
 UNVERIFIED = "unverified"  # looked for, and no good source found; shown with that label
@@ -98,6 +98,10 @@ def fix_names(i):
     keep = [x for x in re.split(r"(?<=[.!?])\s+", i["summary"] or "") if not foreign_names(x, known)]
     if " ".join(keep) != (i["summary"] or ""):
         i["summary"], changed = " ".join(keep), True
+    for part in ("headline", "summary"):
+        whole = keep_qualifiers(i[part], known)
+        if whole != (i[part] or ""):
+            i[part], changed = whole, True
     return changed
 
 
