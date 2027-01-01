@@ -1,6 +1,6 @@
 {
  "title": "AI Incident Desk",
- "generated": 1798796084.6530418,
+ "generated": 1798797481.9304738,
  "ai": true,
  "catching_up": false,
  "checking": 0,
@@ -8,357 +8,357 @@
   {
    "name": "404 Media",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Al Jazeera",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Anthropic",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Ars Technica",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "BBC",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "BBC (2)",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Bank of England",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "BleepingComputer",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Bluesky: Ethan Mollick",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Bluesky: Gary Marcus",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Bluesky: Nathan Lambert",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Bluesky: Simon Willison",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "CNBC",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "City AM",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Courthouse News",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "CyberScoop",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "DefenseScoop",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "EU data protection board",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Engadget",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "European Commission",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "European Commission (2)",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "FBI",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "FBI (2)",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "FedScoop",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Google",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Google DeepMind",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Hacker News: X posts",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Hacker News: top stories",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Krebs on Security",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Latent Space AI Twitter recap",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "METR",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "MIT Technology Review",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Microsoft",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "NIST",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "NPR",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "NPR (2)",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "NVIDIA",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "New York Times",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Nextgov",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Politico",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "SecurityWeek",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "SiliconANGLE",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Simon Willison",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Sky News",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Sky News (2)",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "StateScoop",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "TechCrunch",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Techmeme",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Techmeme full list",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "The Decoder",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "The Guardian",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "The Hacker News",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "The Hill",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "The Next Web",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "The Record",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "The Verge",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "UK AI Security Institute",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "UK FCA",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "UK NCSC",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "UK government",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "UK government (2)",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "UK government (3)",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "US CISA",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "US CISA (2)",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "US FDA",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "US FTC",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "US SEC",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "White House",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "White House (2)",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Wired",
    "ok": true,
-   "last_ok": 1798796084.6530418
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Zvi (Substack)",
