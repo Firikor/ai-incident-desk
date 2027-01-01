@@ -57,7 +57,9 @@ def sort_reports(desk, reports):
         if r.get("part") in PARTS or r.get("part") == "none" and i["importance"] < 80:
             part[i["id"]] = r["part"]
         twin = by_id.get(str(r.get("same_as")))
-        if twin and twin is not i and len(set(tokens(twin["claim"] + " " + twin["headline"])) & set(tokens(i["claim"] + " " + i["headline"]))) >= 2:
+        text = lambda x: x["claim"] + " " + x["headline"]
+        reaction = twin and not (verify.names_speaker(i["claim"], text(twin)) and verify.names_speaker(twin["claim"], text(i)))
+        if twin and twin is not i and not reaction and len(set(tokens(text(twin))) & set(tokens(text(i)))) >= 2:
             same[i["id"]] = twin["id"]
     return part, same
 

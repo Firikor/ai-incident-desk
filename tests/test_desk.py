@@ -350,9 +350,9 @@ class DeskTest(unittest.TestCase):
 
     def test_ai_sorts_the_round_up(self):
         d = pipeline.Desk(CFG, {}, {"GROQ_API_KEY": "k"}, now=NOW, log=quiet)
-        r = [{"id": x, "headline": h, "claim": h, "summary": "", "category": "security", "importance": 70} for x, h in (("a", "Acme robots hit by Volt"), ("b", "Volt attack on Acme robots"), ("c", "Zed share sale"))]
-        with mock.patch.object(d.llm, "ask", return_value={"reports": [{"id": "a", "part": "government"}, {"id": "b", "part": "nonsense", "same_as": "a"}, {"id": "c", "part": "none", "same_as": "a"}, {"id": "zz"}, 5]}):
-            self.assertEqual(roundup.sort_reports(d, r), ({"a": "government", "b": "safety", "c": "none"}, {"b": "a"}))
+        r = [{"id": x, "headline": h, "claim": h, "summary": "", "category": "security", "importance": 70} for x, h in (("a", "Acme robots hit by Volt"), ("b", "Volt attack on Acme robots"), ("c", "Zed share sale"), ("d", "Senator Jane Roe urges law after Volt attack on Acme robots"))]
+        with mock.patch.object(d.llm, "ask", return_value={"reports": [{"id": "a", "part": "government"}, {"id": "b", "part": "nonsense", "same_as": "a"}, {"id": "c", "part": "none", "same_as": "a"}, {"id": "d", "part": "government", "same_as": "a"}, {"id": "zz"}, 5]}):
+            self.assertEqual(roundup.sort_reports(d, r), ({"a": "government", "b": "safety", "c": "none", "d": "government"}, {"b": "a"}))
 
     def test_correction_is_sent_once(self):
         with tempfile.TemporaryDirectory() as t:
