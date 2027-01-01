@@ -1,0 +1,93 @@
+*AI round-up: Friday 1 January 2027*
+
+*SAFETY*
+• *Google investigated by FBI after Gemini code theft*
+Sky News reports a hacker stole code from two of Google’s Gemini AI models and the FBI is now investigating. The Verge also notes the FBI is looking into the breach.
+_Confirmed: The Verge, Sky News, The Hacker News_
+https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi
+
+• *NSA warns vulnerable cryptographic algorithms, urges shift to post‑quantum standards*
+Reuters reports the NSA named several encryption algorithms as vulnerable to AI‑assisted discoveries and urged a faster move to post‑quantum cryptography. The agency highlighted risks to ECC, DSA and Diffie‑Hellman.
+_Confirmed: Reuters, The Next Web, BleepingComputer_
+https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/
+
+• *Anthropic confirms it thwarted cyberattacks while Google suffered Gemini code theft*
+BleepingComputer reports Anthropic was targeted in unsuccessful cyberattacks around the same period Google’s Gemini models were breached. The company said the attempts were blocked and no code was taken.
+_Confirmed: BleepingComputer, The Decoder_
+https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/
+
+• *AI agents find 26‑year‑old Linux glibc flaw giving users full control*
+Researchers reported a 26‑year‑old bug in the GNU C Library that lets any local user obtain root privileges on most Linux distributions. The flaw can be triggered through standard set‑uid programs such as su.
+_Confirmed: The Next Web, BleepingComputer, SiliconANGLE_
+https://thenextweb.com/news/glibc-flaw-ai-agents-linux-wakefield
+
+• *Anthropic apologizes for secretly collecting Claude users' device data*
+Anthropic admitted a hidden module in Claude Desktop gathered device information. The company says it is deleting the collected data.
+_Confirmed: The Decoder, CyberScoop, BleepingComputer_
+https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/
+
+*CAPABILITIES*
+• *River AI releases River-1-Base model with 2.66 trillion parameters*
+SiliconANGLE reports River AI open‑sourced River‑1‑Base, a model with 2.66 trillion total parameters.
+_Confirmed: SiliconANGLE, River (own site)_
+https://siliconangle.com/2026/12/31/river-ai-releases-cutting-edge-river-1-base-model-developed-in-60-days/
+
+• *SpaceXSI launches Grok 5 beta for coding and engineering*
+SpaceXSI announced the beta release of Grok 5, a large language model aimed at coding, engineering and knowledge work. SiliconANGLE and the company’s own site report the launch.
+_Confirmed: SiliconANGLE, Spacexsi (own site)_
+https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests/
+
+• *Alibaba launches Qwen-Image-3.5 model preserving details across 100+ edits*
+Alibaba's Qwen-Image-3.5 can edit images over a hundred times while keeping details. It also outputs transparent backgrounds directly.
+_Confirmed: The Decoder, Qwen_
+https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/
+
+• *Alibaba launches Qwen-Audio-4 series with three real‑time models*
+Qwen’s post states the Qwen‑Audio‑4 series includes live, recognition and synthesis models for real‑time speech interaction.
+_Straight from the source: Qwen_
+https://x.com/Alibaba_Qwen/status/2138470285439598687
+
+• *Qwen-Image-3.5 ranks #3 in Image Edit and #4 in Multi Image Edit*
+_One source so far: Arena_
+https://x.com/arena/status/2138185083374764109
+
+*GOVERNMENT*
+• *Congress summons top AI CEOs to testify on regulation*
+Congress invites AI leaders such as Musk, Altman, Amodei, and Zuckerberg to testify on AI regulation.
+_Confirmed: SiliconANGLE, Engadget, The Guardian_
+https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/
+
+• *Schumer urges AI guardrail legislation after Google Gemini 4 breach*
+Senate Majority Leader Chuck Schumer called on Congress to enact laws strengthening AI safeguards following Google’s report that code from its Gemini 4 models was stolen.
+_Confirmed: The Hill, The Hacker News_
+https://thehill.com/policy/technology/6308899-schumer-calls-ai-guardrails/
+
+• *FCA urges consumers to stay in control, as 1 in 8 comfortable letting AI agents invest on their behalf*
+FCA research found 12% of UK adults would let a personal AI agent invest without approving each trade. The regulator urges consumers to stay in control.
+_Straight from the source: UK FCA_
+https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf
+
+• *Virginia becomes fifth state to declare emergency over AI‑driven cyberattacks*
+Virginia Governor Abigail Spanberger declared a state of emergency in response to AI‑driven cyberattacks, making it the fifth state to do so. BleepingComputer and The Hill report the declaration.
+_Confirmed: BleepingComputer, The Hill_
+https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/
+
+• *Wyoming Becomes Fourth State to Declare Cyber Emergency in December*
+Wyoming announced a state of emergency after a series of cyberattacks in December, becoming the fourth state to do so that month. The attacks disrupted services and exposed personal data.
+_Confirmed: SecurityWeek, BleepingComputer_
+https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/
+
+*NOT VERIFIED*
+• *Hugging Face defended against an agent-driven cyberattack involving about 17,000 actions over several days using open-source models*
+_Automation failed to find a good source: seen on X (@theallinpod)_
+https://x.com/theallinpod/status/2137986105144152251
+
+• *Moonshot AI released the Kimi K3.2 Flash model on day zero via Model APIs, scoring 1224 on the Agent Arena benchmark*
+_Automation failed to find a good source: seen on X (@modal)_
+https://x.com/modal/status/2138075617505726903
+
+• *Anthropic replaced the spyware Umber Finch with another: Glistening Summit*
+_Automation failed to find a good source: seen on Hacker News_
+https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/
+
+Put together automatically. Open the links before relying on a story.
