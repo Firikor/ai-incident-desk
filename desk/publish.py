@@ -49,8 +49,12 @@ def write(desk, folder):
                 f"<description>AI incidents, checked against named sources</description>{''.join(items)}</channel></rss>\n")
 
 
-def write_roundup(daily, folder):
-    """The latest round-up as plain text, at an address that never changes."""
+def write_roundup(daily, folder, keep=True):
+    """The latest round-up as plain text, at an address that never changes, and one file per day for the past ones."""
+    if keep:
+        os.makedirs(os.path.join(folder, "roundups"), exist_ok=True)
+        with open(os.path.join(folder, "roundups", daily[0] + ".txt"), "w", encoding="utf-8") as f:
+            f.write(daily[1] + "\n")
     with open(os.path.join(folder, "roundup.txt"), "w", encoding="utf-8") as f:
         f.write(daily[1] + "\n")
 

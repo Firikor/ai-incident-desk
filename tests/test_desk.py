@@ -346,6 +346,14 @@ class DeskTest(unittest.TestCase):
         self.assertIn("*CORRECTIONS TO EARLIER ROUND-UPS*\n• *Orbit 5", text)
         self.assertNotIn("CORRECTIONS", roundup.build(d)[1], "corrected once")
 
+    def test_past_round_ups_are_kept(self):
+        with tempfile.TemporaryDirectory() as t:
+            publish.write_roundup(("2026-07-01", "one"), t)
+            publish.write_roundup(("2026-07-02", "two"), t)
+            publish.write_roundup(("2026-07-03", "preview"), t, keep=False)
+            self.assertEqual(sorted(os.listdir(os.path.join(t, "roundups"))), ["2026-07-01.txt", "2026-07-02.txt"])
+            self.assertEqual((self.read(t, "roundups/2026-07-01.txt"), self.read(t, "roundup.txt")), ("one\n", "preview\n"))
+
     def test_what_does_not_fit_waits_for_tomorrow(self):
         d = pipeline.Desk(CFG, {}, {}, now=NOW, log=quiet)
         words = "Alpha Bravo Charlie Delta Echo Foxtrot Golf".split()

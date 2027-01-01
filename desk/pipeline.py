@@ -453,7 +453,7 @@ def main(root):
     if due or env.get("ROUNDUP_NOW") == "true":
         desk.state["roundup"].setdefault("fix", []).extend(desk.corrected)
         daily = roundup.build(desk, keep=due)
-        publish.write_roundup(daily, os.path.join(root, "docs"))
+        publish.write_roundup(daily, os.path.join(root, "docs"), keep=due)
         print(f"round-up written for {daily[0]}" + ("" if due else " (preview)"))
     elif desk.corrected:
         desk.state["roundup"].setdefault("fix", []).extend(desk.corrected)

@@ -18,6 +18,7 @@ If the run log lists a source as "not working", the desk carries on without it. 
 Once a day, on the first start after 6:00 UK time, the desk writes one message with everything new since the last one, in three parts: safety, capabilities and government. Each part has up to five stories, with how well each is backed and a link. Stories without a good source come last, under "Not verified", and mistakes in earlier round-ups are corrected at the end.
 
 - **To copy and paste:** `docs/roundup.txt` always holds the latest one. Its address is `https://raw.githubusercontent.com/YOUR-NAME/YOUR-REPOSITORY/main/docs/roundup.txt`
+- **Past ones:** the folder `docs/roundups` keeps one file per day, named by date.
 - **For a sender:** the `roundups` table in `desk.db` holds one row per day: `SELECT day, message FROM roundups WHERE day > ? ORDER BY day`
 - **To see one now:** Actions > Incident desk > Run workflow, and tick the round-up box. That is only a preview.
 
