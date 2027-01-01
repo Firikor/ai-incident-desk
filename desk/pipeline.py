@@ -346,6 +346,8 @@ class Desk:
                 inside = a and b and (a <= b or b <= a) and len(names(old["claim"]) & names(new["claim"])) >= 2
                 if not same_words and not inside and (len(a & b) < 2 or len(a & b) < 0.6 * min(len(a), len(b))):
                     continue
+                if not all(verify.names_speaker(x["claim"], y["claim"] + " " + y["headline"]) for x, y in ((old, new), (new, old))):
+                    continue  # somebody's reaction to an event is a story of its own
                 for key, field in (("leads", "id"), ("evidence", "url")):
                     have = {x[field] for x in old[key]}
                     old[key] += [x for x in new[key] if x[field] not in have]

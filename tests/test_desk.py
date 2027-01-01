@@ -311,9 +311,9 @@ class DeskTest(unittest.TestCase):
         inc = lambda i, claim, *e: {"id": i, "claim": claim, "headline": claim, "summary": "", "importance": 70, "created": NOW, "updated": NOW, "status": "reported", "category": "security",
                                     "leads": [], "evidence": [ev(x) for x in e], "judged": [], "history": []}
         d.state["incidents"] = {"a": inc("a", "Officials in Freedonia probe AI agents in Freedonia Bank hacks", "Reuters"), "b": inc("b", "Freedonia Bank says AI agents broke in", "Reuters", "BBC"),
-                                "c": inc("c", "Acme releases Orbit 5", "Wired")}
+                                "c": inc("c", "Acme releases Orbit 5", "Wired"), "d": inc("d", "Senator Jane Roe urges Freedonia Bank law after AI agents hack", "Reuters", "BBC")}
         d.merge_twins()
-        self.assertEqual(sorted(d.state["incidents"]), ["a", "c"])
+        self.assertEqual(sorted(d.state["incidents"]), ["a", "c", "d"], "a reaction stays a story of its own")
 
     def test_round_up(self):
         def inc(i, head, cat, status="reported", imp=70, **k):
@@ -510,6 +510,16 @@ class GuardTest(unittest.TestCase):
         i = dict(self.inc(), headline="UK PM John Doe says attack was AI-enabled", summary="An attack was AI-enabled. John Doe said so.", leads=[], evidence=[self.ev("BBC", title)])
         self.assertTrue(verify.fix_names(i))
         self.assertEqual((i["headline"], i["summary"]), (title, "An attack was AI-enabled."))
+
+    def test_a_source_must_mention_the_speaker(self):
+        claim = "Incoming Senate Majority Leader Jane Roe called on Congress to pass AI laws after the Acme breach."
+        ok = verify.names_speaker
+        self.assertFalse(ok(claim, "Acme confirms hackers stole its code in breach"))
+        self.assertTrue(ok(claim, "Roe wants AI guardrails after Acme breach"))
+        self.assertTrue(ok("The Freedonia Cyber Agency warned banks about AI agents", "FCA alert: AI agents threaten banks"))
+        self.assertTrue(ok("Researchers said that Orbit 5 can be jailbroken", "Orbit 5 jailbreak found"))
+        self.assertTrue(ok("Acme released Orbit 5", "Orbit 5 is out"), "not about speech")
+        self.assertEqual(self.check_one("Acme confirms hackers stole its code in breach", claim, "supports"), [])
 
     def test_qualifiers_are_kept(self):
         src = "Incoming Senate Majority Leader Jane Roe called on Congress to act. Former Acme chief John Doe agreed."
