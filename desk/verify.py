@@ -179,6 +179,16 @@ def same_story(a, b, weigh):
     return sum(map(weigh, shared)) / small >= 0.42
 
 
+def echoes(title, accepted, weigh):
+    """Does a headline closely match two headlines already accepted for a story? The AI now and then turns down one article
+    and accepts another with the very same headline."""
+    def fit(other):
+        a, b = set(tokens(title)), set(tokens(other))
+        return sum(map(weigh, a & b)) / (min(sum(map(weigh, a)), sum(map(weigh, b))) or 1), len(a & b)
+    best = sorted(map(fit, accepted), reverse=True)[:2]
+    return len(best) == 2 and best[0][0] >= 0.6 and best[0][1] >= 5 and best[1][0] >= 0.45 and best[1][1] >= 4 and not AGAINST.search(title)
+
+
 def same_headline(a, b):
     """Nearly the same words, and neither names something the other does not: Gemini 4 Neon is not Gemini 4 Hydrogen."""
     na, nb = names(a), names(b)
@@ -272,7 +282,7 @@ def judge(llm, batch, publishers, weigh=lambda t: 1):
             s = stances.get(n, {})
             inc["judged"].append(d["id"])
             said, stance = d["title"] + " " + d.get("snippet", ""), s.get("stance")
-            own = any(x["id"] == d["id"] for x in inc.get("leads", [])) and len(set(tokens(inc["claim"])) & set(tokens(said))) >= 3
+            own = any(d["id"] == x["id"] or x.get("x_url") and x["x_url"] == d.get("url") for x in inc.get("leads", [])) and len(set(tokens(inc["claim"])) & set(tokens(said))) >= 3
             if DENIAL.search(d["title"]) and not DENIAL.search(inc["claim"]) and stance in ("supports", "contradicts"):
                 stance = "contradicts"
             elif stance == "contradicts" and not AGAINST.search(said):

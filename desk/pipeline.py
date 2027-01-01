@@ -370,6 +370,11 @@ class Desk:
                     e["derivative"] = e["derivative"] or verify.is_derivative({**e, "snippet": ""}, self.names)
                     if e["stance"] == "supports" and verify.DENIAL.search(e["title"]) and not verify.DENIAL.search(inc["claim"]):
                         e["stance"] = "contradicts"
+                accepted = [e["title"] for e in inc["evidence"] if e["stance"] == "supports"]
+                if len(accepted) >= 3:
+                    have, judged = {e["id"] for e in inc["evidence"]}, set(inc["judged"])
+                    inc["evidence"] += [verify.evidence_from(d, "supports", self.names) for d in self.state["index"]
+                                        if d["id"] in judged and d["id"] not in have and verify.echoes(d["title"], accepted, self.weigh)]
                 self.settle(inc)
 
     def proofread(self):

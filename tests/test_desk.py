@@ -346,6 +346,14 @@ class DeskTest(unittest.TestCase):
         self.assertIn("*CORRECTIONS TO EARLIER ROUND-UPS*\n• *Orbit 5", text)
         self.assertNotIn("CORRECTIONS", roundup.build(d)[1], "corrected once")
 
+    def test_same_headline_as_accepted_ones_is_the_same_story(self):
+        ok = ["Acme says hacker stole code of two Orbit AI models in data breach", "Acme says attacker stole code of Orbit AI models in cyber breach"]
+        one = lambda t: 1
+        self.assertTrue(verify.echoes("Acme says hacker stole code of two Orbit AI models in data breach", ok, one))
+        self.assertFalse(verify.echoes("Volt confirms failed cyberattacks amid Acme AI breach", ok, one))
+        self.assertFalse(verify.echoes("Claim that hacker stole code of two Orbit AI models from Acme is false", ok, one))
+        self.assertFalse(verify.echoes(ok[0], ok[:1], one))
+
     def test_the_most_convincing_source_comes_first(self):
         ev = lambda n, kind="news", url="", **k: dict(GuardTest.ev(None, n, "t"), kind=kind, url=url or "https://e.example/" + n.replace(" ", ""), **k)
         i = {"status": "confirmed", "headline": "Acme hacked", "summary": "", "leads": [], "evidence": [ev("Small Site"), ev("Reuters"), ev("Acme", "company", "https://x.com/acme/status/1"), ev("Acme", "company", "https://acme.example/statement"), ev("BBC"), ev("Blog"), ev("Other"), ev("Finder (own site)", "company")]}
