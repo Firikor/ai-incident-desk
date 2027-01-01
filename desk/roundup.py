@@ -78,7 +78,7 @@ def links(i, cfg):
     if not i["evidence"]:
         return [f"{verify.seen_on(x)}: {x.get('x_url') or x['url']}" for x in i["leads"] if not x.get("x_gone")][:cfg["max_links"]]
     ev = verify.strongest_first(i, cfg["strongest_news"])
-    note = lambda e: " (denies it)" if e["stance"] == "contradicts" else " (direct source)" if verify.is_direct(e) else ""
+    note = lambda e: " (denies it)" if e["stance"] == "contradicts" else " (direct source)" if verify.is_direct(e) and "own site" not in e["publisher"] else ""
     more = len(ev) - cfg["max_links"]
     return [f"{e['publisher']}{note(e)}: {e['url']}" for e in ev[:cfg["max_links"]]] + ([f"and {more} more"] if more > 0 else [])
 

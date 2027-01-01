@@ -348,9 +348,10 @@ class DeskTest(unittest.TestCase):
 
     def test_the_most_convincing_source_comes_first(self):
         ev = lambda n, kind="news", url="", **k: dict(GuardTest.ev(None, n, "t"), kind=kind, url=url or "https://e.example/" + n.replace(" ", ""), **k)
-        i = {"status": "confirmed", "headline": "Acme hacked", "summary": "", "leads": [], "evidence": [ev("Small Site"), ev("Reuters"), ev("Acme", "company", "https://x.com/acme/status/1"), ev("Acme", "company", "https://acme.example/statement"), ev("BBC"), ev("Blog"), ev("Other")]}
+        i = {"status": "confirmed", "headline": "Acme hacked", "summary": "", "leads": [], "evidence": [ev("Small Site"), ev("Reuters"), ev("Acme", "company", "https://x.com/acme/status/1"), ev("Acme", "company", "https://acme.example/statement"), ev("BBC"), ev("Blog"), ev("Other"), ev("Finder (own site)", "company")]}
+        i["evidence"][1]["derivative"] = True  # "Source: ..." from a big newsroom is its own reporting
         cfg = dict(CFG["roundup"], max_links=4)
-        self.assertEqual(roundup.links(i, cfg), ["Acme (direct source): https://acme.example/statement", "Reuters: https://e.example/Reuters", "BBC: https://e.example/BBC", "Small Site: https://e.example/SmallSite", "and 2 more"])
+        self.assertEqual(roundup.links(i, cfg), ["Acme (direct source): https://acme.example/statement", "Finder (own site): https://e.example/Finder(ownsite)", "Reuters: https://e.example/Reuters", "BBC: https://e.example/BBC", "and 3 more"])
 
     def test_user_posts_on_a_companys_page_are_not_the_company(self):
         c = collect.Collector(CFG, {})
