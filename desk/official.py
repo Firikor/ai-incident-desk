@@ -43,10 +43,10 @@ def words(url, text=""):
     return set(tokens(re.sub(r"[^A-Za-z0-9]+", " ", urlsplit(url).path) + " " + text))
 
 
-def choose(story, cited, weigh, news_domains=()):
+def choose(story, cited, weigh, news_domains=(), companies=()):
     """cited: {address: {publisher: link text}}. Returns the address that is most clearly the source of this story, or None."""
     about = set(tokens(" ".join([story["headline"], story["claim"], story["summary"]] + [e["title"] + " " + e.get("text", "") for e in story["evidence"]])))
-    named = set(re.findall(r"\w+", story["headline"].lower()))
+    named = set(re.findall(r"\w+", " ".join(story["headline"].split()[:4]).lower()))  # who it is about comes first in a headline
     best, top = None, 0
     for url, by in cited.items():
         h = host(url)
@@ -54,6 +54,8 @@ def choose(story, cited, weigh, news_domains=()):
             continue
         labels = {ALIAS.get(x, x) for x in re.split(r"[.-]", h)[:-1]}
         mine = bool(labels & named)  # nsa.gov for a story about the NSA
+        if on_domain(url, companies) and not mine:
+            continue  # another company's statement, mentioned in passing
         shared = {w for w in words(url, " ".join(by.values())) & about if w not in labels}
         if OFFICIAL.search(h) or mine:
             good = len(shared) >= 2 and (mine or len(by) >= 2) or len(shared) >= 1 and len(by) >= 3
@@ -69,7 +71,12 @@ def name_of(url, collector):
     p, _ = collector.publisher(url)
     if p:
         return p["name"]
+    for domain, name in {"house.gov": "US House of Representatives", "senate.gov": "US Senate", "defense.gov": "US Defense Department"}.items():
+        if on_domain(url, [domain]):
+            return name
     label = host(url).removeprefix("www.").split(".")
+    if label[0] == "governor" and len(label) == 3:
+        return "Governor of " + label[1].capitalize()
     return label[-2].upper() if len(label) == 2 and len(label[0]) <= 4 else ".".join(label)
 
 
@@ -93,7 +100,7 @@ def find(desk, story, limit=6):
         for url, text in links_in(page, e["url"]).items():
             cited.setdefault(url, {})[e["publisher"]] = text
     news = [d for p in desk.cfg["trusted"] if p.get("kind") != "authority" for d in p["domains"]]
-    url = choose(story, cited, desk.weigh, news)
+    url = choose(story, cited, desk.weigh, news, [d for p in desk.cfg["companies"] for d in p["domains"]])
     if not url:
         return
     try:

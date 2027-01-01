@@ -378,11 +378,20 @@ class DeskTest(unittest.TestCase):
         self.assertIsNone(official.choose(story, {"https://governor.freedonia.gov/orbital-data": {"A": "x"}}, weigh), "one link to somebody else's page")
         finder = "https://finder.example/research/zed-orbital-data"
         self.assertEqual(official.choose(story, {finder: {"A": "details", "B": "report"}}, weigh), finder)
+        other = "https://blog.acme.example/zed-orbital-data"
+        self.assertIsNone(official.choose(story, {other: {"A": "details", "B": "report"}}, weigh, companies=["acme.example"]), "another company mentioned in passing")
+        self.assertEqual(official.name_of("https://governor.virginia.gov/x/y", collect.Collector(CFG, {})), "Governor of Virginia")
         self.assertIsNone(official.choose(story, {"https://x.com/fcc/zed-orbital-data": {"A": "post", "B": "post"}}, weigh))
 
     def test_links_to_official_pages_are_read_from_articles(self):
         page = '<p><a href="/other-story-here">More</a> the <a class="x" href="https://www.nsa.gov/a/joint-statement?utm_source=z#top">joint <b>statement</b></a> <a href="https://www.nsa.gov/">NSA</a></p>'
         self.assertEqual(official.links_in(page, "https://news.example/story"), {"https://www.nsa.gov/a/joint-statement": "joint statement"})
+
+    def test_a_rumour_is_not_listed_beside_its_own_story(self):
+        rumour = {"claim": "Freedonia released a draft AI law mandating safety teams and human control"}
+        one = lambda t: 1
+        self.assertTrue(roundup.alike(rumour, {"claim": "Freedonia publishes draft AI law with fines", "headline": "Freedonia drafts AI law"}, one))
+        self.assertFalse(roundup.alike(rumour, {"claim": "Freedonia sued Acme over a chatbot", "headline": "Freedonia sues Acme"}, one))
 
     def test_plain_words_may_not_add_anything(self):
         d = pipeline.Desk(CFG, {}, {"GROQ_API_KEY": "k"}, now=NOW, log=quiet)

@@ -185,13 +185,16 @@ def same_story(a, b, weigh):
     return sum(map(weigh, shared)) / small >= 0.42
 
 
+def closeness(a, b, weigh):
+    """How much of the shorter text the two share, rare words counting most, and how many words that is."""
+    a, b = set(tokens(a)), set(tokens(b))
+    return sum(map(weigh, a & b)) / (min(sum(map(weigh, a)), sum(map(weigh, b))) or 1), len(a & b)
+
+
 def echoes(title, accepted, weigh):
     """Does a headline closely match two headlines already accepted for a story? The AI now and then turns down one article
     and accepts another with the very same headline."""
-    def fit(other):
-        a, b = set(tokens(title)), set(tokens(other))
-        return sum(map(weigh, a & b)) / (min(sum(map(weigh, a)), sum(map(weigh, b))) or 1), len(a & b)
-    best = sorted(map(fit, accepted), reverse=True)[:2]
+    best = sorted((closeness(title, other, weigh) for other in accepted), reverse=True)[:2]
     return len(best) == 2 and best[0][0] >= 0.6 and best[0][1] >= 5 and best[1][0] >= 0.45 and best[1][1] >= 4 and not AGAINST.search(title)
 
 
