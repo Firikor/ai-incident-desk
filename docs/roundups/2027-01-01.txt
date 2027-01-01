@@ -65,7 +65,8 @@ _Confirmed_
 Qwen (direct source): https://qwen.ai/blog?id=qwen-image-3.5
 The Decoder: https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/
 
-• *Qwen-Audio-4-TTS ranks #1 in English on both Speech Arena leaderboards. Thanks @ArtificialAnlys ! Now available globally. Try it out! 🎙️ https://t.co/hGG2WAijAt*
+• *Qwen‑Audio‑4‑TTS ranks #1 in English on both Speech Arena leaderboards*
+The model achieved top position in English on both leaderboards, as announced by Qwen.
 _Straight from the source_
 Qwen (direct source): https://x.com/Alibaba_Qwen/status/2138474505819578682
 
@@ -94,16 +95,6 @@ The Hill: https://thehill.com/policy/technology/6308899-schumer-calls-ai-guardra
 FCA research found 12% of UK adults would let a personal AI agent invest without approving each trade. The regulator urges consumers to stay in control.
 _Straight from the source_
 UK FCA (direct source): https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf
-
-• *FCC approves Starcloud's launch of 88,000 orbital AI data center satellites*
-The Federal Communications Commission gave Starcloud approval to deploy 88,000 satellites for orbital data centers. The authorization covers a second set of low‑Earth‑orbit data center satellites.
-_Confirmed_
-Bloomberg: https://www.bloomberg.com/news/articles/2026-12-31/nvidia-backed-startup-wins-fcc-approval-for-orbital-data-centers
-SiliconANGLE: https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/
-The Hill: https://thehill.com/policy/technology/6310443-fcc-space-x-data-centers-plan-approval/
-Al Jazeera: https://www.aljazeera.com/economy/2026/12/31/fcc-approves-second-us-data-centre-project-in-space?traffic_source=rss
-Engadget: https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center/
-and 1 more
 
 • *Virginia becomes fifth state to declare emergency over AI‑driven cyberattacks*
 Virginia Governor Abigail Spanberger declared a state of emergency in response to AI‑driven cyberattacks, making it the fifth state to do so. BleepingComputer and The Hill report the declaration.
