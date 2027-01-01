@@ -1,5 +1,6 @@
-"""The database other tools read, such as a WhatsApp sender. One SQLite file with three tables.
+"""The database other tools read, such as a WhatsApp sender. One SQLite file with four tables.
 
+roundups one message a day in three parts, ready to send:  SELECT day, message FROM roundups WHERE day > ? ORDER BY day
 reports  the current version of every published report
 sources  what backs or contradicts each report; stance 'unverified' marks where a claim without a good source was seen
 updates  messages ready to send, oldest first, for reports of at least send_min_importance (config.json). Rows are only ever added, so a sender just has to
@@ -22,6 +23,7 @@ CREATE TABLE IF NOT EXISTS sources (
 CREATE TABLE IF NOT EXISTS updates (
   id INTEGER PRIMARY KEY AUTOINCREMENT, report_id TEXT NOT NULL, status TEXT NOT NULL,
   message TEXT NOT NULL, created TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS roundups (day TEXT PRIMARY KEY, message TEXT NOT NULL, created TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS updates_by_report ON updates(report_id, id);
 """
 LEVEL = {"confirmed": "Confirmed", "official": "Straight from the source", "reported": "One source so far", "disputed": "Disputed",
@@ -55,7 +57,7 @@ def message(i, again, correction=False):
     return "\n".join(parts + links[:3])
 
 
-def save(path, incidents, changed, send_from=0, merged=(), corrected=()):
+def save(path, incidents, changed, send_from=0, merged=(), corrected=(), daily=None):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     db = sqlite3.connect(path)
     try:
@@ -86,6 +88,8 @@ def save(path, incidents, changed, send_from=0, merged=(), corrected=()):
                 if not last or last[0] != i["status"]:
                     db.execute("INSERT INTO updates (report_id, status, message, created) VALUES (?,?,?,?)",
                                (i["id"], i["status"], message(i, bool(last)), iso(i["updated"])))
+            if daily:
+                db.execute("INSERT OR REPLACE INTO roundups VALUES (?,?,strftime('%Y-%m-%dT%H:%M:%SZ','now'))", daily)
             # A report that was already sent with wrong wording gets a correction, once.
             for i in live:
                 last = db.execute("SELECT id, message FROM updates WHERE report_id=? ORDER BY id DESC LIMIT 1", (i["id"],)).fetchone()

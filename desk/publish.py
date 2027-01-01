@@ -49,6 +49,12 @@ def write(desk, folder):
                 f"<description>AI incidents, checked against named sources</description>{''.join(items)}</channel></rss>\n")
 
 
+def write_roundup(daily, folder):
+    """The latest round-up as plain text, at an address that never changes."""
+    with open(os.path.join(folder, "roundup.txt"), "w", encoding="utf-8") as f:
+        f.write(daily[1] + "\n")
+
+
 def notify(desk):
     hook = desk.env.get("DISCORD_WEBHOOK", "").strip()
     if not hook.startswith("https://discord.com/api/webhooks/"):

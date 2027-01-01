@@ -69,7 +69,7 @@ article p{max-width:42rem;margin:.4rem 0}
 <h1 id="title">AI Incident Desk</h1>
 <p class="fresh" id="fresh" role="status">Loading reports…</p>
 <ul class="key" id="key" aria-label="Show or hide by how well it is backed"></ul>
-<label>Kind of event<select id="cat"><option value="">All kinds</option><option value="security">Hacks and breaches</option><option value="record">Records broken</option><option value="capability">New capabilities</option><option value="incident">Failures and harm</option><option value="statement">Statements</option></select></label>
+<label>Kind of event<select id="cat"><option value="">All kinds</option><option value="security">Hacks and breaches</option><option value="record">Records broken</option><option value="capability">New capabilities</option><option value="incident">Failures and harm</option><option value="statement">Statements</option><option value="government">Government</option></select></label>
 <div class="more" id="more"></div>
 </aside>
 <main id="main"></main>
@@ -77,7 +77,7 @@ article p{max-width:42rem;margin:.4rem 0}
 <noscript>This page needs JavaScript to show the reports. The same reports are in feed.xml.</noscript>
 <script>
 const KEY={confirmed:["Confirmed","Two separate trusted outlets, or one plus the company, speaker or regulator"],official:["Straight from the source","The company, person or regulator said it themselves; no outlet has backed it yet"],reported:["One source","One trusted outlet, or several with the same owner or text"],disputed:["Disputed","A trusted source denies or contradicts it"],unverified:["Automation failed to find a good source","Someone claims it and the desk could not back it up. It may be true, false or badly matched"]};
-const CAT={security:"Hack or breach",record:"Record",capability:"New capability",incident:"Failure or harm",statement:"Statement"};
+const CAT={security:"Hack or breach",record:"Record",capability:"New capability",incident:"Failure or harm",statement:"Statement",government:"Government"};
 const $=id=>document.getElementById(id);
 const el=(tag,cls,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids.filter(k=>k!=null&&k!==""));return e};
 const link=(href,text)=>{const a=el("a","",text);if(/^https:\/\//.test(href))a.href=href;a.rel="noopener noreferrer";return a};

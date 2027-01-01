@@ -1,7 +1,7 @@
 name: Incident desk
 on:
   # Aim: two or three full runs a day, entirely on GitHub's servers. GitHub skips most scheduled starts, so this asks four
-  # times an hour, and a start stops within seconds unless the last full run was at least 7 hours ago.
+  # times an hour, and a start stops within seconds unless the last full run was at least 7 hours ago or today's round-up is still to be written.
   schedule:
     - cron: "4,19,34,49 * * * *"
   workflow_dispatch:
@@ -14,6 +14,10 @@ on:
         description: "Optional: how many hours to look back, to catch up after a gap"
         required: false
         type: string
+      round_up_now:
+        description: "Write a preview of the round-up straight away"
+        required: false
+        type: boolean
 permissions:
   contents: write
 concurrency:
@@ -44,6 +48,7 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           CHECK_X_POST: ${{ inputs.x_post }}
           LOOK_BACK_HOURS: ${{ inputs.look_back_hours }}
+          ROUNDUP_NOW: ${{ inputs.round_up_now }}
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
           SKIP_IF_RUN_WITHIN_HOURS: ${{ github.event_name == 'schedule' && '7' || '0' }}
         id: desk

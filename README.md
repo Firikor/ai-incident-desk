@@ -1,6 +1,6 @@
 # AI Incident Desk
 
-Twice a day this looks for AI hacks, broken records, new capabilities, failures and important statements. It checks each claim against a list of trusted sources, then updates a web page and a database that a messaging app can read. It is free to run on GitHub with a free AI key.
+Twice a day this looks for AI hacks, broken records, new capabilities, failures, government action and important statements. It checks each claim against a list of trusted sources, then updates a web page and a database that a messaging app can read. It is free to run on GitHub with a free AI key.
 
 ## Set it up
 
@@ -12,6 +12,16 @@ Twice a day this looks for AI hacks, broken records, new capabilities, failures 
 The page address is `https://YOUR-NAME.github.io/YOUR-REPOSITORY/`. The first run takes a few minutes.
 
 If the run log lists a source as "not working", the desk carries on without it. Fix or remove that source in `config.json`.
+
+## The daily round-up
+
+Once a day, on the first start after 6:00 UK time, the desk writes one message with everything new since the last one, in three parts: safety, capabilities and government. Each part has up to five stories, with how well each is backed and a link. Stories without a good source come last, under "Not verified", and mistakes in earlier round-ups are corrected at the end.
+
+- **To copy and paste:** `docs/roundup.txt` always holds the latest one. Its address is `https://raw.githubusercontent.com/YOUR-NAME/YOUR-REPOSITORY/main/docs/roundup.txt`
+- **For a sender:** the `roundups` table in `desk.db` holds one row per day: `SELECT day, message FROM roundups WHERE day > ? ORDER BY day`
+- **To see one now:** Actions > Incident desk > Run workflow, and tick the round-up box. That is only a preview.
+
+Change the hour, time zone, length and minimum importance under `roundup` in `config.json`. Every sentence comes from a report that was already checked. The AI only sorts them into parts and spots repeats.
 
 ## Optional extras
 
@@ -32,6 +42,7 @@ Every run saves `desk.db`, a SQLite file, to the `desk-state` branch. Download a
 | Table | Holds |
 | --- | --- |
 | `updates` | Messages ready to send, already in WhatsApp's format. Rows are only ever added |
+| `roundups` | The daily round-up, one row per day |
 | `reports` | The current version of every published report |
 | `sources` | What backs or contradicts each report, with links. Stance `unverified` marks where a claim without a good source was seen |
 

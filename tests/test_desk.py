@@ -1,5 +1,6 @@
 """Runs the whole desk against made-up sources and a scripted AI. No internet needed:  python -m unittest"""
 import json
+from datetime import datetime
 import os
 import sqlite3
 import sys
@@ -13,7 +14,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from desk import collect, llm, net, pipeline, publish, store, verify  # noqa: E402
+from desk import roundup, collect, llm, net, pipeline, publish, store, verify  # noqa: E402
 from desk.text import clean_url, contains_quote, drop_absences, foreign_names, on_domain  # noqa: E402
 
 NOW = time.time()
@@ -313,6 +314,45 @@ class DeskTest(unittest.TestCase):
                                 "c": inc("c", "Acme releases Orbit 5", "Wired")}
         d.merge_twins()
         self.assertEqual(sorted(d.state["incidents"]), ["a", "c"])
+
+    def test_round_up(self):
+        def inc(i, head, cat, status="reported", imp=70, **k):
+            ev = [dict(GuardTest.ev(None, "BBC", head), url="https://bbc.co.uk/" + i)] if status != "unverified" else []
+            return dict({"id": i, "claim": head, "headline": head, "summary": head + " today.", "importance": imp, "created": NOW - 3600, "updated": NOW, "status": status, "category": cat,
+                         "leads": [{"source": "Hacker News", "url": "https://x.example/" + i, "date": NOW}], "evidence": ev, "judged": [], "history": []}, **k)
+        d = pipeline.Desk(CFG, {}, {}, now=NOW, log=quiet)
+        d.state["incidents"] = {x["id"]: x for x in (
+            inc("a", "Acme chatbot leaked patient files", "security", "confirmed", 80), inc("a2", "Acme chatbot leaked patient files again", "security", imp=65),
+            inc("b", "Orbit 5 beats doctors at scans", "record"), inc("c", "Freedonia parliament passes AI law", "statement"), inc("d", "Zed rumoured to build a mind", "capability", "unverified"),
+            inc("e", "Old story about Volt", "security", created=NOW - 90 * 3600), inc("f", "Tiny Nimbus update", "capability", imp=55), inc("g", "Hidden claim", "security", "held"))}
+        day, text = roundup.build(d)
+        safety, rest = text.split("*CAPABILITIES*")
+        capable, rest = rest.split("*GOVERNMENT*")
+        government, rumours = rest.split("*NOT VERIFIED*")
+        self.assertIn("• *Acme chatbot leaked patient files*\nAcme chatbot leaked patient files today.\n_Confirmed: BBC_\nhttps://bbc.co.uk/a\n", safety)
+        self.assertIn("Orbit 5", capable)
+        self.assertIn("Freedonia", government)
+        self.assertIn("_Automation failed to find a good source: seen on Hacker News_", rumours)
+        for no in ("again", "Volt", "Nimbus", "Hidden"):
+            self.assertNotIn(no, text)
+        # The next day: nothing is repeated, but a story that is now denied gets a correction.
+        d.state["incidents"]["b"]["status"] = "disputed"
+        d.now += 86400
+        text = roundup.build(d)[1]
+        self.assertEqual(text.count("Nothing notable."), 3)
+        self.assertIn("*CORRECTIONS TO EARLIER ROUND-UPS*\n• *Orbit 5", text)
+        self.assertNotIn("CORRECTIONS", roundup.build(d)[1], "corrected once")
+
+    def test_round_up_is_made_once_a_day_from_its_hour(self):
+        at = lambda h, day: datetime(2026, 7, day, h, 30, tzinfo=roundup.ZoneInfo("Europe/London")).timestamp()
+        s = {"roundup": {"day": "2026-07-01"}}
+        self.assertEqual([roundup.due(s, at(*x), CFG) for x in ((9, 1), (2, 2), (6, 2), (23, 2))], [False, False, True, True])
+
+    def test_ai_sorts_the_round_up(self):
+        d = pipeline.Desk(CFG, {}, {"GROQ_API_KEY": "k"}, now=NOW, log=quiet)
+        r = [{"id": x, "headline": h, "claim": h, "summary": "", "category": "security", "importance": 70} for x, h in (("a", "Acme robots hit by Volt"), ("b", "Volt attack on Acme robots"), ("c", "Zed share sale"))]
+        with mock.patch.object(d.llm, "ask", return_value={"reports": [{"id": "a", "part": "government"}, {"id": "b", "part": "nonsense", "same_as": "a"}, {"id": "c", "part": "none", "same_as": "a"}, {"id": "zz"}, 5]}):
+            self.assertEqual(roundup.sort_reports(d, r), ({"a": "government", "b": "safety", "c": "none"}, {"b": "a"}))
 
     def test_correction_is_sent_once(self):
         with tempfile.TemporaryDirectory() as t:

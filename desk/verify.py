@@ -142,7 +142,7 @@ def verdict(evidence, category):
         news.add(e["group"])
         kept.append(e)
     company = any(e["kind"] == "company" for e in yes)
-    said = category == "statement" and any(e["kind"] == "person" for e in yes)
+    said = category in ("statement", "government") and any(e["kind"] == "person" for e in yes)
     relayed = any(e["kind"] == "news" for e in yes)
     own_words = any(e["kind"] == "authority" for e in yes)  # a regulator's own notice is proof that it said so
     if any(e["stance"] == "contradicts" and e["kind"] in ("news", "company", "authority") for e in evidence):

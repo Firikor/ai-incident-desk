@@ -15,9 +15,13 @@ mistral|llama|grok|xai|copilot|codex|hugging\s?face|chatbots?|deepfakes?|artific
 neural|agentic|language\s+models?|foundation\s+models?|frontier\s+models?|generative|jailbreak\w*|prompt\s+injection|metr|
 arc-agi|benchmarks?|midjourney|perplexity|super\s?intelligence|ai-\w+|sora|cursor|nvidia)\b""", re.I | re.X)
 
+GOVERNMENT = re.compile(r"\b(governments?|ministers?|ministry|senat(e|ors?)|congress\w*|parliament\w*|house (democrats|republicans)|lawmakers?|legislat\w+|white house|downing street|pentagon|"
+                        r"president (?!of)\w+|prime minister|governor|regulat\w+|executive order|ai act|online safety act|(new|proposed|draft|signs?|signed|passes|passed) (law|bill|rules?)|laws?|bills?|supreme court|courts?|judge|tribunal|"
+                        r"attorneys? general|european (commission|union)|eu|treaty|hearing|testif\w+|export controls?|sanctions?|nsa|cisa|fbi|fca|ftc|doj|nist|aisi|cabinet|state of emergency|cyber emergency)\b", re.I)
 SIGNAL_TERMS = {
     "security": re.compile(r"\b(hack\w*|breach\w*|leak\w*|exploit\w*|vulnerabilit\w+|malware|ransomware|stolen|exfiltrat\w+|jailbreak\w*|prompt injection|cve-\d+|zero-day|attack\w*|compromis\w+|backdoor\w*)\b", re.I),
     "record": re.compile(r"\b(record|state[- ]of[- ]the[- ]art|sota|beats?|surpass\w*|outperform\w*|tops|highest score|breakthrough|solve[sd]?|gold medal|leaderboard|proved|proof)\b", re.I),
+    "government": GOVERNMENT,
     "capability": re.compile(r"\b(launch\w*|releas\w+|introduc\w+|roll(s|ed|ing)? out|rollout|unveil\w*|announc\w+|debut\w*|open[- ]?(source|weight)\w*|now available|capabilit\w+|can now)\b", re.I),
     "incident": re.compile(r"\b(outage|down|lawsuit|sue[sd]?|suing|alleg\w+|probes?|violat\w+|illegal\w*|halt(s|ed)?|bans?|orders? \w+ to|unauthori[sz]ed|safety incidents?|killed|death|harm\w*|recall\w*|banned|suspend\w*|shut\s?down|wrongful\w*|error|failure|fail(ed|s)|crash\w*|deepfake\w*|scam\w*|fraud|misalign\w*|rogue|deleted|removed|silently|sabotag\w+|investigat\w+)\b", re.I),
     "statement": re.compile(r"\b(warns?|warned|says|said|tells|told|calls (for|on)|pledg\w+|declar\w+|propos\w+|urges?|vows?|demands?|admits?|resign\w*|steps down|quits|predicts?|statement|testif\w+|apologi\w+|risk (report|rating|level)|denies|denied|ceo|co-?founder)\b", re.I),
