@@ -59,6 +59,6 @@ Hugging Face defended against an agent‑driven cyberattack involving about 17,0
 _Automation failed to find a good source_
 X (@theallinpod): https://x.com/theallinpod/status/2137986105144152251
 
-More stories and every source: https://github.com/Firikor/ai-incident-desk/blob/main/docs/roundup.md
+More stories and every source: https://github.com/Firikor/ai-incident-desk/blob/main/docs/roundups/2027-01-01.md
 
 Put together automatically. Open the links before relying on a story.

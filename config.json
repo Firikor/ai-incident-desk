@@ -7,7 +7,7 @@
     "keep_days": 30,
     "send_min_importance": 70
   },
-  "roundup": {"time_zone": "Europe/London", "from_hour": 6, "look_back_hours": 36, "min_importance": 60, "max_per_part": 5, "max_unverified": 3, "short_per_part": 3, "short_unverified": 2, "full_address": "https://github.com/Firikor/ai-incident-desk/blob/main/docs/roundup.md",
+  "roundup": {"time_zone": "Europe/London", "from_hour": 6, "look_back_hours": 36, "min_importance": 60, "max_per_part": 5, "max_unverified": 3, "short_per_part": 3, "short_unverified": 2, "full_address": "https://github.com/Firikor/ai-incident-desk/blob/main/docs/roundups/{day}.md",
     "strongest_news": ["Reuters", "Associated Press", "BBC", "Financial Times", "Bloomberg", "New York Times", "Wall Street Journal", "Washington Post", "The Guardian", "The Economist", "Nature", "Science", "CNBC", "NPR", "Politico", "Axios", "Sky News", "The Record", "CyberScoop", "BleepingComputer", "The Verge", "Ars Technica", "Wired"]},
   "limits": {
     "first_run_lookback_hours": 36,

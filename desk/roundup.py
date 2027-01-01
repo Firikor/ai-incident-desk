@@ -153,7 +153,7 @@ def short(day, chosen, unsourced, fixes, cfg):
         out.append("*NOT VERIFIED*\n" + "\n\n".join(item(i) for i in unsourced[:cfg["short_unverified"]]))
     if fixes:
         out.append("*CORRECTIONS TO EARLIER ROUND-UPS*\n" + "\n\n".join(item(i) for i in fixes))
-    return "\n\n".join(out + [f"More stories and every source: {cfg['full_address']}", "Put together automatically. Open the links before relying on a story."])
+    return "\n\n".join(out + [f"More stories and every source: {cfg['full_address'].format(day=day.date().isoformat())}", "Put together automatically. Open the links before relying on a story."])
 
 
 def full(day, chosen, unsourced, fixes, cfg):

@@ -329,6 +329,7 @@ class DeskTest(unittest.TestCase):
             inc("e", "Old story about Volt", "security", created=NOW - 90 * 3600), inc("f", "Tiny Nimbus update", "capability", imp=55), inc("g", "Hidden claim", "security", "held"),
             inc("h", "Freedonia bans foreign cars", "government", imp=90))}
         day, text, page = roundup.build(d)
+        self.assertIn(f"/docs/roundups/{day}.md\n", text, "an old message must keep leading to its own day")
         safety, rest = text.split("*CAPABILITIES*")
         capable, rest = rest.split("*GOVERNMENT*")
         government, rumours = rest.split("*NOT VERIFIED*")
