@@ -383,6 +383,12 @@ class DeskTest(unittest.TestCase):
         self.assertEqual(official.name_of("https://governor.virginia.gov/x/y", collect.Collector(CFG, {})), "Governor of Virginia")
         self.assertIsNone(official.choose(story, {"https://x.com/fcc/zed-orbital-data": {"A": "post", "B": "post"}}, weigh))
 
+    def test_an_old_choice_of_official_page_is_dropped(self):
+        d = pipeline.Desk(CFG, {}, {}, now=NOW, log=quiet)
+        i = {"headline": "Acme hacked", "claim": "", "summary": "", "status": "confirmed", "evidence": [], "official": {"name": "Old"}}
+        official.find(d, i)
+        self.assertNotIn("official", i)
+
     def test_links_to_official_pages_are_read_from_articles(self):
         page = '<p><a href="/other-story-here">More</a> the <a class="x" href="https://www.nsa.gov/a/joint-statement?utm_source=z#top">joint <b>statement</b></a> <a href="https://www.nsa.gov/">NSA</a></p>'
         self.assertEqual(official.links_in(page, "https://news.example/story"), {"https://www.nsa.gov/a/joint-statement": "joint statement"})

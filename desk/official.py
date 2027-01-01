@@ -82,6 +82,7 @@ def name_of(url, collector):
 
 def find(desk, story, limit=6):
     """Sets story["official"] = {name, url, by, opened} if the articles lead to one."""
+    story.pop("official", None)  # the wording or the rules may have changed since
     about = set(re.findall(r"\w{3,}", story["headline"].lower()))
     direct = [e for e in story["evidence"] if verify.is_direct(e) and set(re.findall(r"\w{3,}", e["publisher"].lower())) & about]
     if direct or story["status"] == verify.DISPUTED:
