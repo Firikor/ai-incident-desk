@@ -22,6 +22,8 @@ with open(os.path.join(ROOT, "config.json"), encoding="utf-8") as _f:
     CFG = json.load(_f)
 # Everyone and everything in these tests is invented.
 CFG["limits"]["news_searches_per_run"] = 6  # switched off in real use, still tested
+for _p in CFG["ai_providers"]:
+    _p.pop("tokens_per_minute", None)  # waiting is faked in these tests
 CFG["people"]["dana_example"] = "Dana Example"
 CFG["companies"].append({"name": "Example Labs", "domains": ["labs.example"], "x": ["examplelabs"], "feed": "https://labs.example/feed"})
 
@@ -323,8 +325,9 @@ class DeskTest(unittest.TestCase):
         d = pipeline.Desk(CFG, {}, {}, now=NOW, log=quiet)
         d.state["incidents"] = {x["id"]: x for x in (
             inc("a", "Acme chatbot leaked patient files", "security", "confirmed", 80), inc("a2", "Acme chatbot leaked patient files again", "security", imp=65),
-            inc("b", "Orbit 5 beats doctors at scans", "record"), inc("c", "Freedonia parliament passes AI law", "statement"), inc("d", "Zed rumoured to build a mind", "capability", "unverified"),
-            inc("e", "Old story about Volt", "security", created=NOW - 90 * 3600), inc("f", "Tiny Nimbus update", "capability", imp=55), inc("g", "Hidden claim", "security", "held"))}
+            inc("b", "Orbit 5 AI beats doctors at scans", "record"), inc("c", "Freedonia parliament passes AI law", "statement"), inc("d", "Zed rumoured to build a mind", "capability", "unverified"),
+            inc("e", "Old story about Volt", "security", created=NOW - 90 * 3600), inc("f", "Tiny Nimbus update", "capability", imp=55), inc("g", "Hidden claim", "security", "held"),
+            inc("h", "Freedonia bans foreign cars", "government", imp=90))}
         day, text = roundup.build(d)
         safety, rest = text.split("*CAPABILITIES*")
         capable, rest = rest.split("*GOVERNMENT*")
@@ -333,7 +336,7 @@ class DeskTest(unittest.TestCase):
         self.assertIn("Orbit 5", capable)
         self.assertIn("Freedonia", government)
         self.assertIn("_Automation failed to find a good source: seen on Hacker News_", rumours)
-        for no in ("again", "Volt", "Nimbus", "Hidden"):
+        for no in ("again", "Volt", "Nimbus", "Hidden", "cars"):
             self.assertNotIn(no, text)
         # The next day: nothing is repeated, but a story that is now denied gets a correction.
         d.state["incidents"]["b"]["status"] = "disputed"
@@ -342,6 +345,25 @@ class DeskTest(unittest.TestCase):
         self.assertEqual(text.count("Nothing notable."), 3)
         self.assertIn("*CORRECTIONS TO EARLIER ROUND-UPS*\n• *Orbit 5", text)
         self.assertNotIn("CORRECTIONS", roundup.build(d)[1], "corrected once")
+
+    def test_what_does_not_fit_waits_for_tomorrow(self):
+        d = pipeline.Desk(CFG, {}, {}, now=NOW, log=quiet)
+        words = "Alpha Bravo Charlie Delta Echo Foxtrot Golf".split()
+        d.state["incidents"] = {w: {"id": w, "claim": w, "headline": f"{w} chatbot hacked by {w.lower()}ware", "summary": "An AI attack.", "importance": 80 - n, "created": NOW - 3600, "updated": NOW, "status": "reported",
+                                    "category": "security", "leads": [], "evidence": [dict(GuardTest.ev(None, "BBC", w), url="https://bbc.co.uk/" + w)], "history": []} for n, w in enumerate(words)}
+        first = roundup.build(d)[1]
+        d.now += 86400
+        second = roundup.build(d)[1]
+        self.assertEqual([w for w in words if w in first], words[:5])
+        self.assertEqual([w for w in words if w in second], words[5:])
+
+    def test_proofreader_leaves_a_sources_own_headline_alone(self):
+        title = "Freedonia bans cars and car tech like AI from abroad"
+        i = dict(self.inc() if hasattr(self, "inc") else GuardTest.inc(None), headline=title, summary="", evidence=[GuardTest.ev(None, "BBC", title)])
+        fake = mock.Mock(enabled=True)
+        fake.ask.return_value = {"reports": [{"id": i["id"], "ok": False, "headline": "Freedonia bans cars", "summary": "", "problem": "AI not in sources"}]}
+        verify.proofread(fake, [i], NOW)
+        self.assertEqual(i["headline"], title)
 
     def test_round_up_is_made_once_a_day_from_its_hour(self):
         at = lambda h, day: datetime(2026, 7, day, h, 30, tzinfo=roundup.ZoneInfo("Europe/London")).timestamp()

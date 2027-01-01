@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 from . import verify
 from .llm import OutOfQuota
-from .text import GOVERNMENT, jaccard, tokens
+from .text import AI_TERMS, GOVERNMENT, MAJOR, jaccard, tokens
 
 H = 3600
 PARTS = ("safety", "capabilities", "government")
@@ -109,21 +109,24 @@ def build(desk, keep=True):
              and i["importance"] >= cfg["min_importance"] and (i["id"] not in told or told[i["id"]] == verify.UNVERIFIED != i["status"])]
     fresh.sort(key=lambda i: (-i["importance"], -RANK[i["status"]], -i["updated"]))
     part, same = sort_reports(desk, fresh[:40])
-    chosen, unsourced, done = {p: [] for p in PARTS}, [], []
+    chosen, unsourced, done, settled = {p: [] for p in PARTS}, [], [], []
     for i in sorted(fresh[:40], key=lambda i: -(i["importance"] + 5 * RANK[i["status"]])):
         twin = any(same.get(i["id"]) == j["id"] or same.get(j["id"]) == i["id"] or same.get(i["id"], 0) == same.get(j["id"], 1)
                    or jaccard(i["headline"], j["headline"]) > 0.5 for j in done)
-        if twin or part[i["id"]] == "none":
+        about_ai = any(r.search(" ".join([i["headline"], i["summary"], i["claim"] if part[i["id"]] != "government" else ""])) for r in (AI_TERMS, MAJOR))
+        if twin or part[i["id"]] == "none" or not about_ai and i["evidence"]:
+            settled.append(i)
             continue
         room = unsourced if i["status"] == verify.UNVERIFIED else chosen[part[i["id"]]]
         if len(room) < (cfg["max_unverified"] if room is unsourced else cfg["max_per_part"]):
             room.append(i)
             done.append(i)
+            settled.append(i)  # anything that did not fit gets another chance tomorrow
     fixes = [i for i in desk.state["incidents"].values() if told.get(i["id"]) not in (None, verify.UNVERIFIED)
              and (i["id"] in memory.get("fix", []) or i["status"] == verify.DISPUTED != told[i["id"]])][:3]
     day = local(desk.now, desk.cfg)
     text = compose(day, chosen, unsourced, fixes)
     if keep:
-        told.update({i["id"]: i["status"] for i in fresh + fixes})
+        told.update({i["id"]: i["status"] for i in settled + fixes})
         memory.update(day=day.date().isoformat(), fix=[], told={k: v for k, v in told.items() if k in desk.state["incidents"]})
     return day.date().isoformat(), text

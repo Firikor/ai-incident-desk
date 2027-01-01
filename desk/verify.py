@@ -1,7 +1,7 @@
 """Decides how well a claim is backed. The AI only says whether a source matches a claim; this file sets the verdict."""
 import re
 
-from .text import clip, contains_quote, drop_absences, foreign_names, jaccard, keep_qualifiers, names, numbers, tokens, versions
+from .text import clip, contains_quote, drop_absences, foreign_names, jaccard, keep_qualifiers, names, normal, numbers, tokens, versions
 
 CONFIRMED, OFFICIAL, REPORTED, DISPUTED, HELD = "confirmed", "official", "reported", "disputed", "held"
 UNVERIFIED = "unverified"  # looked for, and no good source found; shown with that label
@@ -60,8 +60,10 @@ def proofread(llm, incidents, now):
         known = " ".join(e["title"] + " " + e.get("text", "") for e in i["evidence"])
         yes = [e for e in i["evidence"] if e["stance"] == "supports"] or i["evidence"]
         head, summ = clip(a.get("headline"), 130), clip(a.get("summary"), 420)
-        # If the correction is unusable, the source's own headline is the safe choice.
-        i["headline"] = head if head and numbers(head) <= numbers(known) else yes[0]["title"]
+        # If the correction is unusable, the source's own headline is the safe choice. One that is already word for word
+        # a source's headline needs no correction.
+        if not any(normal(i["headline"]) == normal(e["title"]) for e in yes):
+            i["headline"] = head if head and numbers(head) <= numbers(known) else yes[0]["title"]
         summ = drop_absences(summ)
         i["summary"] = summ if summ and numbers(summ) <= numbers(known) else ""
         i["proofed"] = proof_key(i)
