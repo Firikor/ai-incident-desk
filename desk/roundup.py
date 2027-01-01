@@ -113,7 +113,8 @@ def build(desk, keep=True):
     for i in sorted(fresh[:40], key=lambda i: -(i["importance"] + 5 * RANK[i["status"]])):
         twin = any(same.get(i["id"]) == j["id"] or same.get(j["id"]) == i["id"] or same.get(i["id"], 0) == same.get(j["id"], 1)
                    or jaccard(i["headline"], j["headline"]) > 0.5 for j in done)
-        about_ai = any(r.search(" ".join([i["headline"], i["summary"], i["claim"] if part[i["id"]] != "government" else ""])) for r in (AI_TERMS, MAJOR))
+        # Government news is the part where stories with only a passing link to AI slip in.
+        about_ai = part[i["id"]] != "government" or any(r.search(i["headline"] + " " + i["summary"]) for r in (AI_TERMS, MAJOR))
         if twin or part[i["id"]] == "none" or not about_ai and i["evidence"]:
             settled.append(i)
             continue
