@@ -22,6 +22,14 @@ def parse_json(s):
     return d
 
 
+class Best:
+    def __init__(self, llm):
+        self.llm, self.enabled = llm, llm.enabled
+
+    def ask(self, system, payload, max_tokens=2200):
+        return self.llm.ask(system, payload, max_tokens, best_only=True)
+
+
 class LLM:
     def __init__(self, cfg, state, env):
         self.providers = [dict(p, key=env.get(p["key_env"], "").strip()) for p in cfg["ai_providers"]]
@@ -60,8 +68,12 @@ class LLM:
                 self.lanes += [(p, m) for m in chosen]
         return self.lanes
 
-    def ask(self, system, payload, max_tokens=2200):
-        for p, model in self._lanes():
+    def best(self):
+        """The same, but only ever the strongest model. Raises OutOfQuota when that one is not available."""
+        return Best(self)
+
+    def ask(self, system, payload, max_tokens=2200, best_only=False):
+        for p, model in self._lanes()[:1 if best_only else None]:
             lane = f"{p['name']}/{model}"
             if lane in self.down or self.calls.get(lane, 0) >= p["daily_calls_per_model"]:
                 continue

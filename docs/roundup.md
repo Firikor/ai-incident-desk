@@ -46,28 +46,11 @@ OpenAI said a bug in its Codex desktop app uploaded users’ unfinished code to 
 
 </details>
 
-### NSA flags vulnerable encryption algorithms
+### Neuberger warns AI is accelerating code breaking
 
-The NSA listed several cryptographic algorithms as vulnerable to AI‑assisted discovery and urged a faster shift to post‑quantum cryptography, Reuters reports.
+She noted that cryptography is mathematics, a field where frontier models excel.
 
-**Confirmed.** Best source: [NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/) (official page, linked by 5 of the outlets below; it blocks automated readers, so not opened)
-
-<details><summary>All 12 sources</summary>
-
-1. [NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/) (official page, linked by 5 of the outlets below; it blocks automated readers, so not opened)
-2. [Reuters](https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/)
-3. [The Record](https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades)
-4. [BleepingComputer](https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/)
-5. [The Next Web](https://thenextweb.com/news/nsa-encryption-list-ai-p-256-nist-2027)
-6. [SiliconANGLE](https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/)
-7. [The Hacker News](https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html)
-8. [SecurityWeek](https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/)
-9. [The Decoder](https://the-decoder.com/washingtons-latest-encryption-warning-names-the-algorithms-companies-should-replace-first/)
-10. [Engadget](https://www.engadget.com/2360813/us-lists-cybersecurity-standards-ai-risk/)
-11. [Nextgov](https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/)
-12. [The Hill](https://thehill.com/policy/technology/6309727-nsa-warns-ai-encryption-risks/)
-
-</details>
+**Straight from the source.** Best source: [Anne Neuberger on X](https://x.com/AnneNeuberger/status/2138429980354777119) (direct source)
 
 ### Anthropic blocks simultaneous hack attempts
 
@@ -117,16 +100,33 @@ River AI released the open‑source River‑1‑Base model containing 2.66 trill
 
 </details>
 
-### SpaceXSI releases Grok 5 beta
+### SpaceXSI launches Grok 5 beta for coding and engineering
 
-SpaceXSI launched the Grok 5 beta for coding and engineering, according to SiliconANGLE and the company.
+SpaceXSI has launched a beta version of its new large language model, Grok 5. The model is designed for coding, engineering, and knowledge work tasks.
 
 **Confirmed.** Best source: [SpaceXSI (own site)](https://spacexsi.com/news/grok-5)
 
-<details><summary>Both sources</summary>
+<details><summary>All 4 sources</summary>
 
 1. [SpaceXSI (own site)](https://spacexsi.com/news/grok-5)
 2. [SiliconANGLE](https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests/)
+3. [The Next Web](https://thenextweb.com/news/grok-5-beta-spacex-fourth-artificial-analysis-claude-gpt)
+4. [9to5Mac](https://9to5mac.com/2026/12/31/grok-5-beta-access/)
+
+</details>
+
+### AI agents find 26‑year‑old Linux glibc flaw giving users full control
+
+Researchers reported a 26‑year‑old bug in the GNU C Library that lets any local user obtain root privileges on most Linux distributions. The flaw can be triggered through standard set‑uid programs such as su.
+
+**Confirmed.** Best source: [wakefield.co](https://wakefield.co/research/glibc-local-privilege-escalation) (official page, linked by 3 of the outlets below)
+
+<details><summary>All 4 sources</summary>
+
+1. [wakefield.co](https://wakefield.co/research/glibc-local-privilege-escalation) (official page, linked by 3 of the outlets below)
+2. [BleepingComputer](https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/)
+3. [The Next Web](https://thenextweb.com/news/glibc-flaw-ai-agents-linux-wakefield)
+4. [SiliconANGLE](https://siliconangle.com/2026/12/29/26-year-old-gnu-c-library-bug-can-give-local-users-root-on-most-major-linux-distributions/)
 
 </details>
 
@@ -149,13 +149,43 @@ Qwen‑Audio‑4‑TTS ranked number 1 in English on both Speech Arena leaderboa
 
 **Straight from the source.** Best source: [Qwen](https://x.com/Alibaba_Qwen/status/2138474505819578682) (direct source)
 
-### Alibaba launches Qwen‑Audio‑4 series
-
-Alibaba announced the Qwen‑Audio‑4 series includes live, recognition and synthesis models for real‑time speech interaction.
-
-**Straight from the source.** Best source: [Qwen](https://x.com/Alibaba_Qwen/status/2138470285439598687) (direct source)
-
 ## Government
+
+### China drafts AI law allowing government control and possible system destruction
+
+Associated Press reports China released a draft proposal for a comprehensive AI law. The Next Web notes the draft could let officials force companies to destroy AI systems.
+
+**Confirmed.** Best source: [Associated Press](https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77)
+
+<details><summary>Both sources</summary>
+
+1. [Associated Press](https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77)
+2. [The Next Web](https://thenextweb.com/news/china-ai-law-draft-full-text-fines-countermeasures)
+
+</details>
+
+### NSA flags vulnerable encryption algorithms
+
+The NSA listed several cryptographic algorithms as vulnerable to AI‑assisted discovery and urged a faster shift to post‑quantum cryptography, Reuters reports.
+
+**Confirmed.** Best source: [NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/) (official page, linked by 5 of the outlets below; it blocks automated readers, so not opened)
+
+<details><summary>All 12 sources</summary>
+
+1. [NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/) (official page, linked by 5 of the outlets below; it blocks automated readers, so not opened)
+2. [Reuters](https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/)
+3. [The Record](https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades)
+4. [BleepingComputer](https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/)
+5. [The Next Web](https://thenextweb.com/news/nsa-encryption-list-ai-p-256-nist-2027)
+6. [SiliconANGLE](https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/)
+7. [The Hacker News](https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html)
+8. [SecurityWeek](https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/)
+9. [The Decoder](https://the-decoder.com/washingtons-latest-encryption-warning-names-the-algorithms-companies-should-replace-first/)
+10. [Engadget](https://www.engadget.com/2360813/us-lists-cybersecurity-standards-ai-risk/)
+11. [Nextgov](https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/)
+12. [The Hill](https://thehill.com/policy/technology/6309727-nsa-warns-ai-encryption-risks/)
+
+</details>
 
 ### Congress summons AI CEOs
 
@@ -175,59 +205,42 @@ Congress invited AI leaders including Musk, Altman, Amodei and Zuckerberg to tes
 
 </details>
 
-### China releases draft AI law
+### FCC approves Starcloud plan for 88,000 AI satellites
 
-China published the full draft AI law detailing company punishments and foreign response, the report says.
+The US Federal Communications Commission decided to allow Starcloud to launch up to 88,000 satellites. These satellites are intended to function as data centers for AI.
 
-**One source so far.** Best source: [The Next Web](https://thenextweb.com/news/china-ai-law-draft-full-text-fines-countermeasures)
+**Confirmed.** Best source: [FCC](https://www.fcc.gov/document/fcc-authorizes-starcloud-data-centers-space) (official page, linked by Engadget; it blocks automated readers, so not opened)
 
-### Senate leader pushes AI guardrail law
+<details><summary>All 8 sources</summary>
 
-Incoming Senate Majority Leader Chuck Schumer urges Congress to pass AI guardrail legislation after a Google data breach.
-
-**One source so far.** Best source: [The Hill](https://thehill.com/policy/technology/6308899-schumer-calls-ai-guardrails/)
-
-### FCA warns about AI investment control
-
-FCA research says 12% of UK adults would let a personal AI agent invest without approving each trade and urges consumers to stay in control.
-
-**Straight from the source.** Best source: [UK FCA](https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf) (direct source)
-
-### Virginia declares AI cyberattack emergency
-
-Virginia Governor Abigail Spanberger declared a state of emergency over AI‑driven cyberattacks, the fifth state to do so.
-
-**Confirmed.** Best source: [Governor of Virginia](https://www.governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/pdf/eo/eo-27-declaration-of-a-state-of-emergency-due-to-escalating-cyber-threats.pdf) (official page, linked by BleepingComputer)
-
-<details><summary>All 3 sources</summary>
-
-1. [Governor of Virginia](https://www.governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/pdf/eo/eo-27-declaration-of-a-state-of-emergency-due-to-escalating-cyber-threats.pdf) (official page, linked by BleepingComputer)
-2. [BleepingComputer](https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/)
-3. [The Hill](https://thehill.com/policy/technology/6310606-ai-states-of-emergency-cyberattacks-virginia-wyoming-kansas/)
+1. [FCC](https://www.fcc.gov/document/fcc-authorizes-starcloud-data-centers-space) (official page, linked by Engadget; it blocks automated readers, so not opened)
+2. [Bloomberg](https://www.bloomberg.com/news/articles/2026-12-31/nvidia-backed-startup-wins-fcc-approval-for-orbital-data-centers)
+3. [SiliconANGLE](https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/)
+4. [The Hill](https://thehill.com/policy/technology/6310443-fcc-space-x-data-centers-plan-approval/)
+5. [Al Jazeera](https://www.aljazeera.com/economy/2026/12/31/fcc-approves-second-us-data-centre-project-in-space?traffic_source=rss)
+6. [Engadget](https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center/)
+7. [Courthouse News](https://www.courthousenews.com/fcc-grants-second-authorization-for-space-data-centers/)
+8. [The Next Web](https://thenextweb.com/news/starcloud-88000-satellites-fcc-approval-data-centres-space)
 
 </details>
+
+### New York's RAISE Act takes effect, regulating six major AI labs
+
+CNBC reports the RAISE Act, passed in 2025, went into effect on Friday. It imposes stricter safety incident reporting on six major AI labs.
+
+**One source so far.** Best source: [CNBC](https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html)
 
 ## Not verified
 
 The automation could not find a good source for these. They may be true, false or old.
 
-### Former security adviser warns AI code breaking
+### California signed SB 1000 removing the 1M monthly user threshold and exposing open-source modifiers and small developers to $5,000 per day penalties
 
-Former Deputy National Security Advisor Anne Neuberger warned that AI is accelerating code breaking and urged faster NIST standard updates.
+**Automation failed to find a good source.** Seen on: [X (@kevinnbass)](https://x.com/kevinnbass/status/2138471098840744312)
 
-**Automation failed to find a good source.** Seen on: [X (@AnneNeuberger)](https://x.com/AnneNeuberger/status/2138429980354777119)
-
-### Hugging Face defends against agent cyberattack
-
-Hugging Face defended against an agent‑driven cyberattack involving about 17,000 actions over several days using open‑source models.
+### Hugging Face defended against an agent-driven cyberattack involving about 17,000 actions over several days using open-source models
 
 **Automation failed to find a good source.** Seen on: [X (@theallinpod)](https://x.com/theallinpod/status/2137986105144152251)
-
-### Moonshot AI launches Kimi K3.2 Flash
-
-Moonshot AI released the Kimi K3.2 Flash model on day zero via Model APIs, scoring 1224 on the Agent Arena benchmark.
-
-**Automation failed to find a good source.** Seen on: [X (@modal)](https://x.com/modal/status/2138075617505726903)
 
 ---
 

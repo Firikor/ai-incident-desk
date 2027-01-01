@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from desk import official, roundup, collect, llm, net, pipeline, publish, store, verify  # noqa: E402
+from desk import accounts, official, roundup, collect, llm, net, pipeline, publish, store, verify  # noqa: E402
 from desk.text import clean_url, contains_quote, drop_absences, foreign_names, keep_qualifiers, on_domain  # noqa: E402
 
 NOW = time.time()
@@ -333,11 +333,11 @@ class DeskTest(unittest.TestCase):
         safety, rest = text.split("*CAPABILITIES*")
         capable, rest = rest.split("*GOVERNMENT*")
         government, rumours = rest.split("*NOT VERIFIED*")
-        self.assertIn("1. *Acme chatbot leaked patient files*\nAcme chatbot leaked patient files today.\n_Confirmed_\nBBC: https://bbc.co.uk/a\n", safety)
+        self.assertIn("1. *Acme chatbot leaked patient files*\nAcme chatbot leaked patient files today.\n_Confirmed_ | BBC: https://bbc.co.uk/a\n", safety)
         self.assertIn("### Acme chatbot leaked patient files\n\nAcme chatbot leaked patient files today.\n\n**Confirmed.** Best source: [BBC](https://bbc.co.uk/a)", page)
         self.assertIn("Orbit 5", capable)
         self.assertIn("Freedonia", government)
-        self.assertIn("_Automation failed to find a good source_\nHacker News: https://x.example/d", rumours)
+        self.assertIn("_Automation failed to find a good source_ | Hacker News: https://x.example/d", rumours)
         for no in ("again", "Volt", "Nimbus", "Hidden", "cars"):
             self.assertNotIn(no, text)
         # The next day: nothing is repeated, but a story that is now denied gets a correction.
@@ -390,6 +390,27 @@ class DeskTest(unittest.TestCase):
         official.find(d, i)
         self.assertNotIn("official", i)
 
+    def test_an_account_is_only_trusted_if_proven(self):
+        entity = lambda name, **k: {"entities": {"Q1": {"labels": {"en": {"value": name}}, "claims": {"P31": [{"mainsnak": {"datavalue": {"value": {"id": k.get("is_a", "Q5")}}}}], "P2002": [dict({"mainsnak": {"datavalue": {"value": "JaneRoe"}}, "rank": "normal"}, **k.get("x", {}))]}}}}
+        def ask(shown, found, *e):
+            with mock.patch.object(net, "get_json", side_effect=[{"query": {"search": [{"title": t} for t in found]}}, *e]), mock.patch("time.sleep"):
+                return accounts.owner("JaneRoe", shown, {}, NOW, [5])
+        self.assertEqual(ask("Jane Roe 🚀", ["Q1"], entity("Jane Roe")), "Jane Roe")
+        self.assertEqual(ask("Jane Roe", []), "", "not listed")
+        self.assertEqual(ask("John Doe", ["Q1"], entity("Jane Roe")), "", "shows another name")
+        self.assertEqual(ask("Jane Roe", ["Q1"], entity("Jane Roe", x={"qualifiers": {"P582": []}})), "", "no longer hers")
+        self.assertEqual(ask("Jane Roe", ["Q1"], entity("Jane Roe", is_a="Q43229")), "", "not a person")
+        self.assertEqual(ask("Jane Roe", ["Q1", "Q2"]), "", "two owners")
+        self.assertEqual(accounts.owner("JaneRoe", "Jane Roe", {}, NOW, [0]), "")
+
+    def test_a_post_only_proves_what_its_author_said(self):
+        self.assertTrue(verify.is_speaker("Former adviser Jane Roe warned that AI speeds up code breaking", "Jane Roe on X"))
+        self.assertFalse(verify.is_speaker("Acme was raided by the FBI", "Jane Roe on X"))
+        self.assertFalse(verify.is_speaker("Freedonia says that Jane Roe resigned", "Jane Roe on X"))
+        i = {"status": "unverified", "claim": "Jane Roe warned that AI is dangerous", "leads": [{"x_name": "Jane Roe"}]}
+        self.assertEqual(roundup.level(i), roundup.UNPROVEN)
+        self.assertEqual(roundup.level(dict(i, claim="Acme released Orbit 5")), roundup.LEVEL["unverified"])
+
     def test_links_to_official_pages_are_read_from_articles(self):
         page = '<p><a href="/other-story-here">More</a> the <a class="x" href="https://www.nsa.gov/a/joint-statement?utm_source=z#top">joint <b>statement</b></a> <a href="https://www.nsa.gov/">NSA</a></p>'
         self.assertEqual(official.links_in(page, "https://news.example/story"), {"https://www.nsa.gov/a/joint-statement": "joint statement"})
@@ -399,6 +420,20 @@ class DeskTest(unittest.TestCase):
         one = lambda t: 1
         self.assertTrue(roundup.alike(rumour, {"claim": "Freedonia publishes draft AI law with fines", "headline": "Freedonia drafts AI law"}, one))
         self.assertFalse(roundup.alike(rumour, {"claim": "Freedonia sued Acme over a chatbot", "headline": "Freedonia sues Acme"}, one))
+
+    def test_currency_must_match(self):
+        n = pipeline.numbers
+        self.assertTrue(n("a $5,000 fine") <= n("fined $5,000 per day") and n("5,000 a day") <= n("fined $5,000"))
+        self.assertFalse(n("a £5,000 fine") <= n("fined $5,000 per day"))
+
+    def test_only_the_strongest_model_rewords(self):
+        d = pipeline.Desk(CFG, {}, {"GROQ_API_KEY": "k"}, now=NOW, log=quiet)
+        d.llm.lanes = [(d.llm.providers[0], "strong"), (d.llm.providers[0], "weak")]
+        d.llm.down.add(d.llm.providers[0]["name"] + "/strong")
+        i = {"id": "a", "headline": "Acme hacked", "summary": "Volt hacked Acme.", "claim": "", "evidence": [GuardTest.ev(None, "BBC", "Acme hacked")], "status": "confirmed"}
+        with mock.patch.object(net, "request", side_effect=AssertionError("the weak model was asked")):
+            roundup.put_plainly(d, [i])
+        self.assertEqual((i["title"], i["plain"]), ("Acme hacked", "Volt hacked Acme."))
 
     def test_plain_words_may_not_add_anything(self):
         d = pipeline.Desk(CFG, {}, {"GROQ_API_KEY": "k"}, now=NOW, log=quiet)
@@ -427,9 +462,10 @@ class DeskTest(unittest.TestCase):
         words = "Alpha Bravo Charlie Delta Echo Foxtrot Golf".split()
         d.state["incidents"] = {w: {"id": w, "claim": w, "headline": f"{w} chatbot hacked by {w.lower()}ware", "summary": "An AI attack.", "importance": 80 - n, "created": NOW - 3600, "updated": NOW, "status": "reported",
                                     "category": "security", "leads": [], "evidence": [dict(GuardTest.ev(None, "BBC", w), url="https://bbc.co.uk/" + w)], "history": []} for n, w in enumerate(words)}
-        first = roundup.build(d)[2]
+        first, page = roundup.build(d)[1:]
+        self.assertEqual([w in first for w in words], [w in page for w in words], "the short version has every story")
         d.now += 86400
-        second = roundup.build(d)[2]
+        second = roundup.build(d)[1]
         self.assertEqual([w for w in words if w in first], words[:5])
         self.assertEqual([w for w in words if w in second], words[5:])
 

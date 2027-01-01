@@ -76,8 +76,10 @@ def jaccard(a, b):
 
 
 def numbers(s):
-    """Digits in a text, so that a summary can be refused if it states a figure no source states."""
-    return {n.replace(",", "").rstrip(".") for n in re.findall(r"\d[\d,]*(?:\.\d+)?", s or "")}
+    """Figures in a text, so that a summary can be refused if it states one that no source states. An amount of money
+    counts with its currency too: $5,000 is not £5,000."""
+    return {n.replace(",", "").replace(" ", "").rstrip(".") for n in re.findall(r"\d[\d,]*(?:\.\d+)?|[$£€¥]\s?\d[\d,]*(?:\.\d+)?", s or "")} \
+        | {n.replace(",", "").rstrip(".") for n in re.findall(r"(?<=[$£€¥])\s?(\d[\d,]*(?:\.\d+)?)", s or "")}
 
 
 def normal(s):
