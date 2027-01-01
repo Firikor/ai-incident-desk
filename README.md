@@ -19,7 +19,7 @@ Once a day, on the first start after 6:00 UK time, the desk writes up everything
 
 | Version | What it is | Where |
 | --- | --- | --- |
-| Short | Up to three stories per part, each with a plain sentence and its best link. Made to paste into a chat | `docs/roundup.txt` |
+| Short | Every story of the full version in a plain sentence, with only its best link. Made to paste into a chat | `docs/roundup.txt` |
 | Full | Up to five stories per part, with every source | `docs/roundup.md`, which GitHub shows as a page |
 | Past ones | Both versions of every day, named by date | `docs/roundups` |
 | For a sender | The short version, one row per day | `SELECT day, message FROM roundups WHERE day > ? ORDER BY day` in `desk.db` |
@@ -28,6 +28,7 @@ To see one now: Actions > Incident desk > Run workflow, and tick the round-up bo
 
 - **Order of sources:** the organisation's own statement, then people with first-hand knowledge, then the big newsrooms listed in `strongest_news`, then the rest.
 - **Official pages:** when no official statement was collected, the desk looks at the pages the news articles link to. It picks one only if its address and link text are about the story. Many agencies block automated readers, so the page is labelled if it could not be opened, and it never counts towards "confirmed".
+- **Somebody's own post on X** counts as proof of what that person said, and of nothing else, if the account is proven to be theirs: it is on the `people` list in `config.json`, or Wikidata lists it. A blue tick or a display name is not proof. Otherwise the story stays under "Not verified" and says why.
 - **Plain words:** the free AI rewords each report. The result is dropped if it contains a new name or figure, or if the proofreader finds that it says more than the sources.
 
 Change the hour, time zone, length and minimum importance under `roundup` in `config.json`.

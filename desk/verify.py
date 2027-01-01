@@ -237,6 +237,18 @@ minister secretary governor mayor senator rep representative chief executive off
 researcher researchers official officials hacker hackers expert experts scientist scientists regulator regulators lawmaker lawmakers police authorities report reports study ai""".split())
 
 
+SPEAKS = re.compile(
+    r"^(.{3,110}?)\s(?:says?|said|urge[sd]?|call(?:s|ed)?|warn(?:s|ed)|claim(?:s|ed)|predict(?:s|ed)|pledge[sd]?|vow(?:s|ed)|demand(?:s|ed)|propose[sd]?|apologi[sz]e[sd]?|admit(?:s|ted)|den(?:ies|ied)|testifie[sd]|"
+    r"confirm(?:s|ed)|announce[sd]?|argue[sd]?|believe[sd]?|expect(?:s|ed)|critici[sz]e[sd]?|outline[sd]?|dispute[sd]?|express(?:es|ed)|tells?|told|explain(?:s|ed))\b", re.I)
+
+
+def is_speaker(claim, publisher):
+    """Somebody's own post proves what that person said, and nothing else: not what happened, and not what others said."""
+    m = SPEAKS.match(claim or "")
+    surname = publisher.removesuffix(" on X").split()[-1].lower()
+    return bool(m) and surname in re.findall(r"\w+", m.group(1).lower())
+
+
 def names_speaker(claim, source):
     """If a claim is about what somebody said: does this text mention them? An article about the event they reacted to does
     not show that they said it."""
@@ -297,6 +309,8 @@ def judge(llm, batch, publishers, weigh=lambda t: 1):
             elif stance == "contradicts" and not AGAINST.search(said):
                 stance = None  # a source that denies nothing cannot contradict; free models confuse "different" with "contradicts"
             elif stance == "supports" and not own and not SAYING.search(d["title"]) and not names_speaker(inc["claim"], d["publisher"] + " " + said):
+                stance = None
+            elif d["kind"] == "person" and not is_speaker(inc["claim"], d["publisher"]):
                 stance = None
             elif own:
                 stance = "supports"  # the claim was taken from this very article

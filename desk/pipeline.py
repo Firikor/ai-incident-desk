@@ -4,7 +4,7 @@ import json
 import os
 import time
 
-from . import publish, roundup, store, verify
+from . import accounts, publish, roundup, store, verify
 from .collect import Collector, doc, read_x_post, search_news, sid
 from .llm import LLM, OutOfQuota
 from .net import HttpError
@@ -36,7 +36,7 @@ For each kept item give:
 Reply with JSON only: {"items":[{"n":1,"starts":"...","keep":true,"category":"security","claim":"...","search":"...","importance":70,"same_as":null}]}
 List only the items you keep. "open" holds reports made earlier: use it for "same_as" only, and never write an entry for it."""
 
-EMPTY = {"seen": {}, "met": {}, "health": {}, "index": [], "pending": [], "incidents": {}, "ai": {}, "x_api": {}, "x_posts": {}, "roundup": {}}
+EMPTY = {"seen": {}, "met": {}, "health": {}, "index": [], "pending": [], "incidents": {}, "ai": {}, "x_api": {}, "x_posts": {}, "roundup": {}, "accounts": {}}
 H = 3600
 
 
@@ -50,7 +50,7 @@ class Desk:
         self.names = [p["name"] for p in cfg["trusted"]]
         self.people = {k.lower(): v for k, v in cfg["people"].items()}
         self.org_x = {h.lower(): (p, kind) for p, kind in self.c.publishers for h in p.get("x", [])}
-        self.catching_up, self.weigh = False, lambda t: 1
+        self.catching_up, self.weigh, self.account_budget = False, lambda t: 1, [self.lim["account_lookups_per_run"]]
 
     # 1. Collect -----------------------------------------------------------
     def collect(self):
@@ -268,6 +268,9 @@ class Desk:
             if x.get("x_text"):
                 h = x["x_handle"].lower()
                 who, kind = self.org_x.get(h) or (({"name": self.people[h] + " on X"}, "person") if h in self.people else (None, None))
+                if not who and not x.get("x_gone") and verify.is_speaker(inc["claim"], x.get("x_name") or "?"):
+                    name = accounts.owner(x["x_handle"], x["x_name"], self.state["accounts"], self.now, self.account_budget)
+                    who, kind = ({"name": name + " on X"}, "person") if name else (None, None)
                 if who:
                     d = doc(x["x_url"], x["x_text"], "", who, kind, x["date"])
                     found.insert(0, dict(d, id=sid("post " + x["x_url"])))
