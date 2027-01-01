@@ -14,8 +14,8 @@ and 9 more
 • *OpenAI says Codex app sent code despite analytics being off*
 OpenAI confirmed a bug in its Codex desktop app uploaded users’ unfinished code to its servers even when analytics were disabled. The company has now disabled the feature.
 _Confirmed_
-Mooth (own site) (direct source): https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass
 OpenAI staff on X (direct source): https://x.com/thsottiaux/status/2138705110570336332
+Mooth (own site): https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass
 SiliconANGLE: https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/
 The Next Web: https://thenextweb.com/news/openai-codex-bug-code-uploads-analytics-off
 The Decoder: https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/
@@ -30,33 +30,32 @@ The Next Web: https://thenextweb.com/news/nsa-encryption-list-ai-p-256-nist-2027
 SiliconANGLE: https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/
 and 6 more
 
+• *FCA urges consumers to stay in control, as 1 in 8 comfortable letting AI agents invest on their behalf*
+FCA research found 12% of UK adults would let a personal AI agent invest without approving each trade. The regulator urges consumers to stay in control.
+_Straight from the source_
+UK FCA (direct source): https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf
+
 • *Anthropic says it foiled attempted hacks concurrent with Google breach*
 Reuters reports Anthropic detected and blocked intrusion attempts that occurred at the same time as the Google Gemini code theft. The company said the attacks were unsuccessful and no data was stolen.
 _Confirmed_
+Reuters: https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/
 BleepingComputer: https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/
 The Decoder: https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority/
-Reuters: https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/
 The Next Web: https://thenextweb.com/news/anthropic-hacking-attempts-google-gemini-theft-reuters
 SiliconANGLE: https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/
 and 1 more
-
-• *Anthropic's Claude sent private chat titles to Sift tracker in plaintext*
-The Decoder reports that Claude leaked page URLs and chat titles to the Sift fraud‑detection vendor. Tom's Hardware notes the titles were transmitted in plaintext via a cloaked Anthropic subdomain.
-_Confirmed_
-Tom's Hardware: https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers
-The Decoder: https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/
 
 *CAPABILITIES*
 • *River AI releases River-1-Base model with 2.66 trillion parameters*
 SiliconANGLE reports River AI open‑sourced River‑1‑Base, a model with 2.66 trillion total parameters.
 _Confirmed_
-River (own site) (direct source): https://river.ai/river-1-base
+River (own site): https://river.ai/river-1-base
 SiliconANGLE: https://siliconangle.com/2026/12/31/river-ai-releases-cutting-edge-river-1-base-model-developed-in-60-days/
 
 • *SpaceXSI launches Grok 5 beta for coding and engineering*
 SpaceXSI announced the beta release of Grok 5, a large language model aimed at coding, engineering and knowledge work. SiliconANGLE and the company’s own site report the launch.
 _Confirmed_
-Spacexsi (own site) (direct source): https://spacexsi.com/news/grok-5
+Spacexsi (own site): https://spacexsi.com/news/grok-5
 SiliconANGLE: https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests/
 
 • *Alibaba launches Qwen-Image-3.5 model preserving details across 100+ edits*
@@ -90,21 +89,6 @@ Schumer called on Congress to pass legislation strengthening AI guardrails after
 _One source so far_
 The Hill: https://thehill.com/policy/technology/6308899-schumer-calls-ai-guardrails/
 
-• *FCA urges consumers to stay in control, as 1 in 8 comfortable letting AI agents invest on their behalf*
-FCA research found 12% of UK adults would let a personal AI agent invest without approving each trade. The regulator urges consumers to stay in control.
-_Straight from the source_
-UK FCA (direct source): https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf
-
-• *FCC approves Starcloud's launch of 88,000 orbital AI data center satellites*
-The Federal Communications Commission gave Starcloud approval to deploy 88,000 satellites for orbital data centers. The authorization covers a second set of low‑Earth‑orbit data center satellites.
-_Confirmed_
-Bloomberg: https://www.bloomberg.com/news/articles/2026-12-31/nvidia-backed-startup-wins-fcc-approval-for-orbital-data-centers
-SiliconANGLE: https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/
-The Hill: https://thehill.com/policy/technology/6310443-fcc-space-x-data-centers-plan-approval/
-Al Jazeera: https://www.aljazeera.com/economy/2026/12/31/fcc-approves-second-us-data-centre-project-in-space?traffic_source=rss
-Engadget: https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center/
-and 1 more
-
 • *Virginia becomes fifth state to declare emergency over AI‑driven cyberattacks*
 Virginia Governor Abigail Spanberger declared a state of emergency in response to AI‑driven cyberattacks, making it the fifth state to do so. BleepingComputer and The Hill report the declaration.
 _Confirmed_
@@ -120,8 +104,8 @@ X (@kuhhbin): https://x.com/kuhhbin/status/2138656793756606738
 _Automation failed to find a good source_
 X (@AnneNeuberger): https://x.com/AnneNeuberger/status/2138429980354777119
 
-• *California signed SB 1000 removing the 1M monthly user threshold and exposing open-source modifiers and small developers to $5,000 per day penalties*
+• *Qwen‑Audio‑4‑TTS covers 138 languages and ranked #1 in English on both Artificial Analysis Speech Arena leaderboards*
 _Automation failed to find a good source_
-X (@kevinnbass): https://x.com/kevinnbass/status/2138471098840744312
+X (@Alibaba_Qwen): https://x.com/Alibaba_Qwen/status/2138474505819578682
 
 Put together automatically. Open the links before relying on a story.
