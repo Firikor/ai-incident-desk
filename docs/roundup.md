@@ -4,7 +4,7 @@
 
 ### FBI probes Google Gemini code theft
 
-A hacker stole code from two Google Gemini AI models and the FBI is investigating, says Sky News and The Verge.
+The FBI is investigating a hacker who stole code from two of Google’s Gemini AI models, says Sky News.
 
 **Confirmed.** Best source: [Google](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) (direct source)
 
@@ -32,7 +32,7 @@ A hacker stole code from two Google Gemini AI models and the FBI is investigatin
 
 ### OpenAI bug sent unfinished code
 
-OpenAI said a bug in its Codex desktop app uploaded users’ unfinished code to its servers even with analytics off; the feature is now disabled.
+OpenAI said a bug in its Codex desktop app uploaded users’ unfinished code to its servers even when analytics were disabled.
 
 **Confirmed.** Best source: [OpenAI staff on X](https://x.com/thsottiaux/status/2138705110570336332) (direct source)
 
@@ -48,7 +48,7 @@ OpenAI said a bug in its Codex desktop app uploaded users’ unfinished code to 
 
 ### NSA flags vulnerable encryption algorithms
 
-The NSA said several encryption algorithms are vulnerable to AI‑assisted attacks and urged a quicker shift to post‑quantum cryptography, according to Reuters.
+The NSA listed several cryptographic algorithms as vulnerable to AI‑assisted discovery and urged a faster shift to post‑quantum standards.
 
 **Confirmed.** Best source: [NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/) (official page, linked by 5 of the outlets below; it blocks automated readers, so not opened)
 
@@ -69,9 +69,9 @@ The NSA said several encryption algorithms are vulnerable to AI‑assisted attac
 
 </details>
 
-### Anthropic blocked hack attempts
+### Anthropic blocked simultaneous hack attempts
 
-Anthropic reported it blocked intrusion attempts that coincided with the Google Gemini code theft, saying the attacks failed and no data was stolen.
+Anthropic reported it detected and blocked intrusion attempts that occurred at the same time as the Google Gemini code theft, with no data stolen.
 
 **Confirmed.** Best source: [Google](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) (official page, linked by SiliconANGLE and The Next Web)
 
@@ -87,9 +87,9 @@ Anthropic reported it blocked intrusion attempts that coincided with the Google 
 
 </details>
 
-### Anthropic sent chat titles to Sift
+### Anthropic sent chat titles unintentionally
 
-Anthropic confirmed it unintentionally transmitted chat titles to fraud‑detection platform Sift for two years, according to The Hacker News and The Next Web.
+Anthropic confirmed it unintentionally transmitted chat titles to fraud‑detection platform Sift over two years, according to reports.
 
 **Confirmed.** Best source: [Anthropic](https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider) (direct source)
 
@@ -105,13 +105,13 @@ Anthropic confirmed it unintentionally transmitted chat titles to fraud‑detect
 
 ## Capabilities
 
-### River AI opens 2.66‑trillion model
+### River AI open‑sources 2.66‑trillion model
 
-River AI open‑sourced the River‑1‑Base model with 2.66 trillion parameters, reports SiliconANGLE.
+River AI released the open‑source River‑1‑Base model containing 2.66 trillion parameters, reports SiliconANGLE.
 
 **Confirmed.** Best source: [River (own site)](https://river.ai/river-1-base)
 
-<details><summary>All 2 sources</summary>
+<details><summary>Both sources</summary>
 
 1. [River (own site)](https://river.ai/river-1-base)
 2. [SiliconANGLE](https://siliconangle.com/2026/12/31/river-ai-releases-cutting-edge-river-1-base-model-developed-in-60-days/)
@@ -120,53 +120,53 @@ River AI open‑sourced the River‑1‑Base model with 2.66 trillion parameters
 
 ### SpaceXSI releases Grok 5 beta
 
-SpaceXSI says its new Grok 5 beta helps with coding and engineering tasks, aimed at knowledge work.
+SpaceXSI says it has launched the Grok 5 beta, a large language model for coding and engineering work.
 
-**Confirmed.** Best source: [Spacexsi (own site)](https://spacexsi.com/news/grok-5)
+**Confirmed.** Best source: [SpaceXSI (own site)](https://spacexsi.com/news/grok-5)
 
-<details><summary>All 2 sources</summary>
+<details><summary>Both sources</summary>
 
-1. [Spacexsi (own site)](https://spacexsi.com/news/grok-5)
+1. [SpaceXSI (own site)](https://spacexsi.com/news/grok-5)
 2. [SiliconANGLE](https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests/)
 
 </details>
 
-### Alibaba unveils Qwen‑Image‑3.5
+### Alibaba unveils Qwen-Image-3.5
 
-Alibaba claims its Qwen‑Image‑3.5 can edit images over a hundred times while keeping details and can output transparent backgrounds.
+Alibaba says its Qwen-Image-3.5 can edit images over a hundred times while keeping details and can output transparent backgrounds directly.
 
 **Confirmed.** Best source: [Qwen](https://qwen.ai/blog?id=qwen-image-3.5) (direct source)
 
-<details><summary>All 2 sources</summary>
+<details><summary>Both sources</summary>
 
 1. [Qwen](https://qwen.ai/blog?id=qwen-image-3.5) (direct source)
 2. [The Decoder](https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/)
 
 </details>
 
-### Qwen‑Audio‑4‑TTS tops English charts
+### Qwen‑Audio‑4‑TTS tops English leaderboards
 
-Qwen reports its Audio‑4‑TTS model ranks number one in English on both Speech Arena leaderboards.
+Qwen says its Qwen‑Audio‑4‑TTS model ranked number one in English on both Speech Arena leaderboards.
 
 **Straight from the source.** Best source: [Qwen](https://x.com/Alibaba_Qwen/status/2138474505819578682) (direct source)
 
-### Alibaba launches real‑time audio models
+### Alibaba launches Qwen‑Audio‑4 series
 
-Qwen says its Audio‑4 series includes live, recognition and synthesis models for real‑time speech interaction.
+Qwen says the Qwen‑Audio‑4 series includes live, recognition and synthesis models for real‑time speech interaction.
 
 **Straight from the source.** Best source: [Qwen](https://x.com/Alibaba_Qwen/status/2138470285439598687) (direct source)
 
 ## Government
 
-### Congress calls AI CEOs to testify
+### Congress summons AI CEOs
 
-Congress has invited AI leaders including Musk, Altman, Amodei and Zuckerberg to give evidence on AI regulation.
+Congress invites AI leaders including Musk, Altman, Amodei and Zuckerberg to testify on AI regulation.
 
-**Confirmed.** Best source: [democrats-energycommerce.house.gov](https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos) (official page, linked by Engadget and SiliconANGLE)
+**Confirmed.** Best source: [US House of Representatives](https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos) (official page, linked by Engadget and SiliconANGLE)
 
 <details><summary>All 7 sources</summary>
 
-1. [democrats-energycommerce.house.gov](https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos) (official page, linked by Engadget and SiliconANGLE)
+1. [US House of Representatives](https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos) (official page, linked by Engadget and SiliconANGLE)
 2. [New York Times](https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html)
 3. [The Guardian](https://www.theguardian.com/us-news/2026/dec/29/congressional-hearing-ai-musk-zuckerberg-altman-amodei)
 4. [CNBC](https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html)
@@ -176,27 +176,27 @@ Congress has invited AI leaders including Musk, Altman, Amodei and Zuckerberg to
 
 </details>
 
-### China drafts AI law details
+### China releases draft AI law
 
-The Next Web says China has published a draft AI law outlining punishments for companies and responses to foreign limits on Chinese AI.
+The Next Web reports China has published the full draft AI law, detailing company punishments and response to foreign limits.
 
 **One source so far.** Best source: [The Next Web](https://thenextweb.com/news/china-ai-law-draft-full-text-fines-countermeasures)
 
-### Senate leader pushes AI safety law after Google breach
+### Senate leader pushes AI guardrail law
 
-Senate Majority Leader Chuck Schumer says Congress should pass AI safety rules after a Google data breach, to protect users.
+Incoming Senate Majority Leader Chuck Schumer urges Congress to pass AI guardrail legislation after a Google breach.
 
 **One source so far.** Best source: [The Hill](https://thehill.com/policy/technology/6308899-schumer-calls-ai-guardrails/)
 
-### FCA warns Brits to keep AI investing under control
+### FCA warns about AI investment control
 
-The FCA says 1 in 8 UK adults would let an AI invest for them without approval and urges consumers to stay in control.
+FCA research says 1 in 8 UK adults would let a personal AI agent invest without approving each trade, urging consumers to stay in control.
 
 **Straight from the source.** Best source: [UK FCA](https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf) (direct source)
 
-### FCC clears 88,000 AI satellite data centres
+### FCC clears 88,000 AI satellite launch
 
-The FCC says Starcloud may launch a second batch of 88,000 low‑orbit satellites that act as data centres.
+The FCC approved Starcloud to launch a second batch of 88,000 low‑Earth‑orbit satellites serving as orbital AI data centres.
 
 **Confirmed.** Best source: [FCC](https://www.fcc.gov/document/fcc-authorizes-starcloud-data-centers-space) (official page, linked by Engadget; it blocks automated readers, so not opened)
 
@@ -216,23 +216,23 @@ The FCC says Starcloud may launch a second batch of 88,000 low‑orbit satellite
 
 The automation could not find a good source for these. They may be true, false or old.
 
-### China drafts AI law with safety checks and government power
+### Former security adviser warns AI code‑breaking
 
-China’s draft law says AI labs must have safety teams, pre‑release testing, human oversight and lets the government destroy AI systems.
+Former Deputy National Security Advisor Anne Neuberger warned that AI is speeding up code breaking and urged faster NIST standard updates.
 
-**Automation failed to find a good source.** Best source: [X (@kuhhbin)](https://x.com/kuhhbin/status/2138656793756606738)
+**Automation failed to find a good source.** Seen on: [X (@AnneNeuberger)](https://x.com/AnneNeuberger/status/2138429980354777119)
 
-### Ex‑security adviser warns AI speeds code breaking
+### Hugging Face defends against AI cyberattack
 
-Former Deputy National Security Advisor Anne Neuberger says AI is accelerating code breaking and urges faster updates to NIST standards.
+Hugging Face defended against an agent‑driven cyberattack that performed about 17,000 actions over several days using open‑source models.
 
-**Automation failed to find a good source.** Best source: [X (@AnneNeuberger)](https://x.com/AnneNeuberger/status/2138429980354777119)
+**Automation failed to find a good source.** Seen on: [X (@theallinpod)](https://x.com/theallinpod/status/2137986105144152251)
 
-### California bill lifts user cap, raises fines for small developers
+### Moonshot AI launches Kimi K3.2 Flash
 
-California’s SB 1000 removes the 1 million monthly user limit and could fine open‑source modifiers and small developers up to $5,000 per day.
+Moonshot AI released the Kimi K3.2 Flash model on day zero via Model APIs, scoring 1224 on the Agent Arena benchmark.
 
-**Automation failed to find a good source.** Best source: [X (@kevinnbass)](https://x.com/kevinnbass/status/2138471098840744312)
+**Automation failed to find a good source.** Seen on: [X (@modal)](https://x.com/modal/status/2138075617505726903)
 
 ---
 
