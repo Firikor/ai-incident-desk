@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from desk import roundup, collect, llm, net, pipeline, publish, store, verify  # noqa: E402
+from desk import official, roundup, collect, llm, net, pipeline, publish, store, verify  # noqa: E402
 from desk.text import clean_url, contains_quote, drop_absences, foreign_names, keep_qualifiers, on_domain  # noqa: E402
 
 NOW = time.time()
@@ -328,11 +328,13 @@ class DeskTest(unittest.TestCase):
             inc("b", "Orbit 5 AI beats doctors at scans", "record"), inc("c", "Freedonia parliament passes AI law", "statement"), inc("d", "Zed rumoured to build a mind", "capability", "unverified"),
             inc("e", "Old story about Volt", "security", created=NOW - 90 * 3600), inc("f", "Tiny Nimbus update", "capability", imp=55), inc("g", "Hidden claim", "security", "held"),
             inc("h", "Freedonia bans foreign cars", "government", imp=90))}
-        day, text = roundup.build(d)
+        day, text, page = roundup.build(d)
+        self.assertIn(f"/docs/roundups/{day}.md\n", text, "an old message must keep leading to its own day")
         safety, rest = text.split("*CAPABILITIES*")
         capable, rest = rest.split("*GOVERNMENT*")
         government, rumours = rest.split("*NOT VERIFIED*")
-        self.assertIn("• *Acme chatbot leaked patient files*\nAcme chatbot leaked patient files today.\n_Confirmed_\nBBC: https://bbc.co.uk/a\n", safety)
+        self.assertIn("1. *Acme chatbot leaked patient files*\nAcme chatbot leaked patient files today.\n_Confirmed_\nBBC: https://bbc.co.uk/a\n", safety)
+        self.assertIn("### Acme chatbot leaked patient files\n\nAcme chatbot leaked patient files today.\n\n**Confirmed.** Best source: [BBC](https://bbc.co.uk/a)", page)
         self.assertIn("Orbit 5", capable)
         self.assertIn("Freedonia", government)
         self.assertIn("_Automation failed to find a good source_\nHacker News: https://x.example/d", rumours)
@@ -343,7 +345,7 @@ class DeskTest(unittest.TestCase):
         d.now += 86400
         text = roundup.build(d)[1]
         self.assertEqual(text.count("Nothing notable."), 3)
-        self.assertIn("*CORRECTIONS TO EARLIER ROUND-UPS*\n• *Orbit 5", text)
+        self.assertIn("*CORRECTIONS TO EARLIER ROUND-UPS*\n*Orbit 5", text)
         self.assertNotIn("CORRECTIONS", roundup.build(d)[1], "corrected once")
 
     def test_a_post_is_never_used_as_a_headline(self):
@@ -364,8 +366,48 @@ class DeskTest(unittest.TestCase):
         ev = lambda n, kind="news", url="", **k: dict(GuardTest.ev(None, n, "t"), kind=kind, url=url or "https://e.example/" + n.replace(" ", ""), **k)
         i = {"status": "confirmed", "headline": "Acme hacked", "summary": "", "leads": [], "evidence": [ev("Small Site"), ev("Reuters"), ev("Acme", "company", "https://x.com/acme/status/1"), ev("Acme", "company", "https://acme.example/statement"), ev("BBC"), ev("Blog"), ev("Other"), ev("Finder (own site)", "company")]}
         i["evidence"][1]["derivative"] = True  # "Source: ..." from a big newsroom is its own reporting
-        cfg = dict(CFG["roundup"], max_links=4)
-        self.assertEqual(roundup.links(i, cfg), ["Acme (direct source): https://acme.example/statement", "Finder (own site): https://e.example/Finder(ownsite)", "Reuters: https://e.example/Reuters", "BBC: https://e.example/BBC", "and 3 more"])
+        self.assertEqual([x[:2] for x in roundup.sources(i, CFG["roundup"])], [("Acme", "direct source"), ("Finder (own site)", ""), ("Reuters", ""), ("BBC", ""), ("Small Site", ""), ("Blog", ""), ("Other", "")])
+        i["official"] = {"name": "NSA", "url": "https://www.nsa.gov/acme", "by": ["A", "B", "C"], "opened": False}
+        self.assertEqual(roundup.sources(i, CFG["roundup"])[0][:2], ("NSA", "official page, linked by 3 of the outlets below; it blocks automated readers, so not opened"))
+
+    def test_official_page_is_chosen_by_what_it_is_about(self):
+        story = {"headline": "FCC approves Zed's 800 orbital data centers", "claim": "The FCC approved Zed orbital data centers", "summary": "", "evidence": []}
+        right, wrong = "https://www.fcc.gov/document/fcc-authorizes-zed-data-centers-space", "https://www.fcc.gov/document/fcc-authorizes-volt-data-centers"
+        weigh = lambda t: 5 if t in ("zed", "volt") else 1
+        self.assertEqual(official.choose(story, {wrong: {"A": "authorisation"}, right: {"B": "announcement"}}, weigh), right)
+        self.assertIsNone(official.choose(story, {"https://www.fcc.gov/about/privacy-policy": {"A": "privacy", "B": "privacy"}}, weigh))
+        self.assertIsNone(official.choose(story, {"https://governor.freedonia.gov/orbital-data": {"A": "x"}}, weigh), "one link to somebody else's page")
+        finder = "https://finder.example/research/zed-orbital-data"
+        self.assertEqual(official.choose(story, {finder: {"A": "details", "B": "report"}}, weigh), finder)
+        other = "https://blog.acme.example/zed-orbital-data"
+        self.assertIsNone(official.choose(story, {other: {"A": "details", "B": "report"}}, weigh, companies=["acme.example"]), "another company mentioned in passing")
+        self.assertEqual(official.name_of("https://governor.virginia.gov/x/y", collect.Collector(CFG, {})), "Governor of Virginia")
+        self.assertIsNone(official.choose(story, {"https://x.com/fcc/zed-orbital-data": {"A": "post", "B": "post"}}, weigh))
+
+    def test_an_old_choice_of_official_page_is_dropped(self):
+        d = pipeline.Desk(CFG, {}, {}, now=NOW, log=quiet)
+        i = {"headline": "Acme hacked", "claim": "", "summary": "", "status": "confirmed", "evidence": [], "official": {"name": "Old"}}
+        official.find(d, i)
+        self.assertNotIn("official", i)
+
+    def test_links_to_official_pages_are_read_from_articles(self):
+        page = '<p><a href="/other-story-here">More</a> the <a class="x" href="https://www.nsa.gov/a/joint-statement?utm_source=z#top">joint <b>statement</b></a> <a href="https://www.nsa.gov/">NSA</a></p>'
+        self.assertEqual(official.links_in(page, "https://news.example/story"), {"https://www.nsa.gov/a/joint-statement": "joint statement"})
+
+    def test_a_rumour_is_not_listed_beside_its_own_story(self):
+        rumour = {"claim": "Freedonia released a draft AI law mandating safety teams and human control"}
+        one = lambda t: 1
+        self.assertTrue(roundup.alike(rumour, {"claim": "Freedonia publishes draft AI law with fines", "headline": "Freedonia drafts AI law"}, one))
+        self.assertFalse(roundup.alike(rumour, {"claim": "Freedonia sued Acme over a chatbot", "headline": "Freedonia sues Acme"}, one))
+
+    def test_plain_words_may_not_add_anything(self):
+        d = pipeline.Desk(CFG, {}, {"GROQ_API_KEY": "k"}, now=NOW, log=quiet)
+        r = [{"id": x, "headline": "Acme robots exploit flaw CVE-7", "summary": "Volt says Acme robots exploit a flaw.", "claim": "", "evidence": [GuardTest.ev(None, "BBC", "Volt says Acme robots exploit flaw CVE-7")], "status": "confirmed"} for x in "abcd"]
+        words = {"a": ("Robots misuse a weakness", "Volt says Acme robots used a weakness."), "b": ("Robots misuse 900 machines", "Bad."), "c": ("John Doe blamed", "John Doe did it."), "d": ("Robots take over", "Acme robots took over.")}
+        replies = [{"reports": [{"id": k, "title": t, "plain": p} for k, (t, p) in words.items()]}, {"reports": [{"id": "a", "ok": True}, {"id": "d", "ok": False, "headline": "x", "summary": "y", "problem": "says more"}]}]
+        with mock.patch.object(d.llm, "ask", side_effect=replies):
+            roundup.put_plainly(d, r)
+        self.assertEqual([i["title"] for i in r], ["Robots misuse a weakness"] + ["Acme robots exploit flaw CVE-7"] * 3)
 
     def test_user_posts_on_a_companys_page_are_not_the_company(self):
         c = collect.Collector(CFG, {})
@@ -374,20 +416,20 @@ class DeskTest(unittest.TestCase):
 
     def test_past_round_ups_are_kept(self):
         with tempfile.TemporaryDirectory() as t:
-            publish.write_roundup(("2026-07-01", "one"), t)
-            publish.write_roundup(("2026-07-02", "two"), t)
-            publish.write_roundup(("2026-07-03", "preview"), t, keep=False)
-            self.assertEqual(sorted(os.listdir(os.path.join(t, "roundups"))), ["2026-07-01.txt", "2026-07-02.txt"])
-            self.assertEqual((self.read(t, "roundups/2026-07-01.txt"), self.read(t, "roundup.txt")), ("one\n", "preview\n"))
+            publish.write_roundup(("2026-07-01", "one", "# one"), t)
+            publish.write_roundup(("2026-07-02", "two", "# two"), t)
+            publish.write_roundup(("2026-07-03", "preview", "# preview"), t, keep=False)
+            self.assertEqual(sorted(os.listdir(os.path.join(t, "roundups"))), ["2026-07-01.md", "2026-07-01.txt", "2026-07-02.md", "2026-07-02.txt"])
+            self.assertEqual((self.read(t, "roundups/2026-07-01.txt"), self.read(t, "roundup.txt"), self.read(t, "roundup.md")), ("one\n", "preview\n", "# preview\n"))
 
     def test_what_does_not_fit_waits_for_tomorrow(self):
         d = pipeline.Desk(CFG, {}, {}, now=NOW, log=quiet)
         words = "Alpha Bravo Charlie Delta Echo Foxtrot Golf".split()
         d.state["incidents"] = {w: {"id": w, "claim": w, "headline": f"{w} chatbot hacked by {w.lower()}ware", "summary": "An AI attack.", "importance": 80 - n, "created": NOW - 3600, "updated": NOW, "status": "reported",
                                     "category": "security", "leads": [], "evidence": [dict(GuardTest.ev(None, "BBC", w), url="https://bbc.co.uk/" + w)], "history": []} for n, w in enumerate(words)}
-        first = roundup.build(d)[1]
+        first = roundup.build(d)[2]
         d.now += 86400
-        second = roundup.build(d)[1]
+        second = roundup.build(d)[2]
         self.assertEqual([w for w in words if w in first], words[:5])
         self.assertEqual([w for w in words if w in second], words[5:])
 

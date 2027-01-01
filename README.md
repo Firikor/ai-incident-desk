@@ -15,14 +15,22 @@ If the run log lists a source as "not working", the desk carries on without it. 
 
 ## The daily round-up
 
-Once a day, on the first start after 6:00 UK time, the desk writes one message with everything new since the last one, in three parts: safety, capabilities and government. Each part has up to five stories, with how well each is backed and links to its sources, the most convincing first (the organisation's own statement, then the big newsrooms listed in `strongest_news`). Stories without a good source come last, under "Not verified", and mistakes in earlier round-ups are corrected at the end.
+Once a day, on the first start after 6:00 UK time, the desk writes up everything new since the last one in three parts: safety, capabilities and government. Stories without a good source come last, under "Not verified", and mistakes in earlier round-ups are corrected at the end.
 
-- **To copy and paste:** `docs/roundup.txt` always holds the latest one. Its address is `https://raw.githubusercontent.com/YOUR-NAME/YOUR-REPOSITORY/main/docs/roundup.txt`
-- **Past ones:** the folder `docs/roundups` keeps one file per day, named by date.
-- **For a sender:** the `roundups` table in `desk.db` holds one row per day: `SELECT day, message FROM roundups WHERE day > ? ORDER BY day`
-- **To see one now:** Actions > Incident desk > Run workflow, and tick the round-up box. That is only a preview.
+| Version | What it is | Where |
+| --- | --- | --- |
+| Short | Up to three stories per part, each with a plain sentence and its best link. Made to paste into a chat | `docs/roundup.txt` |
+| Full | Up to five stories per part, with every source | `docs/roundup.md`, which GitHub shows as a page |
+| Past ones | Both versions of every day, named by date | `docs/roundups` |
+| For a sender | The short version, one row per day | `SELECT day, message FROM roundups WHERE day > ? ORDER BY day` in `desk.db` |
 
-Change the hour, time zone, length and minimum importance under `roundup` in `config.json`. Every sentence comes from a report that was already checked. The AI only sorts them into parts and spots repeats.
+To see one now: Actions > Incident desk > Run workflow, and tick the round-up box. That is only a preview.
+
+- **Order of sources:** the organisation's own statement, then people with first-hand knowledge, then the big newsrooms listed in `strongest_news`, then the rest.
+- **Official pages:** when no official statement was collected, the desk looks at the pages the news articles link to. It picks one only if its address and link text are about the story. Many agencies block automated readers, so the page is labelled if it could not be opened, and it never counts towards "confirmed".
+- **Plain words:** the free AI rewords each report. The result is dropped if it contains a new name or figure, or if the proofreader finds that it says more than the sources.
+
+Change the hour, time zone, length and minimum importance under `roundup` in `config.json`.
 
 ## Optional extras
 
