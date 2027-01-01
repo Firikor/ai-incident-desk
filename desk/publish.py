@@ -50,13 +50,13 @@ def write(desk, folder):
 
 
 def write_roundup(daily, folder, keep=True):
-    """The latest round-up as plain text, at an address that never changes, and one file per day for the past ones."""
-    if keep:
-        os.makedirs(os.path.join(folder, "roundups"), exist_ok=True)
-        with open(os.path.join(folder, "roundups", daily[0] + ".txt"), "w", encoding="utf-8") as f:
-            f.write(daily[1] + "\n")
-    with open(os.path.join(folder, "roundup.txt"), "w", encoding="utf-8") as f:
-        f.write(daily[1] + "\n")
+    """The latest round-up at addresses that never change, and a copy per day. .txt is the short version, .md the full one."""
+    day, *texts = daily
+    os.makedirs(os.path.join(folder, "roundups"), exist_ok=True)
+    for name in ["roundup"] + [os.path.join("roundups", day)] * keep:
+        for text, kind in zip(texts, (".txt", ".md")):
+            with open(os.path.join(folder, name + kind), "w", encoding="utf-8") as f:
+                f.write(text + "\n")
 
 
 def notify(desk):

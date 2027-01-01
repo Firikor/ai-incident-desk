@@ -50,7 +50,7 @@ class Desk:
         self.names = [p["name"] for p in cfg["trusted"]]
         self.people = {k.lower(): v for k, v in cfg["people"].items()}
         self.org_x = {h.lower(): (p, kind) for p, kind in self.c.publishers for h in p.get("x", [])}
-        self.catching_up = False
+        self.catching_up, self.weigh = False, lambda t: 1
 
     # 1. Collect -----------------------------------------------------------
     def collect(self):
@@ -472,7 +472,7 @@ def main(root):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path + ".tmp", "w", encoding="utf-8") as f:
         json.dump(dict(desk.state, last_run=time.time()), f, ensure_ascii=False, separators=(",", ":"))
-    store.save(os.path.join(root, "data", "desk.db"), desk.state["incidents"].values(), desk.changed, cfg["site"]["send_min_importance"], desk.merged, desk.corrected, daily if due else None)
+    store.save(os.path.join(root, "data", "desk.db"), desk.state["incidents"].values(), desk.changed, cfg["site"]["send_min_importance"], desk.merged, desk.corrected, daily[:2] if due else None)
     os.replace(path + ".tmp", path)  # last, so that a failed save is repeated and no update is lost
     publish.notify(desk)
     working = sum(1 for h in desk.state["health"].values() if not h.get("error"))
