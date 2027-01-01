@@ -6,6 +6,11 @@ Sky News reports a hacker stole code from two of Google’s Gemini AI models and
 _Confirmed: The Verge, Sky News, The Hacker News_
 https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi
 
+• *OpenAI says bug sent local code changes to servers even with analytics off*
+SiliconANGLE reports a bug in ChatGPT Desktop transmitted users' code to OpenAI servers despite analytics being disabled. OpenAI confirmed the issue and has disabled the feature.
+_Confirmed: SiliconANGLE, OpenAI staff on X_
+https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/
+
 • *NSA warns vulnerable cryptographic algorithms, urges shift to post‑quantum standards*
 Reuters reports the NSA named several encryption algorithms as vulnerable to AI‑assisted discoveries and urged a faster move to post‑quantum cryptography. The agency highlighted risks to ECC, DSA and Diffie‑Hellman.
 _Confirmed: Reuters, The Next Web, BleepingComputer_
@@ -20,11 +25,6 @@ https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberat
 Researchers reported a 26‑year‑old bug in the GNU C Library that lets any local user obtain root privileges on most Linux distributions. The flaw can be triggered through standard set‑uid programs such as su.
 _Confirmed: The Next Web, BleepingComputer, SiliconANGLE_
 https://thenextweb.com/news/glibc-flaw-ai-agents-linux-wakefield
-
-• *Anthropic apologizes for secretly collecting Claude users' device data*
-Anthropic admitted a hidden module in Claude Desktop gathered device information. The company says it is deleting the collected data.
-_Confirmed: The Decoder, CyberScoop, BleepingComputer_
-https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/
 
 *CAPABILITIES*
 • *River AI releases River-1-Base model with 2.66 trillion parameters*
@@ -57,6 +57,11 @@ Congress invites AI leaders such as Musk, Altman, Amodei, and Zuckerberg to test
 _Confirmed: SiliconANGLE, Engadget, The Guardian_
 https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/
 
+• *Trump signs bill banning Chinese vehicles in U.S. for at least 15 years*
+The new law bars Chinese-made cars from entering the United States. The ban lasts at least 15 years.
+_One source so far: Associated Press_
+https://apnews.com/article/trump-chinese-car-ban-bill-c5a9fdb08871ad61013e6ed2a78d191d
+
 • *Incoming Senate Majority Leader Chuck Schumer urges AI guardrail legislation after Google breach*
 Schumer called on Congress to pass legislation strengthening AI guardrails after a Google data breach.
 _One source so far: The Hill_
@@ -67,27 +72,22 @@ FCA research found 12% of UK adults would let a personal AI agent invest without
 _Straight from the source: UK FCA_
 https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf
 
-• *Virginia becomes fifth state to declare emergency over AI‑driven cyberattacks*
-Virginia Governor Abigail Spanberger declared a state of emergency in response to AI‑driven cyberattacks, making it the fifth state to do so. BleepingComputer and The Hill report the declaration.
-_Confirmed: BleepingComputer, The Hill_
-https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/
-
-• *Wyoming Becomes Fourth State to Declare Cyber Emergency in December*
-Wyoming announced a state of emergency after a series of cyberattacks in December, becoming the fourth state to do so that month. The attacks disrupted services and exposed personal data.
-_Confirmed: SecurityWeek, BleepingComputer_
-https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/
+• *FCC approves Starcloud's launch of 88,000 orbital AI data center satellites*
+The Federal Communications Commission gave Starcloud approval to deploy 88,000 satellites for orbital data centers. The authorization covers a second set of low‑Earth‑orbit data center satellites.
+_Confirmed: SiliconANGLE, The Hill, Al Jazeera_
+https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/
 
 *NOT VERIFIED*
-• *Hugging Face defended against an agent-driven cyberattack involving about 17,000 actions over several days using open-source models*
-_Automation failed to find a good source: seen on X (@theallinpod)_
-https://x.com/theallinpod/status/2137986105144152251
+• *China released a draft AI law mandating safety teams, pre‑release testing, human control for critical AI labs and giving the government authority to destroy AI systems*
+_Automation failed to find a good source: seen on X (@kuhhbin)_
+https://x.com/kuhhbin/status/2138656793756606738
 
-• *Moonshot AI released the Kimi K3.2 Flash model on day zero via Model APIs, scoring 1224 on the Agent Arena benchmark*
-_Automation failed to find a good source: seen on X (@modal)_
-https://x.com/modal/status/2138075617505726903
+• *Former Deputy National Security Advisor Anne Neuberger warned that AI is accelerating code breaking and urged faster NIST standard updates*
+_Automation failed to find a good source: seen on X (@AnneNeuberger)_
+https://x.com/AnneNeuberger/status/2138429980354777119
 
-• *Anthropic replaced the spyware Umber Finch with another: Glistening Summit*
-_Automation failed to find a good source: seen on Hacker News_
-https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/
+• *California signed SB 1000 removing the 1M monthly user threshold and exposing open-source modifiers and small developers to $5,000 per day penalties*
+_Automation failed to find a good source: seen on X (@kevinnbass)_
+https://x.com/kevinnbass/status/2138471098840744312
 
 Put together automatically. Open the links before relying on a story.
