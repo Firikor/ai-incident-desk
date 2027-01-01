@@ -1,6 +1,6 @@
 {
  "title": "AI Incident Desk",
- "generated": 1798799188.4916258,
+ "generated": 1798800216.8333042,
  "ai": true,
  "catching_up": false,
  "checking": 0,
@@ -8,362 +8,362 @@
   {
    "name": "404 Media",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Al Jazeera",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Anthropic",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Ars Technica",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "BBC",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "BBC (2)",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Bank of England",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "BleepingComputer",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Bluesky: Ethan Mollick",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Bluesky: Gary Marcus",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Bluesky: Nathan Lambert",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Bluesky: Simon Willison",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "CNBC",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "City AM",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Courthouse News",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "CyberScoop",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "DefenseScoop",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "EU data protection board",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Engadget",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "European Commission",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "European Commission (2)",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "FBI",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "FBI (2)",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "FedScoop",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Google",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Google (2)",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Google DeepMind",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Hacker News: X posts",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Hacker News: top stories",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Krebs on Security",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Latent Space AI Twitter recap",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "METR",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "MIT Technology Review",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Microsoft",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "NIST",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "NPR",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "NPR (2)",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "NVIDIA",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "New York Times",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Nextgov",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Politico",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "SecurityWeek",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "SiliconANGLE",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Simon Willison",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Sky News",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Sky News (2)",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "StateScoop",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "TechCrunch",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Techmeme",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Techmeme full list",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "The Decoder",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "The Guardian",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "The Hacker News",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "The Hill",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "The Next Web",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "The Record",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "The Verge",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "UK AI Security Institute",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "UK FCA",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "UK NCSC",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "UK government",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "UK government (2)",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "UK government (3)",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "US CISA",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "US CISA (2)",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "US FDA",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "US FTC",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "US SEC",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "White House",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "White House (2)",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Wired",
    "ok": true,
-   "last_ok": 1798799188.4916258
+   "last_ok": 1798800216.8333042
   },
   {
    "name": "Zvi (Substack)",
@@ -372,6 +372,42 @@
   }
  ],
  "incidents": [
+  {
+   "id": "1ca9594154",
+   "category": "government",
+   "status": "reported",
+   "headline": "China publishes draft AI law detailing company punishments and foreign response",
+   "summary": "The Next Web reports China has published the full text of its draft AI law, which outlines how officials could punish companies and respond to foreign limits on Chinese AI.",
+   "unknown": "",
+   "importance": 80,
+   "created": 1798800216.8333042,
+   "updated": 1798800216.8333042,
+   "history": [
+    {
+     "t": 1798800216.8333042,
+     "status": "reported"
+    }
+   ],
+   "search": "China draft AI law",
+   "leads": [
+    {
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/china-ai-law-draft-full-text-fines-countermeasures",
+     "date": 1798799159.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/china-ai-law-draft-full-text-fines-countermeasures",
+     "title": "China’s draft AI law could force companies to destroy an AI system",
+     "date": 1798799159.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
   {
    "id": "22f70cf7ff",
    "category": "capability",
@@ -613,9 +649,9 @@
    "id": "fe74f4a2b0",
    "category": "security",
    "status": "confirmed",
-   "headline": "Anthropic's Claude sent private chat titles to Sift tracker in plaintext",
-   "summary": "The Decoder reports that Claude leaked page URLs and chat titles to the Sift fraud‑detection vendor. Tom's Hardware notes the titles were transmitted in plaintext via a cloaked Anthropic subdomain.",
-   "unknown": "The identity of the researcher who discovered the leak is not confirmed.",
+   "headline": "Anthropic admits Claude sent chat titles to Sift",
+   "summary": "The Hacker News reports Anthropic confirmed it transmitted chat titles to fraud detection platform Sift. The Next Web notes the titles were sent unintentionally over two years.",
+   "unknown": "",
    "importance": 70,
    "created": 1798714078.540716,
    "updated": 1798796084.6530418,
@@ -646,6 +682,16 @@
      "source": "The Decoder",
      "url": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
      "date": 1798790471.0
+    },
+    {
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+     "date": 1798799564.0
+    },
+    {
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/claude-chat-titles-sift-mac-app-bellamy",
+     "date": 1798724062.0
     }
    ],
    "evidence": [
@@ -664,6 +710,33 @@
      "url": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
      "title": "Anthropic discloses a second Claude data leak involving fraud detection vendor Sift",
      "date": 1798790471.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Hacker News",
+     "kind": "news",
+     "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+     "title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+     "date": 1798799564.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/claude-chat-titles-sift-mac-app-bellamy",
+     "title": "Anthropic admits Claude sent chat titles to an outside firm for 2.5 years",
+     "date": 1798724062.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Anthropic",
+     "kind": "company",
+     "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+     "title": "Chat titles and location data erroneously shared with fraud prevention provider",
+     "date": 1798770331.0,
      "stance": "supports",
      "derivative": false
     }

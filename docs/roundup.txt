@@ -1,118 +1,64 @@
 *AI round-up: Friday 1 January 2027*
 
 *SAFETY*
-• *Google investigated by FBI after Gemini code theft*
-Sky News reports a hacker stole code from two of Google’s Gemini AI models and the FBI is now investigating. The Verge also notes the FBI is looking into the breach.
+1. *FBI probes Google Gemini code theft*
+A hacker stole code from two Google Gemini AI models and the FBI is investigating, says Sky News and The Verge.
 _Confirmed_
-Google (direct source): https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/
-BBC: https://www.bbc.co.uk/news/articles/cw3dd82971jgo
-Financial Times: https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54
-New York Times: https://www.nytimes.com/2026/12/29/technology/google-attacker-stole-code-ai-models.html
-The Guardian: https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas
-and 12 more
+Google: https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/
 
-• *OpenAI says Codex app sent code despite analytics being off*
-OpenAI confirmed a bug in its Codex desktop app uploaded users’ unfinished code to its servers even when analytics were disabled. The company has now disabled the feature.
+2. *OpenAI bug sent unfinished code*
+OpenAI said a bug in its Codex desktop app uploaded users’ unfinished code to its servers even with analytics off; the feature is now disabled.
 _Confirmed_
-OpenAI staff on X (direct source): https://x.com/thsottiaux/status/2138705110570336332
-Mooth (own site): https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass
-SiliconANGLE: https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/
-The Next Web: https://thenextweb.com/news/openai-codex-bug-code-uploads-analytics-off
-The Decoder: https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/
+OpenAI staff on X: https://x.com/thsottiaux/status/2138705110570336332
 
-• *NSA warns vulnerable cryptographic algorithms, urges shift to post‑quantum standards*
-Reuters reports the NSA named several encryption algorithms as vulnerable to AI‑assisted discoveries and urged a faster move to post‑quantum cryptography. The agency highlighted risks to ECC, DSA and Diffie‑Hellman.
+3. *NSA flags vulnerable encryption algorithms*
+The NSA said several encryption algorithms are vulnerable to AI‑assisted attacks and urged a quicker shift to post‑quantum cryptography, according to Reuters.
 _Confirmed_
-Reuters: https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/
-The Record: https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades
-BleepingComputer: https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/
-The Next Web: https://thenextweb.com/news/nsa-encryption-list-ai-p-256-nist-2027
-SiliconANGLE: https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/
-and 6 more
-
-• *Anthropic says it foiled attempted hacks concurrent with Google breach*
-Reuters reports Anthropic detected and blocked intrusion attempts that occurred at the same time as the Google Gemini code theft. The company said the attacks were unsuccessful and no data was stolen.
-_Confirmed_
-Reuters: https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/
-BleepingComputer: https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/
-The Decoder: https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority/
-The Next Web: https://thenextweb.com/news/anthropic-hacking-attempts-google-gemini-theft-reuters
-SiliconANGLE: https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/
-and 1 more
-
-• *Anthropic's Claude sent private chat titles to Sift tracker in plaintext*
-The Decoder reports that Claude leaked page URLs and chat titles to the Sift fraud‑detection vendor. Tom's Hardware notes the titles were transmitted in plaintext via a cloaked Anthropic subdomain.
-_Confirmed_
-Tom's Hardware: https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers
-The Decoder: https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/
+NSA: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/
 
 *CAPABILITIES*
-• *River AI releases River-1-Base model with 2.66 trillion parameters*
-SiliconANGLE reports River AI open‑sourced River‑1‑Base, a model with 2.66 trillion total parameters.
+4. *River AI opens 2.66‑trillion model*
+River AI open‑sourced the River‑1‑Base model with 2.66 trillion parameters, reports SiliconANGLE.
 _Confirmed_
 River (own site): https://river.ai/river-1-base
-SiliconANGLE: https://siliconangle.com/2026/12/31/river-ai-releases-cutting-edge-river-1-base-model-developed-in-60-days/
 
-• *SpaceXSI launches Grok 5 beta for coding and engineering*
-SpaceXSI announced the beta release of Grok 5, a large language model aimed at coding, engineering and knowledge work. SiliconANGLE and the company’s own site report the launch.
+5. *SpaceXSI releases Grok 5 beta*
+SpaceXSI says its new Grok 5 beta helps with coding and engineering tasks, aimed at knowledge work.
 _Confirmed_
 Spacexsi (own site): https://spacexsi.com/news/grok-5
-SiliconANGLE: https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests/
 
-• *Alibaba launches Qwen-Image-3.5 model preserving details across 100+ edits*
-Alibaba's Qwen-Image-3.5 can edit images over a hundred times while keeping details. It also outputs transparent backgrounds directly.
+6. *Alibaba unveils Qwen‑Image‑3.5*
+Alibaba claims its Qwen‑Image‑3.5 can edit images over a hundred times while keeping details and can output transparent backgrounds.
 _Confirmed_
-Qwen (direct source): https://qwen.ai/blog?id=qwen-image-3.5
-The Decoder: https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/
-
-• *Qwen‑Audio‑4‑TTS ranks #1 in English on both Speech Arena leaderboards*
-The model achieved top position in English on both leaderboards, as announced by Qwen.
-_Straight from the source_
-Qwen (direct source): https://x.com/Alibaba_Qwen/status/2138474505819578682
-
-• *Alibaba launches Qwen-Audio-4 series with three real‑time models*
-Qwen’s post states the Qwen‑Audio‑4 series includes live, recognition and synthesis models for real‑time speech interaction.
-_Straight from the source_
-Qwen (direct source): https://x.com/Alibaba_Qwen/status/2138470285439598687
+Qwen: https://qwen.ai/blog?id=qwen-image-3.5
 
 *GOVERNMENT*
-• *Congress summons top AI CEOs to testify on regulation*
-Congress invites AI leaders such as Musk, Altman, Amodei, and Zuckerberg to testify on AI regulation.
+7. *Congress calls AI CEOs to testify*
+Congress has invited AI leaders including Musk, Altman, Amodei and Zuckerberg to give evidence on AI regulation.
 _Confirmed_
-New York Times: https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html
-The Guardian: https://www.theguardian.com/us-news/2026/dec/29/congressional-hearing-ai-musk-zuckerberg-altman-amodei
-CNBC: https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html
-Politico: https://www.politico.com/news/2026/12/29/house-democrats-ai-ceos-hearing-01229229
-SiliconANGLE: https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/
-and 1 more
+democrats-energycommerce.house.gov: https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos
 
-• *Incoming Senate Majority Leader Chuck Schumer urges AI guardrail legislation after Google breach*
-Schumer called on Congress to pass legislation strengthening AI guardrails after a Google data breach.
+8. *China drafts AI law details*
+The Next Web says China has published a draft AI law outlining punishments for companies and responses to foreign limits on Chinese AI.
+_One source so far_
+The Next Web: https://thenextweb.com/news/china-ai-law-draft-full-text-fines-countermeasures
+
+9. *Senate leader pushes AI safety law after Google breach*
+Senate Majority Leader Chuck Schumer says Congress should pass AI safety rules after a Google data breach, to protect users.
 _One source so far_
 The Hill: https://thehill.com/policy/technology/6308899-schumer-calls-ai-guardrails/
 
-• *FCA urges consumers to stay in control, as 1 in 8 comfortable letting AI agents invest on their behalf*
-FCA research found 12% of UK adults would let a personal AI agent invest without approving each trade. The regulator urges consumers to stay in control.
-_Straight from the source_
-UK FCA (direct source): https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf
-
-• *Virginia becomes fifth state to declare emergency over AI‑driven cyberattacks*
-Virginia Governor Abigail Spanberger declared a state of emergency in response to AI‑driven cyberattacks, making it the fifth state to do so. BleepingComputer and The Hill report the declaration.
-_Confirmed_
-BleepingComputer: https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/
-The Hill: https://thehill.com/policy/technology/6310606-ai-states-of-emergency-cyberattacks-virginia-wyoming-kansas/
-
 *NOT VERIFIED*
-• *China released a draft AI law mandating safety teams, pre‑release testing, human control for critical AI labs and giving the government authority to destroy AI systems*
+*China drafts AI law with safety checks and government power*
+China’s draft law says AI labs must have safety teams, pre‑release testing, human oversight and lets the government destroy AI systems.
 _Automation failed to find a good source_
 X (@kuhhbin): https://x.com/kuhhbin/status/2138656793756606738
 
-• *Former Deputy National Security Advisor Anne Neuberger warned that AI is accelerating code breaking and urged faster NIST standard updates*
+*Ex‑security adviser warns AI speeds code breaking*
+Former Deputy National Security Advisor Anne Neuberger says AI is accelerating code breaking and urges faster updates to NIST standards.
 _Automation failed to find a good source_
 X (@AnneNeuberger): https://x.com/AnneNeuberger/status/2138429980354777119
 
-• *California signed SB 1000 removing the 1M monthly user threshold and exposing open-source modifiers and small developers to $5,000 per day penalties*
-_Automation failed to find a good source_
-X (@kevinnbass): https://x.com/kevinnbass/status/2138471098840744312
+More stories and every source: https://github.com/Firikor/ai-incident-desk/blob/main/docs/roundup.md
 
 Put together automatically. Open the links before relying on a story.
