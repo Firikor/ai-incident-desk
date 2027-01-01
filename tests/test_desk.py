@@ -421,6 +421,20 @@ class DeskTest(unittest.TestCase):
         self.assertTrue(roundup.alike(rumour, {"claim": "Freedonia publishes draft AI law with fines", "headline": "Freedonia drafts AI law"}, one))
         self.assertFalse(roundup.alike(rumour, {"claim": "Freedonia sued Acme over a chatbot", "headline": "Freedonia sues Acme"}, one))
 
+    def test_currency_must_match(self):
+        n = pipeline.numbers
+        self.assertTrue(n("a $5,000 fine") <= n("fined $5,000 per day") and n("5,000 a day") <= n("fined $5,000"))
+        self.assertFalse(n("a £5,000 fine") <= n("fined $5,000 per day"))
+
+    def test_only_the_strongest_model_rewords(self):
+        d = pipeline.Desk(CFG, {}, {"GROQ_API_KEY": "k"}, now=NOW, log=quiet)
+        d.llm.lanes = [(d.llm.providers[0], "strong"), (d.llm.providers[0], "weak")]
+        d.llm.down.add(d.llm.providers[0]["name"] + "/strong")
+        i = {"id": "a", "headline": "Acme hacked", "summary": "Volt hacked Acme.", "claim": "", "evidence": [GuardTest.ev(None, "BBC", "Acme hacked")], "status": "confirmed"}
+        with mock.patch.object(net, "request", side_effect=AssertionError("the weak model was asked")):
+            roundup.put_plainly(d, [i])
+        self.assertEqual((i["title"], i["plain"]), ("Acme hacked", "Volt hacked Acme."))
+
     def test_plain_words_may_not_add_anything(self):
         d = pipeline.Desk(CFG, {}, {"GROQ_API_KEY": "k"}, now=NOW, log=quiet)
         r = [{"id": x, "headline": "Acme robots exploit flaw CVE-7", "summary": "Volt says Acme robots exploit a flaw.", "claim": "", "evidence": [GuardTest.ev(None, "BBC", "Volt says Acme robots exploit flaw CVE-7")], "status": "confirmed"} for x in "abcd"]
