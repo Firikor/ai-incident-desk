@@ -1,6 +1,6 @@
 # AI Incident Desk
 
-Twice a day this looks for AI hacks, broken records, new capabilities, failures and important statements. It checks each claim against a list of trusted sources, then updates a web page and a database that a messaging app can read. It is free to run on GitHub with a free AI key.
+Twice a day this looks for AI hacks, broken records, new capabilities, failures, government action and important statements. It checks each claim against a list of trusted sources, then updates a web page and a database that a messaging app can read. It is free to run on GitHub with a free AI key.
 
 ## Set it up
 
@@ -12,6 +12,17 @@ Twice a day this looks for AI hacks, broken records, new capabilities, failures 
 The page address is `https://YOUR-NAME.github.io/YOUR-REPOSITORY/`. The first run takes a few minutes.
 
 If the run log lists a source as "not working", the desk carries on without it. Fix or remove that source in `config.json`.
+
+## The daily round-up
+
+Once a day, on the first start after 6:00 UK time, the desk writes one message with everything new since the last one, in three parts: safety, capabilities and government. Each part has up to five stories, with how well each is backed and a link. Stories without a good source come last, under "Not verified", and mistakes in earlier round-ups are corrected at the end.
+
+- **To copy and paste:** `docs/roundup.txt` always holds the latest one. Its address is `https://raw.githubusercontent.com/YOUR-NAME/YOUR-REPOSITORY/main/docs/roundup.txt`
+- **Past ones:** the folder `docs/roundups` keeps one file per day, named by date.
+- **For a sender:** the `roundups` table in `desk.db` holds one row per day: `SELECT day, message FROM roundups WHERE day > ? ORDER BY day`
+- **To see one now:** Actions > Incident desk > Run workflow, and tick the round-up box. That is only a preview.
+
+Change the hour, time zone, length and minimum importance under `roundup` in `config.json`. Every sentence comes from a report that was already checked. The AI only sorts them into parts and spots repeats.
 
 ## Optional extras
 
@@ -32,8 +43,9 @@ Every run saves `desk.db`, a SQLite file, to the `desk-state` branch. Download a
 | Table | Holds |
 | --- | --- |
 | `updates` | Messages ready to send, already in WhatsApp's format. Rows are only ever added |
+| `roundups` | The daily round-up, one row per day |
 | `reports` | The current version of every published report |
-| `sources` | What backs or contradicts each report, with links |
+| `sources` | What backs or contradicts each report, with links. Stance `unverified` marks where a claim without a good source was seen |
 
 A sender needs one query. It remembers the last `id` it sent:
 
@@ -53,7 +65,8 @@ Only reports scoring at least `send_min_importance` (70 in `config.json`) become
 | Straight from the source | The company, person or regulator said it themselves and no outlet has backed it. An organisation's own website counts for stories about it |
 | One source | One trusted outlet, or several with the same owner or near-identical text |
 | Disputed | A trusted source denies or contradicts it |
-| Not shown | No trusted source yet. It is rechecked for 48 hours, then dropped |
+| Automation failed to find a good source | Someone claims it, but no trusted source was found. It may be true, false or badly matched. It is rechecked for 48 hours and moves up if a source appears |
+| Not shown | Only while the free AI allowance is used up, if a trusted source denies a claim nobody backs, or if the only post about it was removed |
 
 - The AI only judges whether an article matches a claim. Fixed rules in `desk/verify.py` set the level.
 - The AI must copy words from the source as proof. If those words are not really there, its answer is ignored.

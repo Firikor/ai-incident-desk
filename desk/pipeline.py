@@ -4,7 +4,7 @@ import json
 import os
 import time
 
-from . import publish, store, verify
+from . import publish, roundup, store, verify
 from .collect import Collector, doc, read_x_post, search_news, sid
 from .llm import LLM, OutOfQuota
 from .net import HttpError
@@ -17,12 +17,13 @@ Keep an item only if it states a specific, recent, checkable EVENT about AI in o
 - "capability": a notable new model or a genuinely new ability (not a routine product tweak, price change or integration)
 - "security": a hack, breach, leak, exploit or attack on or by AI systems or AI companies
 - "incident": an AI system failing, causing harm, a major outage, or legal or regulatory action over it
+- "government": a law, rule, ban, fine, court ruling, hearing, investigation, treaty, export control, official guidance or major
+  plan about AI by a government, parliament, regulator, court or public agency in any country. Always keep an official warning
+  or alert about AI, in any sector, including advice to consumers. If it affects the public, its importance is at least 75
 - "statement": a consequential on-the-record warning, admission, commitment or resignation by a top AI leader, AI company or
-  senior official, about what AI can do, its safety, its security or its control. Always keep an official warning, alert, ban,
-  fine or investigation about AI from a regulator, cyber agency, safety body or court, in any sector, including advice to
-  consumers. If it affects the public, its importance is at least 75
+  senior official, about what AI can do, its safety, its security or its control
 Drop opinion, interviews, tutorials, memes, funding, deals, hiring, share prices, earnings, event adverts and vague rumours.
-Also drop chip sales, export controls, trade politics, company feuds and personal affairs, unless an AI system was hacked,
+Also drop chip sales, election campaigning, company feuds and personal affairs, unless an AI system was hacked,
 failed, caused harm, or a top AI leader left because of them.
 One story gets ONE entry. If an item is a detail, quote, reaction, testimony, transcript or follow-up belonging to a story in
 "open" or earlier in this list, set "same_as" to that entry, even if it adds something new.
@@ -35,7 +36,7 @@ For each kept item give:
 Reply with JSON only: {"items":[{"n":1,"starts":"...","keep":true,"category":"security","claim":"...","search":"...","importance":70,"same_as":null}]}
 List only the items you keep. "open" holds reports made earlier: use it for "same_as" only, and never write an entry for it."""
 
-EMPTY = {"seen": {}, "met": {}, "health": {}, "index": [], "pending": [], "incidents": {}, "ai": {}, "x_api": {}, "x_posts": {}}
+EMPTY = {"seen": {}, "met": {}, "health": {}, "index": [], "pending": [], "incidents": {}, "ai": {}, "x_api": {}, "x_posts": {}, "roundup": {}}
 H = 3600
 
 
@@ -200,7 +201,7 @@ class Desk:
                 continue
             i = kept.get(n)
             if not i:
-                kept[n] = i = {"n": n, "category": "statement", "claim": s["title"], "search": " ".join(tokens(s["title"])[:4])}
+                kept[n] = i = {"n": n, "category": "government", "claim": s["title"], "search": " ".join(tokens(s["title"])[:4])}
                 items = items + [i]
             try:
                 i["importance"] = max(75, int(i.get("importance") or 0))
@@ -225,7 +226,7 @@ class Desk:
         out = []
         for n, s in enumerate(batch, 1):
             claim = s["title"] if s["title"] != s.get("x_url") else s.get("x_text", "")
-            cat = next((k for k in ("security", "record", "incident", "capability", "statement") if SIGNAL_TERMS[k].search(claim)), None)
+            cat = next((k for k in ("security", "record", "incident", "government", "capability", "statement") if SIGNAL_TERMS[k].search(claim)), None)
             if not cat or (s["kind"] == "lead" and s["score"] < 5 and "Techmeme" not in s["source"]):
                 continue
             importance = 50 + 10 * ("Techmeme" in s["source"]) + 10 * bool(MAJOR.search(claim)) + {"security": 10, "record": 10, "capability": 0}.get(cat, 5) \
@@ -318,6 +319,17 @@ class Desk:
         self.merge_twins()
         self.recheck()
         self.proofread()
+        self.admit_defeat()
+
+    def admit_defeat(self):
+        """A story without a good source is shown and labelled as such, so that a gap in the rules or the source list is
+        visible. Not if the search was cut short, a trusted source denies it, or the only post about it was removed."""
+        if self.catching_up:
+            return
+        for i in self.state["incidents"].values():
+            if i["status"] == verify.HELD and not i["evidence"] and not all(x.get("x_gone") for x in i["leads"]):
+                i["headline"] = clip(i["claim"], 200)
+                self.set_status(i, verify.UNVERIFIED)
 
     def merge_twins(self):
         """Two reports resting on the same articles are one story, whatever words the AI chose for each."""
@@ -334,6 +346,8 @@ class Desk:
                 inside = a and b and (a <= b or b <= a) and len(names(old["claim"]) & names(new["claim"])) >= 2
                 if not same_words and not inside and (len(a & b) < 2 or len(a & b) < 0.6 * min(len(a), len(b))):
                     continue
+                if not all(verify.names_speaker(x["claim"], y["claim"] + " " + y["headline"]) for x, y in ((old, new), (new, old))):
+                    continue  # somebody's reaction to an event is a story of its own
                 for key, field in (("leads", "id"), ("evidence", "url")):
                     have = {x[field] for x in old[key]}
                     old[key] += [x for x in new[key] if x[field] not in have]
@@ -355,7 +369,7 @@ class Desk:
                 self.settle(inc)
 
     def proofread(self):
-        todo = [i for i in self.state["incidents"].values() if i["status"] != verify.HELD and i["headline"]
+        todo = [i for i in self.state["incidents"].values() if i["status"] not in (verify.HELD, verify.UNVERIFIED) and i["headline"]
                 and self.now - i["created"] < 5 * 24 * H and i.get("proofed") != verify.proof_key(i)]
         for inc in todo:
             if verify.fix_counts(inc) | verify.fix_names(inc) | verify.keep_warning(inc):
@@ -376,6 +390,11 @@ class Desk:
 
     def settle(self, inc):
         status = verify.verdict(inc["evidence"], inc["category"])
+        if status == verify.HELD and inc["status"] == verify.UNVERIFIED and not inc["evidence"]:
+            return
+        self.set_status(inc, status)
+
+    def set_status(self, inc, status):
         if status != inc["status"]:
             self.changed = [i for i in self.changed if i["id"] != inc["id"]]
             inc["status"], inc["updated"] = status, self.now
@@ -421,18 +440,28 @@ def main(root):
     except FileNotFoundError:
         state = {}
     since = (time.time() - state.get("last_run", 0)) / H
-    if since < gap:
+    # The round-up must not wait for the next full run: from its hour on, the first start of the day makes it.
+    due = roundup.due(state, time.time(), cfg)
+    if since < (min(gap, 1) if due else gap):
         print(f"Last run was {since:.1f} hours ago, so this back-up start is not needed.")
         return False
     desk = Desk(cfg, state, env)
     if not desk.llm.enabled:
         print("No AI key found: running on keyword matching only. See README.md to add a free key.")
     desk.run()
+    daily = None
+    if due or env.get("ROUNDUP_NOW") == "true":
+        desk.state["roundup"].setdefault("fix", []).extend(desk.corrected)
+        daily = roundup.build(desk, keep=due)
+        publish.write_roundup(daily, os.path.join(root, "docs"), keep=due)
+        print(f"round-up written for {daily[0]}" + ("" if due else " (preview)"))
+    elif desk.corrected:
+        desk.state["roundup"].setdefault("fix", []).extend(desk.corrected)
     publish.write(desk, os.path.join(root, "docs"))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path + ".tmp", "w", encoding="utf-8") as f:
         json.dump(dict(desk.state, last_run=time.time()), f, ensure_ascii=False, separators=(",", ":"))
-    store.save(os.path.join(root, "data", "desk.db"), desk.state["incidents"].values(), desk.changed, cfg["site"]["send_min_importance"], desk.merged, desk.corrected)
+    store.save(os.path.join(root, "data", "desk.db"), desk.state["incidents"].values(), desk.changed, cfg["site"]["send_min_importance"], desk.merged, desk.corrected, daily if due else None)
     os.replace(path + ".tmp", path)  # last, so that a failed save is repeated and no update is lost
     publish.notify(desk)
     working = sum(1 for h in desk.state["health"].values() if not h.get("error"))

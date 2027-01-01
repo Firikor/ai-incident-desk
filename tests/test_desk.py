@@ -1,5 +1,6 @@
 """Runs the whole desk against made-up sources and a scripted AI. No internet needed:  python -m unittest"""
 import json
+from datetime import datetime
 import os
 import sqlite3
 import sys
@@ -13,14 +14,16 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from desk import collect, llm, net, pipeline, publish, store, verify  # noqa: E402
-from desk.text import clean_url, contains_quote, drop_absences, foreign_names, on_domain  # noqa: E402
+from desk import roundup, collect, llm, net, pipeline, publish, store, verify  # noqa: E402
+from desk.text import clean_url, contains_quote, drop_absences, foreign_names, keep_qualifiers, on_domain  # noqa: E402
 
 NOW = time.time()
 with open(os.path.join(ROOT, "config.json"), encoding="utf-8") as _f:
     CFG = json.load(_f)
 # Everyone and everything in these tests is invented.
 CFG["limits"]["news_searches_per_run"] = 6  # switched off in real use, still tested
+for _p in CFG["ai_providers"]:
+    _p.pop("tokens_per_minute", None)  # waiting is faked in these tests
 CFG["people"]["dana_example"] = "Dana Example"
 CFG["companies"].append({"name": "Example Labs", "domains": ["labs.example"], "x": ["examplelabs"], "feed": "https://labs.example/feed"})
 
@@ -144,20 +147,34 @@ class DeskTest(unittest.TestCase):
         self.assertEqual(self.by(d, "Marlow")["status"], "reported", "two titles of one owner are one source")
         self.assertEqual(self.by(d, "Lumen")["status"], "confirmed", "company plus Bloomberg through Techmeme")
         self.assertEqual(self.by(d, "Orion")["status"], "official", "the speaker's own post backs his statement")
-        self.assertEqual(self.by(d, "Nimbus")["status"], "held", "an unknown account is never evidence")
+        self.assertEqual(self.by(d, "Nimbus")["status"], "unverified", "an unknown account is never evidence")
         self.assertTrue(self.by(d, "jailbroken")["leads"][0]["x_gone"])
 
-    def test_held_claims_are_not_published(self):
+    def test_claims_without_a_source_say_so(self):
         d = self.run_desk()
+        label = "Automation failed to find a good source"
         with tempfile.TemporaryDirectory() as t:
             publish.write(d, t)
-            text = self.read(t, "data/incidents.json")
-            self.assertNotIn("Nimbus", text)
-            self.assertNotIn("Volt", text)
-            self.assertEqual(json.loads(text)["checking"], 2)
-            feed = self.read(t, "feed.xml")
-            self.assertNotIn("Nimbus", feed)
-            self.assertEqual(len(ET.fromstring(feed).findall(".//item")), 4)
+            data = json.loads(self.read(t, "data/incidents.json"))
+            found = [i for i in data["incidents"] if i["status"] == "unverified"]
+            self.assertEqual([("Nimbus" in i["headline"], i["evidence"]) for i in found], [(True, [])])
+            self.assertNotIn("Zephyr", json.dumps(data["incidents"]), "its only post was removed")
+            self.assertEqual(data["checking"], 1)
+            items = ET.fromstring(self.read(t, "feed.xml")).findall(".//item")
+            self.assertEqual(sum(label in i.find("title").text for i in items), 1)
+            self.assertEqual(len(items), 5)
+
+    def test_no_failure_label_while_the_search_is_unfinished(self):
+        d = pipeline.Desk(CFG, {}, {}, now=NOW, log=quiet)
+        d.changed, d.catching_up = [], True
+        d.state["incidents"]["a"] = i = {"id": "a", "claim": "Volt hacked", "status": "held", "headline": "", "evidence": [], "leads": [{"id": "x"}], "history": [], "updated": 0}
+        d.admit_defeat()
+        self.assertEqual(i["status"], "held")
+        d.catching_up = False
+        d.admit_defeat()
+        self.assertEqual((i["status"], i["headline"]), ("unverified", "Volt hacked"))
+        d.settle(dict(i, category="security"))
+        self.assertEqual(i["status"], "unverified", "stays labelled until a source turns up")
 
     def test_held_claim_is_published_once_a_trusted_source_appears(self):
         d = self.run_desk()
@@ -174,7 +191,7 @@ class DeskTest(unittest.TestCase):
 
     def test_news_search_only_counts_trusted_sites(self):
         self.w.gdelt = [{"url": "https://bbc.co.uk.evil.example/x", "title": "Nimbus hacked, Nimbus model weights leaked by Volt group", "seendate": time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(NOW))}]
-        self.assertEqual(self.by(self.run_desk(), "Nimbus")["status"], "held")
+        self.assertEqual(self.by(self.run_desk(), "Nimbus")["status"], "unverified")
         self.w.gdelt[0]["url"] = "https://www.reuters.com/x"
         self.assertEqual(self.by(self.run_desk(), "Nimbus")["status"], "reported")
 
@@ -196,7 +213,7 @@ class DeskTest(unittest.TestCase):
     def test_works_without_ai(self):
         d = self.run_desk(env={})
         self.assertEqual(self.w.asked, [])
-        live = [i for i in d.state["incidents"].values() if i["status"] != "held"]
+        live = [i for i in d.state["incidents"].values() if i["status"] not in ("held", "unverified")]
         self.assertTrue(live)
         self.assertFalse(any("Nimbus" in i["claim"] for i in live))
 
@@ -239,15 +256,25 @@ class DeskTest(unittest.TestCase):
             self.by(d, "AI agents invest")
             self.assertEqual(self.run_desk(d.state, env, NOW + 60).changed, [])
 
-    def test_techmeme_front_page(self):
-        row = '<A HREF="/261230/p{0}#a261230p{0}"></A><DIV CLASS="ii"><STRONG CLASS="L3"><A CLASS="ourh" HREF="https://www.reuters.com/{0}">Acme AI story {0}</A></STRONG>&nbsp; —&nbsp; Details {0}</DIV>'
-        self.w.pages["www.techmeme.com"] = "".join(row.format(n) for n in range(6)).encode()
-        leads, docs = collect.Collector(CFG, {}, now=1798700000).read_techmeme_page({"url": "https://www.techmeme.com/"})
-        self.assertEqual((len(leads), docs[0]["publisher"], docs[0]["title"], docs[0]["snippet"]), (6, "Reuters", "Acme AI story 0", "Details 0"))
-        self.assertEqual(leads[0]["date"], collect.when("2026-12-30T12:00:00Z"))
-        self.w.pages["www.techmeme.com"] = b"<html></html>"
+    def test_techmeme_full_list(self):
+        row = '<tr class="ritem"><td>10:4{0} PM &nbsp;&bull;</td><td><div class="rshr" id="s{0}" pml="261228p{0}"></div><cite>A B / <A HREF="https://www.reuters.com/">Reuters</A>:</cite>&nbsp; <a href="https://www.reuters.com/{0}?a=1&amp;b=2">Acme AI story {0}</a></td></tr>'
+        self.w.pages["www.techmeme.com"] = "\n".join(row.format(n) for n in range(10)).encode()
+        src = {"url": "https://www.techmeme.com/river"}
         with self.assertRaises(ValueError):
-            collect.Collector(CFG, {}).read_techmeme_page({"url": "https://www.techmeme.com/"})
+            collect.Collector(CFG, {}).read_techmeme_page(src)
+        self.w.pages["www.techmeme.com"] *= 2
+        leads, docs = collect.Collector(CFG, {}, now=1798700000).read_techmeme_page(src)
+        self.assertEqual((leads[0]["title"], docs[0]["publisher"], docs[0]["url"]), ("Acme AI story 0", "Reuters", "https://www.reuters.com/0?a=1&b=2"))
+        self.assertEqual(leads[0]["date"], collect.when("2026-12-29T03:40:00Z"))
+
+    def test_company_speaking_through_its_staff(self):
+        c = collect.Collector(CFG, {}, now=NOW)
+        for title, backed in (("Example Labs says a bug sent user code to its servers", 1), ("Researcher says Example Labs spies on users", 0), ("Example Labs critics say it spies on users", 0)):
+            leads, docs = [], []
+            c.techmeme_item(("https://x.com/someone/status/2138705110570336332", title, ""), NOW, leads, docs)
+            self.assertEqual((len(leads), len(docs)), (1, backed))
+        c.techmeme_item(("https://x.com/someone/status/2138705110570336332", "Example Labs says a bug sent user code to its servers", ""), NOW, leads, docs)
+        self.assertEqual((docs[0]["publisher"], docs[0]["kind"], docs[0]["id"]), ("Example Labs staff on X", "company", leads[-1]["id"]))
 
     def test_backup_start_steps_aside(self):
         with tempfile.TemporaryDirectory() as t:
@@ -286,9 +313,76 @@ class DeskTest(unittest.TestCase):
         inc = lambda i, claim, *e: {"id": i, "claim": claim, "headline": claim, "summary": "", "importance": 70, "created": NOW, "updated": NOW, "status": "reported", "category": "security",
                                     "leads": [], "evidence": [ev(x) for x in e], "judged": [], "history": []}
         d.state["incidents"] = {"a": inc("a", "Officials in Freedonia probe AI agents in Freedonia Bank hacks", "Reuters"), "b": inc("b", "Freedonia Bank says AI agents broke in", "Reuters", "BBC"),
-                                "c": inc("c", "Acme releases Orbit 5", "Wired")}
+                                "c": inc("c", "Acme releases Orbit 5", "Wired"), "d": inc("d", "Senator Jane Roe urges Freedonia Bank law after AI agents hack", "Reuters", "BBC")}
         d.merge_twins()
-        self.assertEqual(sorted(d.state["incidents"]), ["a", "c"])
+        self.assertEqual(sorted(d.state["incidents"]), ["a", "c", "d"], "a reaction stays a story of its own")
+
+    def test_round_up(self):
+        def inc(i, head, cat, status="reported", imp=70, **k):
+            ev = [dict(GuardTest.ev(None, "BBC", head), url="https://bbc.co.uk/" + i)] if status != "unverified" else []
+            return dict({"id": i, "claim": head, "headline": head, "summary": head + " today.", "importance": imp, "created": NOW - 3600, "updated": NOW, "status": status, "category": cat,
+                         "leads": [{"source": "Hacker News", "url": "https://x.example/" + i, "date": NOW}], "evidence": ev, "judged": [], "history": []}, **k)
+        d = pipeline.Desk(CFG, {}, {}, now=NOW, log=quiet)
+        d.state["incidents"] = {x["id"]: x for x in (
+            inc("a", "Acme chatbot leaked patient files", "security", "confirmed", 80), inc("a2", "Acme chatbot leaked patient files again", "security", imp=65),
+            inc("b", "Orbit 5 AI beats doctors at scans", "record"), inc("c", "Freedonia parliament passes AI law", "statement"), inc("d", "Zed rumoured to build a mind", "capability", "unverified"),
+            inc("e", "Old story about Volt", "security", created=NOW - 90 * 3600), inc("f", "Tiny Nimbus update", "capability", imp=55), inc("g", "Hidden claim", "security", "held"),
+            inc("h", "Freedonia bans foreign cars", "government", imp=90))}
+        day, text = roundup.build(d)
+        safety, rest = text.split("*CAPABILITIES*")
+        capable, rest = rest.split("*GOVERNMENT*")
+        government, rumours = rest.split("*NOT VERIFIED*")
+        self.assertIn("• *Acme chatbot leaked patient files*\nAcme chatbot leaked patient files today.\n_Confirmed: BBC_\nhttps://bbc.co.uk/a\n", safety)
+        self.assertIn("Orbit 5", capable)
+        self.assertIn("Freedonia", government)
+        self.assertIn("_Automation failed to find a good source: seen on Hacker News_", rumours)
+        for no in ("again", "Volt", "Nimbus", "Hidden", "cars"):
+            self.assertNotIn(no, text)
+        # The next day: nothing is repeated, but a story that is now denied gets a correction.
+        d.state["incidents"]["b"]["status"] = "disputed"
+        d.now += 86400
+        text = roundup.build(d)[1]
+        self.assertEqual(text.count("Nothing notable."), 3)
+        self.assertIn("*CORRECTIONS TO EARLIER ROUND-UPS*\n• *Orbit 5", text)
+        self.assertNotIn("CORRECTIONS", roundup.build(d)[1], "corrected once")
+
+    def test_past_round_ups_are_kept(self):
+        with tempfile.TemporaryDirectory() as t:
+            publish.write_roundup(("2026-07-01", "one"), t)
+            publish.write_roundup(("2026-07-02", "two"), t)
+            publish.write_roundup(("2026-07-03", "preview"), t, keep=False)
+            self.assertEqual(sorted(os.listdir(os.path.join(t, "roundups"))), ["2026-07-01.txt", "2026-07-02.txt"])
+            self.assertEqual((self.read(t, "roundups/2026-07-01.txt"), self.read(t, "roundup.txt")), ("one\n", "preview\n"))
+
+    def test_what_does_not_fit_waits_for_tomorrow(self):
+        d = pipeline.Desk(CFG, {}, {}, now=NOW, log=quiet)
+        words = "Alpha Bravo Charlie Delta Echo Foxtrot Golf".split()
+        d.state["incidents"] = {w: {"id": w, "claim": w, "headline": f"{w} chatbot hacked by {w.lower()}ware", "summary": "An AI attack.", "importance": 80 - n, "created": NOW - 3600, "updated": NOW, "status": "reported",
+                                    "category": "security", "leads": [], "evidence": [dict(GuardTest.ev(None, "BBC", w), url="https://bbc.co.uk/" + w)], "history": []} for n, w in enumerate(words)}
+        first = roundup.build(d)[1]
+        d.now += 86400
+        second = roundup.build(d)[1]
+        self.assertEqual([w for w in words if w in first], words[:5])
+        self.assertEqual([w for w in words if w in second], words[5:])
+
+    def test_proofreader_leaves_a_sources_own_headline_alone(self):
+        title = "Freedonia bans cars and car tech like AI from abroad"
+        i = dict(self.inc() if hasattr(self, "inc") else GuardTest.inc(None), headline=title, summary="", evidence=[GuardTest.ev(None, "BBC", title)])
+        fake = mock.Mock(enabled=True)
+        fake.ask.return_value = {"reports": [{"id": i["id"], "ok": False, "headline": "Freedonia bans cars", "summary": "", "problem": "AI not in sources"}]}
+        verify.proofread(fake, [i], NOW)
+        self.assertEqual(i["headline"], title)
+
+    def test_round_up_is_made_once_a_day_from_its_hour(self):
+        at = lambda h, day: datetime(2026, 7, day, h, 30, tzinfo=roundup.ZoneInfo("Europe/London")).timestamp()
+        s = {"roundup": {"day": "2026-07-01"}}
+        self.assertEqual([roundup.due(s, at(*x), CFG) for x in ((9, 1), (2, 2), (6, 2), (23, 2))], [False, False, True, True])
+
+    def test_ai_sorts_the_round_up(self):
+        d = pipeline.Desk(CFG, {}, {"GROQ_API_KEY": "k"}, now=NOW, log=quiet)
+        r = [{"id": x, "headline": h, "claim": h, "summary": "", "category": "security", "importance": 70} for x, h in (("a", "Acme robots hit by Volt"), ("b", "Volt attack on Acme robots"), ("c", "Zed share sale"), ("d", "Senator Jane Roe urges law after Volt attack on Acme robots"))]
+        with mock.patch.object(d.llm, "ask", return_value={"reports": [{"id": "a", "part": "government"}, {"id": "b", "part": "nonsense", "same_as": "a"}, {"id": "c", "part": "none", "same_as": "a"}, {"id": "d", "part": "government", "same_as": "a"}, {"id": "zz"}, 5]}):
+            self.assertEqual(roundup.sort_reports(d, r), ({"a": "government", "b": "safety", "c": "none", "d": "government"}, {"b": "a"}))
 
     def test_correction_is_sent_once(self):
         with tempfile.TemporaryDirectory() as t:
@@ -322,19 +416,26 @@ class DeskTest(unittest.TestCase):
             d = self.run_desk()
             for _ in range(2):  # saving twice must not send twice
                 store.save(path, d.state["incidents"].values(), d.changed, 70)
-            self.assertEqual(len(read("SELECT * FROM reports")), 4)
+            self.assertEqual(len(read("SELECT * FROM reports")), 5)
             sent = read("SELECT id, message FROM updates ORDER BY id")
-            self.assertEqual(len(sent), 4)
-            self.assertNotIn("Nimbus", str(read("SELECT * FROM reports") + sent), "held claims stay out")
+            self.assertEqual(len(sent), 5)
+            rumour = next(m for _, m in sent if "Nimbus" in m)
+            self.assertIn("Automation failed to find a good source\nSeen on X (@randomguy): https://x.com/", rumour)
+            self.assertEqual(read("SELECT publisher, stance FROM sources WHERE kind='lead'"), [("X (@randomguy)", "unverified")])
             self.assertTrue(all(m.startswith("*") and "https://" in m and len(m) < 1500 for _, m in sent))
             self.w.pages["techcrunch.com"] = rss(("Bloomberg wrong, Example Labs denies Lumen model operates lab robots", "https://techcrunch.com/deny", 0, "", ""))
             d = self.run_desk(d.state, now=NOW + 1800)
             store.save(path, d.state["incidents"].values(), d.changed, 70)
             last = read("SELECT id, message FROM updates ORDER BY id DESC LIMIT 1")[0]
-            self.assertEqual(last[0], 5)
+            self.assertEqual(last[0], 6)
             self.assertIn("Update: now disputed", last[1])
             store.save(path, d.state["incidents"].values(), d.changed, 101)
-            self.assertEqual(len(read("SELECT * FROM updates")), 5)
+            self.assertEqual(len(read("SELECT * FROM updates")), 6)
+            self.w.pages["feeds.bbci.co.uk"] = rss(("Nimbus hacked and Nimbus model weights leaked by Volt group", "https://www.bbc.co.uk/news/9", 0, "", ""))
+            d = self.run_desk(d.state, now=NOW + 3600)
+            store.save(path, d.state["incidents"].values(), d.changed, 70)
+            self.assertIn("Update: now one source so far", read("SELECT message FROM updates ORDER BY id DESC LIMIT 1")[0][0])
+            self.assertEqual(read("SELECT * FROM sources WHERE kind='lead'"), [])
 
     def test_all_sources_down(self):
         self.w.pages = {}
@@ -439,6 +540,22 @@ class GuardTest(unittest.TestCase):
         i = dict(self.inc(), headline="UK PM John Doe says attack was AI-enabled", summary="An attack was AI-enabled. John Doe said so.", leads=[], evidence=[self.ev("BBC", title)])
         self.assertTrue(verify.fix_names(i))
         self.assertEqual((i["headline"], i["summary"]), (title, "An attack was AI-enabled."))
+
+    def test_a_source_must_mention_the_speaker(self):
+        claim = "Incoming Senate Majority Leader Jane Roe called on Congress to pass AI laws after the Acme breach."
+        ok = verify.names_speaker
+        self.assertFalse(ok(claim, "Acme confirms hackers stole its code in breach"))
+        self.assertTrue(ok(claim, "Roe wants AI guardrails after Acme breach"))
+        self.assertTrue(ok("The Freedonia Cyber Agency warned banks about AI agents", "FCA alert: AI agents threaten banks"))
+        self.assertTrue(ok("Researchers said that Orbit 5 can be jailbroken", "Orbit 5 jailbreak found"))
+        self.assertTrue(ok("Acme released Orbit 5", "Orbit 5 is out"), "not about speech")
+        self.assertEqual(self.check_one("Acme confirms hackers stole its code in breach", claim, "supports"), [])
+
+    def test_qualifiers_are_kept(self):
+        src = "Incoming Senate Majority Leader Jane Roe called on Congress to act. Former Acme chief John Doe agreed."
+        self.assertEqual(keep_qualifiers("Senate Majority Leader Jane Roe called for laws. Jane Roe spoke.", src), "Incoming Senate Majority Leader Jane Roe called for laws. Jane Roe spoke.")
+        for fine in ("The incoming Senate Majority Leader called for laws.", "Jane Roe called for laws."):
+            self.assertEqual(keep_qualifiers(fine, src), fine)
 
     def test_quotes_find_their_source(self):
         self.assertTrue(contains_quote("Meet Orbit 5, aka Big Cheese. It has 1T parameters.", "Meet Orbit 5, aka Big Cheese"))

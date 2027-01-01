@@ -1,331 +1,390 @@
 {
  "title": "AI Incident Desk",
- "generated": 1798745767.8444068,
+ "generated": 1798797481.9304738,
  "ai": true,
  "catching_up": false,
- "checking": 5,
+ "checking": 0,
  "sources": [
   {
    "name": "404 Media",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Al Jazeera",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Anthropic",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Ars Technica",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "BBC",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "BBC (2)",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Bank of England",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "BleepingComputer",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Bluesky: Ethan Mollick",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Bluesky: Gary Marcus",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Bluesky: Nathan Lambert",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Bluesky: Simon Willison",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "CNBC",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "City AM",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Courthouse News",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "CyberScoop",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
+  },
+  {
+   "name": "DefenseScoop",
+   "ok": true,
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "EU data protection board",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Engadget",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "European Commission",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "European Commission (2)",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "FBI",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "FBI (2)",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
+  },
+  {
+   "name": "FedScoop",
+   "ok": true,
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Google",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Google DeepMind",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Hacker News: X posts",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Hacker News: top stories",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Krebs on Security",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Latent Space AI Twitter recap",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "METR",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "MIT Technology Review",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Microsoft",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "NIST",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
+  },
+  {
+   "name": "NPR",
+   "ok": true,
+   "last_ok": 1798797481.9304738
+  },
+  {
+   "name": "NPR (2)",
+   "ok": true,
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "NVIDIA",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "New York Times",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
+  },
+  {
+   "name": "Nextgov",
+   "ok": true,
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
+  },
+  {
+   "name": "Politico",
+   "ok": true,
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "SecurityWeek",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "SiliconANGLE",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Simon Willison",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Sky News",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Sky News (2)",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
+  },
+  {
+   "name": "StateScoop",
+   "ok": true,
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "TechCrunch",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Techmeme",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
-   "name": "Techmeme front page",
-   "ok": false,
-   "last_ok": null
+   "name": "Techmeme full list",
+   "ok": true,
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "The Decoder",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "The Guardian",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "The Hacker News",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
+  },
+  {
+   "name": "The Hill",
+   "ok": true,
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "The Next Web",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "The Record",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "The Verge",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
+  },
+  {
+   "name": "UK AI Security Institute",
+   "ok": true,
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "UK FCA",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "UK NCSC",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "UK government",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "UK government (2)",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "UK government (3)",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "US CISA",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "US CISA (2)",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "US FDA",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "US FTC",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "US SEC",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
+  },
+  {
+   "name": "White House",
+   "ok": true,
+   "last_ok": 1798797481.9304738
+  },
+  {
+   "name": "White House (2)",
+   "ok": true,
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Wired",
    "ok": true,
-   "last_ok": 1798745767.8444068
+   "last_ok": 1798797481.9304738
   },
   {
    "name": "Zvi (Substack)",
    "ok": false,
-   "last_ok": 1798706491.276163
+   "last_ok": 1798764420.5753226
   }
  ],
  "incidents": [
   {
    "id": "fe74f4a2b0",
    "category": "security",
-   "status": "reported",
-   "headline": "Claude sent plaintext chat titles to third‑party Sift Science tracker",
-   "summary": "Tom's Hardware reports that Claude transmitted the titles of private chats in plaintext to a Sift Science fraud‑tracking service using a cloaked Anthropic subdomain. The data could expose sensitive conversation information.",
-   "unknown": "Extent of data exposure remains unclear.",
-   "importance": 65,
+   "status": "confirmed",
+   "headline": "Anthropic's Claude sent private chat titles to Sift tracker in plaintext",
+   "summary": "The Decoder reports that Claude leaked page URLs and chat titles to the Sift fraud‑detection vendor. Tom's Hardware notes the titles were transmitted in plaintext via a cloaked Anthropic subdomain.",
+   "unknown": "The identity of the researcher who discovered the leak is not confirmed.",
+   "importance": 70,
    "created": 1798714078.540716,
-   "updated": 1798745767.8444068,
+   "updated": 1798796084.6530418,
    "history": [
     {
      "t": 1798745767.8444068,
      "status": "reported"
+    },
+    {
+     "t": 1798796084.6530418,
+     "status": "confirmed"
     }
    ],
    "search": "Claude Sift Science tracker",
@@ -340,6 +399,11 @@
      "source": "Tom's Hardware via Hacker News",
      "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers",
      "date": 1798734144.0
+    },
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
+     "date": 1798790471.0
     }
    ],
    "evidence": [
@@ -351,23 +415,668 @@
      "date": 1798734144.0,
      "stance": "supports",
      "derivative": false
+    },
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/",
+     "title": "Anthropic discloses a second Claude data leak involving fraud detection vendor Sift",
+     "date": 1798790471.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "12d4a5dde6",
+   "category": "security",
+   "status": "confirmed",
+   "headline": "OpenAI confirms bug sent local code to servers despite analytics being disabled",
+   "summary": "The Decoder reports the ChatGPT/Codex desktop app uploaded code changes even when users turned off analytics. OpenAI’s own post says the bug has been fixed and the related feature disabled.",
+   "unknown": "",
+   "importance": 80,
+   "created": 1798745767.8444068,
+   "updated": 1798790305.2914522,
+   "history": [
+    {
+     "t": 1798748725.8859622,
+     "status": "official"
+    },
+    {
+     "t": 1798790305.2914522,
+     "status": "confirmed"
+    }
+   ],
+   "search": "OpenAI Codex bug",
+   "leads": [
+    {
+     "source": "Techmeme",
+     "url": "https://x.com/thsottiaux/status/2138705110570336332",
+     "date": 1798744503.0,
+     "x": "thsottiaux"
+    },
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/Binkg_/status/2138660475797701116",
+     "date": 1798731366.477,
+     "x": "Binkg_"
+    },
+    {
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/",
+     "date": 1798768572.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "OpenAI staff on X",
+     "kind": "company",
+     "url": "https://x.com/thsottiaux/status/2138705110570336332",
+     "title": "OpenAI says a bug from June caused the Codex app to send local code changes to its servers even when analytics was off, and it has disabled the related feature",
+     "date": 1798744503.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/",
+     "title": "ChatGPT Desktop bug sent users’ code to OpenAI servers",
+     "date": 1798768572.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "OpenAI",
+     "kind": "company",
+     "url": "https://github.com/openai/codex/issues/71902",
+     "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
+     "date": 1798788070.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "e835d1e2eb",
+   "category": "statement",
+   "status": "confirmed",
+   "headline": "Anthropic apologizes for privacy incidents and outlines new measures",
+   "summary": "Anthropic issued an apology for two privacy incidents and said it will audit vendors and its own data‑collection practices. The company also announced additional privacy safeguards.",
+   "unknown": "",
+   "importance": 60,
+   "created": 1798790305.2914522,
+   "updated": 1798790305.2914522,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Anthropic Rahul Patil privacy",
+   "leads": [
+    {
+     "source": "Techmeme",
+     "url": "https://x.com/anthropicai/status/2138823724597948788",
+     "date": 1798776902.0,
+     "x": "AnthropicAI"
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Anthropic",
+     "kind": "company",
+     "url": "https://x.com/anthropicai/status/2138823724597948788",
+     "title": "Hi, I am Rahul Patil and I lead engineering here at Anthropic. I’ve been going deep with the team on all the questions around user privacy and our anti-fraud systems the past few days. It’s been a tough process, and we’ve found some mistakes. I feel those deeply as the head of…",
+     "date": 1798776902.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/",
+     "title": "Anthropic apologizes for secretly collecting Claude users' device data and says it's deleting it",
+     "date": 1798552927.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "19ef5d7a08",
+   "category": "government",
+   "status": "reported",
+   "headline": "Trump signs bill banning Chinese vehicles in U.S. for at least 15 years",
+   "summary": "The new law bars Chinese-made cars from entering the United States. The ban lasts at least 15 years.",
+   "unknown": "",
+   "importance": 80,
+   "created": 1798790305.2914522,
+   "updated": 1798790305.2914522,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "reported"
+    }
+   ],
+   "search": "Trump AI car ban",
+   "leads": [
+    {
+     "source": "Associated Press via Techmeme",
+     "url": "https://apnews.com/article/trump-chinese-car-ban-bill-c5a9fdb08871ad61013e6ed2a78d191d",
+     "date": 1798786504.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Associated Press",
+     "kind": "news",
+     "url": "https://apnews.com/article/trump-chinese-car-ban-bill-c5a9fdb08871ad61013e6ed2a78d191d",
+     "title": "Trump signs a bill banning imports, production, and sales of cars and automotive tech like AI tied to China, Russia, Iran, or North Korea, for at least 15 years",
+     "date": 1798786504.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "e3d8affdb7",
+   "category": "statement",
+   "status": "reported",
+   "headline": "DNI Jay Clayton says AI‑accord signatories hired firms to monitor safety",
+   "summary": "Semafor reports that the director of national intelligence said companies bound by the White House AI pact have engaged independent firms and set up internal assurance teams. The statement is presented as the officials’ own comment.",
+   "unknown": "",
+   "importance": 65,
+   "created": 1798790305.2914522,
+   "updated": 1798790305.2914522,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "reported"
+    }
+   ],
+   "search": "Jay Clayton AI accord",
+   "leads": [
+    {
+     "source": "Semafor via Techmeme",
+     "url": "https://www.semafor.com/article/12/31/2026/ai-labs-hire-outside-safety-auditors-under-white-house-accord",
+     "date": 1798767301.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Semafor",
+     "kind": "news",
+     "url": "https://www.semafor.com/article/12/31/2026/ai-labs-hire-outside-safety-auditors-under-white-house-accord",
+     "title": "DNI Jay Clayton says the signatories of the White House's AI accord have hired independent firms and designated internal assurance teams to monitor AI safety",
+     "date": 1798767301.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "dc0a52b654",
+   "category": "security",
+   "status": "reported",
+   "headline": "Foxit reports admin console breach, urges Entra users to revoke secrets",
+   "summary": "Foxit disclosed a coordinated cyber attack that compromised its Admin Console. The company advised Microsoft Entra users to revoke app secrets.",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798790305.2914522,
+   "updated": 1798790305.2914522,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "reported"
+    }
+   ],
+   "search": "Foxit admin console breach",
+   "leads": [
+    {
+     "source": "The Hacker News",
+     "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+     "date": 1798786949.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Hacker News",
+     "kind": "news",
+     "url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+     "title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+     "date": 1798786949.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "581c738f48",
+   "category": "record",
+   "status": "unverified",
+   "headline": "Telegram's TinyASR ~60M-parameter open-weight STT model beat Whisper Large v3 Turbo on VoxPopuli with 3.3% vs 3.9% WER",
+   "summary": "",
+   "unknown": "",
+   "importance": 55,
+   "created": 1798790305.2914522,
+   "updated": 1798790305.2914522,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "unverified"
+    }
+   ],
+   "search": "Telegram TinyASR Whisper benchmark",
+   "leads": [
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/ArtificialAnlys/status/2138500453684142512",
+     "date": 1798693214.232,
+     "x": "ArtificialAnlys"
+    }
+   ],
+   "evidence": []
+  },
+  {
+   "id": "61a57844c4",
+   "category": "government",
+   "status": "unverified",
+   "headline": "California signed SB 1000 removing the 1M monthly user threshold and exposing open-source modifiers and small developers to $5,000 per day penalties.",
+   "summary": "",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798790305.2914522,
+   "updated": 1798790305.2914522,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "unverified"
+    }
+   ],
+   "search": "California SB 1000",
+   "leads": [
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/kevinnbass/status/2138471098840744312",
+     "date": 1798686215.492,
+     "x": "kevinnbass"
+    }
+   ],
+   "evidence": []
+  },
+  {
+   "id": "9c5db465d5",
+   "category": "government",
+   "status": "confirmed",
+   "headline": "FCC approves Starcloud's launch of 88,000 orbital AI data center satellites",
+   "summary": "The Federal Communications Commission gave Starcloud approval to deploy 88,000 satellites for orbital data centers. The authorization covers a second set of low‑Earth‑orbit data center satellites.",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798790305.2914522,
+   "updated": 1798790305.2914522,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Starcloud FCC satellites",
+   "leads": [
+    {
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/",
+     "date": 1798772697.0
+    },
+    {
+     "source": "Engadget",
+     "url": "https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center/",
+     "date": 1798774773.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/",
+     "title": "FCC approves Starcloud’s plan to put 88,000 AI data center satellites into orbit",
+     "date": 1798772697.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Hill",
+     "kind": "news",
+     "url": "https://thehill.com/policy/technology/6310443-fcc-space-x-data-centers-plan-approval/",
+     "title": "FCC approves up to 88,000 satellites for second set of data centers in space",
+     "date": 1798745481.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Al Jazeera",
+     "kind": "news",
+     "url": "https://www.aljazeera.com/economy/2026/12/31/fcc-approves-second-us-data-centre-project-in-space?traffic_source=rss",
+     "title": "FCC approves second US data centre project in space",
+     "date": 1798743920.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Engadget",
+     "kind": "news",
+     "url": "https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center/",
+     "title": "FCC grants second approval for an orbital AI data center",
+     "date": 1798774773.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Courthouse News",
+     "kind": "news",
+     "url": "https://www.courthousenews.com/fcc-grants-second-authorization-for-space-data-centers/",
+     "title": "FCC grants second authorization for space data centers",
+     "date": 1798743063.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Bloomberg",
+     "kind": "news",
+     "url": "https://www.bloomberg.com/news/articles/2026-12-31/nvidia-backed-startup-wins-fcc-approval-for-orbital-data-centers",
+     "title": "The FCC authorizes Nvidia-backed Starcloud to deploy up to 88K satellites for orbital data centers, after approving up to 1M satellites for SpaceX in November",
+     "date": 1798747801.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "cfd1ac24da",
+   "category": "statement",
+   "status": "official",
+   "headline": "Elon Musk says Grok 5 will improve rapidly and offers clear path to #1",
+   "summary": "Musk posted on X that Grok 5 will continue to improve almost daily and that there is a clear path to becoming number one. The statement reflects his confidence in the model’s progress.",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798790305.2914522,
+   "updated": 1798790305.2914522,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "official"
+    }
+   ],
+   "search": "Elon Musk Grok 5",
+   "leads": [
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/elonmusk/status/2138741044728733747",
+     "date": 1798750575.607,
+     "x": "elonmusk"
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Elon Musk on X",
+     "kind": "person",
+     "url": "https://x.com/elonmusk/status/2138741044728733747",
+     "title": "Grok 5 will continue to improve rapidly almost every day. There is now a clear path to #1. https://t.co/oF2ju6TA8c",
+     "date": 1798750575.607,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "22f70cf7ff",
+   "category": "capability",
+   "status": "unverified",
+   "headline": "Qwen‑Audio‑4‑TTS covers 138 languages and ranked #1 in English on both Artificial Analysis Speech Arena leaderboards.",
+   "summary": "",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798790305.2914522,
+   "updated": 1798790305.2914522,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "unverified"
+    }
+   ],
+   "search": "Qwen-Audio-4-TTS ranking",
+   "leads": [
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/Alibaba_Qwen/status/2138474505819578682",
+     "date": 1798687027.779,
+     "x": "Alibaba_Qwen"
+    }
+   ],
+   "evidence": []
+  },
+  {
+   "id": "4138fd9f99",
+   "category": "capability",
+   "status": "unverified",
+   "headline": "Qwen‑Audio‑4‑Live (alpha) ranked #5 on the AA Speech‑to‑Speech Index and #1 on τ‑Voice 2.0 with a cost of $2.34 per hour of input audio.",
+   "summary": "",
+   "unknown": "",
+   "importance": 65,
+   "created": 1798790305.2914522,
+   "updated": 1798790305.2914522,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "unverified"
+    }
+   ],
+   "search": "Qwen Audio 4 Live ranking",
+   "leads": [
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/ArtificialAnlys/status/2138558499407749511",
+     "date": 1798707053.411,
+     "x": "ArtificialAnlys"
+    }
+   ],
+   "evidence": []
+  },
+  {
+   "id": "f7586d791f",
+   "category": "capability",
+   "status": "reported",
+   "headline": "Claude Opus 5.6 and Sonnet 5.6 are warmer, shorter but less informative and organized",
+   "summary": "Artificial Analysis reports the models are warmer and produce shorter answers. They also score lower on informativeness and organization on AA‑PersonalityBench.",
+   "unknown": "",
+   "importance": 60,
+   "created": 1798790305.2914522,
+   "updated": 1798790305.2914522,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "reported"
+    }
+   ],
+   "search": "Claude Opus 5.6 Sonnet 5.6 benchmark",
+   "leads": [
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/ArtificialAnlys/status/2138783687521235232",
+     "date": 1798760742.441,
+     "x": "ArtificialAnlys"
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Artificial Analysis",
+     "kind": "news",
+     "url": "https://x.com/ArtificialAnlys/status/2138783687521235232",
+     "title": "Claude Opus 5.6 and Sonnet 5.6 are warmer and write shorter responses than their predecessors, but are less informative and less organized AA-PersonalityBench measures how models write on a variety of dimensions, with each dimension scored as a percentile rank from 1 to 100……",
+     "date": 1798760742.441,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "e2a3bdc800",
+   "category": "government",
+   "status": "unverified",
+   "headline": "Former Deputy National Security Advisor Anne Neuberger warned that AI is accelerating code breaking and urged faster NIST standard updates.",
+   "summary": "",
+   "unknown": "",
+   "importance": 75,
+   "created": 1798790305.2914522,
+   "updated": 1798790305.2914522,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "unverified"
+    }
+   ],
+   "search": "Anne Neuberger AI cryptanalysis",
+   "leads": [
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/AnneNeuberger/status/2138429980354777119",
+     "date": 1798676412.081,
+     "x": "AnneNeuberger"
+    }
+   ],
+   "evidence": []
+  },
+  {
+   "id": "be2321f528",
+   "category": "government",
+   "status": "unverified",
+   "headline": "China released a draft AI law mandating safety teams, pre‑release testing, human control for critical AI labs and giving the government authority to destroy AI systems.",
+   "summary": "",
+   "unknown": "",
+   "importance": 85,
+   "created": 1798790305.2914522,
+   "updated": 1798790305.2914522,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "unverified"
+    }
+   ],
+   "search": "China draft AI law",
+   "leads": [
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/kuhhbin/status/2138656793756606738",
+     "date": 1798730488.61,
+     "x": "kuhhbin"
+    }
+   ],
+   "evidence": []
+  },
+  {
+   "id": "09d45c7638",
+   "category": "government",
+   "status": "reported",
+   "headline": "Incoming Senate Majority Leader Chuck Schumer urges AI guardrail legislation after Google breach",
+   "summary": "Schumer called on Congress to pass legislation strengthening AI guardrails after a Google data breach.",
+   "unknown": "",
+   "importance": 80,
+   "created": 1798764537.3745196,
+   "updated": 1798764537.3745196,
+   "history": [
+    {
+     "t": 1798764537.3745196,
+     "status": "reported"
+    }
+   ],
+   "search": "Schumer Google breach",
+   "leads": [
+    {
+     "source": "The Hill",
+     "url": "https://thehill.com/policy/technology/6308899-schumer-calls-ai-guardrails/",
+     "date": 1798669301.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Hill",
+     "kind": "news",
+     "url": "https://thehill.com/policy/technology/6308899-schumer-calls-ai-guardrails/",
+     "title": "Schumer calls for AI guardrails after Google data breach",
+     "date": 1798669301.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "21ade48e59",
+   "category": "statement",
+   "status": "confirmed",
+   "headline": "Anthropic CEO Dario Amodei says security is top priority",
+   "summary": "Amodei posted on X that Anthropic is making security its top priority. The statement was reported by SiliconANGLE.",
+   "unknown": "",
+   "importance": 60,
+   "created": 1798706491.276163,
+   "updated": 1798764013.4918313,
+   "history": [
+    {
+     "t": 1798706491.276163,
+     "status": "official"
+    },
+    {
+     "t": 1798764013.4918313,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Anthropic security priority",
+   "leads": [
+    {
+     "source": "Techmeme",
+     "url": "https://x.com/darioamodei/status/2138418069097906601",
+     "date": 1798684501.0,
+     "x": "DarioAmodei"
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Dario Amodei on X",
+     "kind": "person",
+     "url": "https://x.com/darioamodei/status/2138418069097906601",
+     "title": "Anthropic is making security its top priority in the new year—we’ve been reallocating some of our best capabilities staff to security over the last few months (as I wrote in We Must Pace the Frontier, Part 2) and have made a lot of progress already. We plan to increase this… https://t.co/dMSMBlkiAe",
+     "date": 1798684501.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/31/anthropic-pledges-to-make-cybersecurity-top-priority-in-2027-following-ai-lab-breaches/",
+     "title": "Anthropic pledges to make cybersecurity ‘top priority’ in 2027 following AI lab breaches",
+     "date": 1798751359.0,
+     "stance": "supports",
+     "derivative": false
     }
    ]
   },
   {
    "id": "8c11b6793a",
    "category": "capability",
-   "status": "official",
-   "headline": "xAI co-founder Igor Babuschkin's River AI releases River-1-Base, an open-weight model with 2.66T total and 52.8B active parameters and a 1M-token context window",
-   "summary": "",
-   "unknown": "",
-   "importance": 70,
+   "status": "confirmed",
+   "headline": "River AI releases River-1-Base model with 2.66 trillion parameters",
+   "summary": "SiliconANGLE reports River AI open‑sourced River‑1‑Base, a model with 2.66 trillion total parameters.",
+   "unknown": "Details on active parameters and 1M‑token context window are not confirmed.",
+   "importance": 80,
    "created": 1798745767.8444068,
-   "updated": 1798745767.8444068,
+   "updated": 1798764013.4918313,
    "history": [
     {
      "t": 1798745767.8444068,
      "status": "official"
+    },
+    {
+     "t": 1798764013.4918313,
+     "status": "confirmed"
     }
    ],
    "search": "River-1-Base",
@@ -376,6 +1085,17 @@
      "source": "River (own site) via Techmeme",
      "url": "https://river.ai/river-1-base",
      "date": 1798743274.0
+    },
+    {
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/31/river-ai-releases-cutting-edge-river-1-base-model-developed-in-60-days/",
+     "date": 1798763114.0
+    },
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/river_ai_inc/status/2138699333369495631",
+     "date": 1798740630.844,
+     "x": "river_ai_inc"
     }
    ],
    "evidence": [
@@ -385,6 +1105,345 @@
      "url": "https://river.ai/river-1-base",
      "title": "xAI co-founder Igor Babuschkin's River AI releases River-1-Base, an open-weight model with 2.66T total and 52.8B active parameters and a 1M-token context window",
      "date": 1798743274.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/31/river-ai-releases-cutting-edge-river-1-base-model-developed-in-60-days/",
+     "title": "River AI releases cutting-edge River-1-Base model developed in 60 days",
+     "date": 1798763114.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "69b3da20ab",
+   "category": "government",
+   "status": "confirmed",
+   "headline": "Virginia becomes fifth state to declare emergency over AI‑driven cyberattacks",
+   "summary": "Virginia Governor Abigail Spanberger declared a state of emergency in response to AI‑driven cyberattacks, making it the fifth state to do so. BleepingComputer and The Hill report the declaration.",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798764013.4918313,
+   "updated": 1798764013.4918313,
+   "history": [
+    {
+     "t": 1798764013.4918313,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Virginia emergency AI",
+   "leads": [
+    {
+     "source": "The Hill",
+     "url": "https://thehill.com/policy/technology/6310606-ai-states-of-emergency-cyberattacks-virginia-wyoming-kansas/",
+     "date": 1798750149.0
+    },
+    {
+     "source": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+     "date": 1798750614.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "BleepingComputer",
+     "kind": "news",
+     "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+     "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+     "date": 1798750614.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Hill",
+     "kind": "news",
+     "url": "https://thehill.com/policy/technology/6310606-ai-states-of-emergency-cyberattacks-virginia-wyoming-kansas/",
+     "title": "These 5 states have declared emergencies over AI-driven cyberattacks",
+     "date": 1798750149.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "eda9fd8158",
+   "category": "capability",
+   "status": "confirmed",
+   "headline": "SpaceXSI launches Grok 5 beta for coding and engineering",
+   "summary": "SpaceXSI announced the beta release of Grok 5, a large language model aimed at coding, engineering and knowledge work. SiliconANGLE and the company’s own site report the launch.",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798764013.4918313,
+   "updated": 1798764013.4918313,
+   "history": [
+    {
+     "t": 1798764013.4918313,
+     "status": "confirmed"
+    }
+   ],
+   "search": "SpaceXSI Grok 5",
+   "leads": [
+    {
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests/",
+     "date": 1798756514.0
+    },
+    {
+     "source": "Hacker News",
+     "url": "https://x.com/elonmusk/status/2138751939575746665",
+     "date": 1798760401.0,
+     "x": "elonmusk"
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests/",
+     "title": "SpaceXSI opens Grok 5 beta, claiming top results on SpaceX and Tesla engineering tests",
+     "date": 1798756514.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Spacexsi (own site)",
+     "kind": "company",
+     "url": "https://spacexsi.com/news/grok-5",
+     "title": "SpaceXSI launches Grok 5 beta for coding, engineering, and knowledge work, claiming it beats all public models on some Tesla and SpaceX engineering benchmarks",
+     "date": 1798750963.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "0cbb41c443",
+   "category": "security",
+   "status": "unverified",
+   "headline": "Hugging Face defended against an agent-driven cyberattack involving about 17,000 actions over several days using open-source models.",
+   "summary": "",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798672494.9210153,
+   "updated": 1798749183.134943,
+   "history": [
+    {
+     "t": 1798749183.134943,
+     "status": "unverified"
+    }
+   ],
+   "search": "Hugging Face cyberattack",
+   "leads": [
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/theallinpod/status/2137986105144152251",
+     "date": 1798570583.984,
+     "x": "theallinpod"
+    }
+   ],
+   "evidence": []
+  },
+  {
+   "id": "0ebed08483",
+   "category": "capability",
+   "status": "unverified",
+   "headline": "Moonshot AI released the Kimi K3.2 Flash model on day zero via Model APIs, scoring 1224 on the Agent Arena benchmark.",
+   "summary": "",
+   "unknown": "",
+   "importance": 65,
+   "created": 1798678636.3190587,
+   "updated": 1798749183.134943,
+   "history": [
+    {
+     "t": 1798749183.134943,
+     "status": "unverified"
+    }
+   ],
+   "search": "Moonshot Kimi K3.2 Flash",
+   "leads": [
+    {
+     "source": "Latent Space AI Twitter recap",
+     "url": "https://x.com/modal/status/2138075617505726903",
+     "date": 1798591925.394,
+     "x": "modal"
+    }
+   ],
+   "evidence": []
+  },
+  {
+   "id": "f1fcdad8df",
+   "category": "statement",
+   "status": "unverified",
+   "headline": "Sony updates PlayStation privacy policy with AI rules users can't opt out of.",
+   "summary": "",
+   "unknown": "",
+   "importance": 60,
+   "created": 1798679423.4837947,
+   "updated": 1798749183.134943,
+   "history": [
+    {
+     "t": 1798749183.134943,
+     "status": "unverified"
+    }
+   ],
+   "search": "Sony PlayStation privacy policy AI",
+   "leads": [
+    {
+     "source": "Hacker News",
+     "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+     "date": 1798544266.0
+    }
+   ],
+   "evidence": []
+  },
+  {
+   "id": "9fe0b36239",
+   "category": "security",
+   "status": "unverified",
+   "headline": "Anthropic replaced the spyware Umber Finch with another: Glistening Summit",
+   "summary": "",
+   "unknown": "",
+   "importance": 60,
+   "created": 1798706491.276163,
+   "updated": 1798749183.134943,
+   "history": [
+    {
+     "t": 1798749183.134943,
+     "status": "unverified"
+    }
+   ],
+   "search": "Anthropic Umber Finch Glistening Summit",
+   "leads": [
+    {
+     "source": "Hacker News",
+     "url": "https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/",
+     "date": 1798679672.0
+    }
+   ],
+   "evidence": []
+  },
+  {
+   "id": "aa9f7b6edb",
+   "category": "statement",
+   "status": "confirmed",
+   "headline": "Meta AI chief Alexandr Wang apologizes for remarks on AI replacing humans",
+   "summary": "The New York Times notes Wang apologized to colleagues for his comments predicting AI would supplant human labor. He expressed regret for the remarks on Tuesday.",
+   "unknown": "",
+   "importance": 65,
+   "created": 1798678636.3190587,
+   "updated": 1798748535.322294,
+   "history": [
+    {
+     "t": 1798678636.3190587,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Meta AI chief apologizes",
+   "leads": [
+    {
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/technology/2026/dec/30/meta-chief-apologizes-ai-comments",
+     "date": 1798660408.0
+    },
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/meta-ai-chief-alexandr-wang-says-his-remarks-about-humans-being-so-stupid-that-ai-will-replace-them-were-a-thought-experiment/",
+     "date": 1798623694.0
+    },
+    {
+     "source": "New York Times",
+     "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+     "date": 1798583069.0
+    },
+    {
+     "source": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/29/metas-ai-chief-alexandr-wang-said-humans-are-retards-and-predicted-theyll-soon-become-obsolete/",
+     "date": 1798596806.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Guardian",
+     "kind": "news",
+     "url": "https://www.theguardian.com/technology/2026/dec/30/meta-chief-apologizes-ai-comments",
+     "title": "Meta AI chief apologizes for saying AI is superior to ‘stupid’ humans, using slur",
+     "date": 1798660408.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "BBC",
+     "kind": "news",
+     "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo",
+     "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+     "date": 1798644739.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Verge",
+     "kind": "news",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+     "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+     "date": 1798584281.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/29/metas-ai-chief-alexandr-wang-said-humans-are-retards-and-predicted-theyll-soon-become-obsolete/",
+     "title": "Meta’s AI chief Alexandr Wang said humans are ‘retards’ and predicted they’ll soon become ‘obsolete’",
+     "date": 1798596806.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Engadget",
+     "kind": "news",
+     "url": "https://www.engadget.com/2359570/meta-ai-chief-says-humans-are-so-stupid-in-leaked-comments/",
+     "title": "Meta AI chief says 'humans are so stupid' in leaked comments",
+     "date": 1798584598.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "New York Times",
+     "kind": "news",
+     "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
+     "title": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
+     "date": 1798583069.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/meta-ai-chief-alexandr-wang-says-his-remarks-about-humans-being-so-stupid-that-ai-will-replace-them-were-a-thought-experiment/",
+     "title": "Meta AI chief Alexandr Wang says his remarks about humans being \"so stupid\" that AI will replace them were a thought experiment",
+     "date": 1798623694.0,
+     "stance": "supports",
+     "derivative": true
+    },
+    {
+     "publisher": "The Information",
+     "kind": "news",
+     "url": "https://www.theinformation.com/briefings/exclusive-meta-ai-chief-apologizes-employees-leaked-remarks",
+     "title": "Sources: Alexandr Wang apologized to Meta staff, saying he doesn't believe humans are “stupid or replaceable” and he will be “more thoughtful” in the future",
+     "date": 1798746301.0,
+     "stance": "supports",
+     "derivative": true
+    },
+    {
+     "publisher": "New York Times",
+     "kind": "news",
+     "url": "https://www.nytimes.com/2026/12/31/science/meta-ai-chief-apologizes.html",
+     "title": "Meta A.I. Chief Apologizes to Colleagues for Comments About A.I. and Human Workers",
+     "date": 1798767545.0,
      "stance": "supports",
      "derivative": false
     }
@@ -449,8 +1508,8 @@
    "id": "22404bdc97",
    "category": "security",
    "status": "confirmed",
-   "headline": "AI agents uncover 26‑year‑old glibc flaw giving users root access",
-   "summary": "The Next Web reports AI agents discovered a decades‑old glibc vulnerability that lets any user gain full system control without a password. BleepingComputer notes the flaw affects default installations of major Linux distributions.",
+   "headline": "AI agents find 26‑year‑old Linux glibc flaw giving users full control",
+   "summary": "Researchers reported a 26‑year‑old bug in the GNU C Library that lets any local user obtain root privileges on most Linux distributions. The flaw can be triggered through standard set‑uid programs such as su.",
    "unknown": "",
    "importance": 70,
    "created": 1798738128.4419665,
@@ -490,6 +1549,15 @@
      "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
      "title": "26-year-old Linux glibc flaw gives hackers root on most distros",
      "date": 1798635112.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "SiliconANGLE",
+     "kind": "news",
+     "url": "https://siliconangle.com/2026/12/29/26-year-old-gnu-c-library-bug-can-give-local-users-root-on-most-major-linux-distributions/",
+     "title": "26-year-old GNU C Library bug can give local users root on most major Linux distributions",
+     "date": 1798583287.0,
      "stance": "supports",
      "derivative": false
     }
@@ -651,6 +1719,11 @@
      "url": "https://x.com/getsuperintel/status/2138355753950020082",
      "date": 1798658715.127,
      "x": "getsuperintel"
+    },
+    {
+     "source": "The Hill",
+     "url": "https://thehill.com/policy/technology/6307914-google-gemini-ai-code-stolen/",
+     "date": 1798646243.0
     }
    ],
    "evidence": [
@@ -761,6 +1834,33 @@
      "date": 1798571820.0,
      "stance": "supports",
      "derivative": false
+    },
+    {
+     "publisher": "The Hill",
+     "kind": "news",
+     "url": "https://thehill.com/policy/technology/6307914-google-gemini-ai-code-stolen/",
+     "title": "Google: Gemini 4 AI code stolen in Christmas intrusion",
+     "date": 1798646243.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Financial Times",
+     "kind": "news",
+     "url": "https://www.ft.com/content/85a8f4da-e83f-4b60-8903-e438df930d54",
+     "title": "Google is working with the FBI on the theft of Gemini 4 Carbon and Hydrogen code; a source says the models would be “hard” to recreate from the stolen copies",
+     "date": 1798583100.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Hacker News",
+     "kind": "news",
+     "url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+     "title": "Anthropic Also Faced Cyberattack Similar to One That Led to Google’s Gemini 4 Code Theft",
+     "date": 1798707091.0,
+     "stance": "supports",
+     "derivative": true
     }
    ]
   },
@@ -804,9 +1904,9 @@
    "id": "9467b2c099",
    "category": "statement",
    "status": "confirmed",
-   "headline": "NSA identifies AI‑vulnerable algorithms and urges faster PQC shift",
-   "summary": "Reuters reports the NSA publicly named cryptographic algorithms it deems vulnerable to AI‑assisted discoveries and called for an accelerated transition to post‑quantum standards. The warning includes algorithms such as P‑256 and Ed25519.",
-   "unknown": "Specific timelines for the transition remain unclear.",
+   "headline": "NSA warns vulnerable cryptographic algorithms, urges shift to post‑quantum standards",
+   "summary": "Reuters reports the NSA named several encryption algorithms as vulnerable to AI‑assisted discoveries and urged a faster move to post‑quantum cryptography. The agency highlighted risks to ECC, DSA and Diffie‑Hellman.",
+   "unknown": "",
    "importance": 80,
    "created": 1798672494.9210153,
    "updated": 1798706635.5998225,
@@ -853,6 +1953,11 @@
      "source": "Engadget",
      "url": "https://www.engadget.com/2360813/us-lists-cybersecurity-standards-ai-risk/",
      "date": 1798713778.0
+    },
+    {
+     "source": "The Hill",
+     "url": "https://thehill.com/policy/technology/6309727-nsa-warns-ai-encryption-risks/",
+     "date": 1798729202.0
     }
    ],
    "evidence": [
@@ -936,6 +2041,24 @@
      "date": 1798713778.0,
      "stance": "supports",
      "derivative": false
+    },
+    {
+     "publisher": "Nextgov",
+     "kind": "news",
+     "url": "https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/",
+     "title": "US officials detail cryptography most at risk from recent AI labs’ discoveries",
+     "date": 1798668000.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Hill",
+     "kind": "news",
+     "url": "https://thehill.com/policy/technology/6309727-nsa-warns-ai-encryption-risks/",
+     "title": "NSA identifies vulnerable cryptographic algorithms",
+     "date": 1798729202.0,
+     "stance": "supports",
+     "derivative": false
     }
    ]
   },
@@ -994,43 +2117,6 @@
      "date": 1798652115.0,
      "stance": "supports",
      "derivative": true
-    }
-   ]
-  },
-  {
-   "id": "21ade48e59",
-   "category": "statement",
-   "status": "official",
-   "headline": "Dario Amodei says Anthropic prioritises security",
-   "summary": "Anthropic CEO Dario Amodei stated the company is making security its top priority.",
-   "unknown": "",
-   "importance": 60,
-   "created": 1798706491.276163,
-   "updated": 1798706491.276163,
-   "history": [
-    {
-     "t": 1798706491.276163,
-     "status": "official"
-    }
-   ],
-   "search": "Anthropic security priority",
-   "leads": [
-    {
-     "source": "Techmeme",
-     "url": "https://x.com/darioamodei/status/2138418069097906601",
-     "date": 1798684501.0,
-     "x": "DarioAmodei"
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "Dario Amodei on X",
-     "kind": "person",
-     "url": "https://x.com/darioamodei/status/2138418069097906601",
-     "title": "Anthropic is making security its top priority in the new year—we’ve been reallocating some of our best capabilities staff to security over the last few months (as I wrote in We Must Pace the Frontier, Part 2) and have made a lot of progress already. We plan to increase this… https://t.co/dMSMBlkiAe",
-     "date": 1798684501.0,
-     "stance": "supports",
-     "derivative": false
     }
    ]
   },
@@ -1230,7 +2316,7 @@
    "id": "334462ee3c",
    "category": "statement",
    "status": "confirmed",
-   "headline": "Congress calls top AI CEOs to testify",
+   "headline": "Congress summons top AI CEOs to testify on regulation",
    "summary": "Congress invites AI leaders such as Musk, Altman, Amodei, and Zuckerberg to testify on AI regulation.",
    "unknown": "",
    "importance": 80,
@@ -1253,6 +2339,11 @@
      "source": "Engadget",
      "url": "https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/",
      "date": 1798568639.0
+    },
+    {
+     "source": "Politico",
+     "url": "https://www.politico.com/news/2026/12/29/house-democrats-ai-ceos-hearing-01229229",
+     "date": 1798563611.0
     }
    ],
    "evidence": [
@@ -1298,6 +2389,15 @@
      "url": "https://www.nytimes.com/2026/12/29/technology/musk-altman-zuckerberg-congress-ai-safety.html",
      "title": "Musk, Altman, Zuckerberg and Others to Testify in Congress on A.I. Safety",
      "date": 1798579886.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Politico",
+     "kind": "news",
+     "url": "https://www.politico.com/news/2026/12/29/house-democrats-ai-ceos-hearing-01229229",
+     "title": "House Dems summon AI CEOs for hearing",
+     "date": 1798563611.0,
      "stance": "supports",
      "derivative": false
     }
@@ -1473,6 +2573,11 @@
      "source": "The Hacker News",
      "url": "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html",
      "date": 1798560705.0
+    },
+    {
+     "source": "Techmeme",
+     "url": "https://cyberinsider.com/anthropic-removes-claude-desktop-device-fingerprinting/",
+     "date": 1798561500.0
     }
    ],
    "evidence": [
@@ -1569,111 +2674,6 @@
    ]
   },
   {
-   "id": "aa9f7b6edb",
-   "category": "statement",
-   "status": "confirmed",
-   "headline": "Meta AI chief Alexandr Wang apologises for remarks about humans",
-   "summary": "Wang said he regretted describing humans as ‘stupid’ and warned AI could replace them. The Guardian and BBC reported his apology on Tuesday.",
-   "unknown": "",
-   "importance": 65,
-   "created": 1798678636.3190587,
-   "updated": 1798678636.3190587,
-   "history": [
-    {
-     "t": 1798678636.3190587,
-     "status": "confirmed"
-    }
-   ],
-   "search": "Meta AI chief apologizes",
-   "leads": [
-    {
-     "source": "The Guardian",
-     "url": "https://www.theguardian.com/technology/2026/dec/30/meta-chief-apologizes-ai-comments",
-     "date": 1798660408.0
-    },
-    {
-     "source": "The Decoder",
-     "url": "https://the-decoder.com/meta-ai-chief-alexandr-wang-says-his-remarks-about-humans-being-so-stupid-that-ai-will-replace-them-were-a-thought-experiment/",
-     "date": 1798623694.0
-    },
-    {
-     "source": "New York Times",
-     "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
-     "date": 1798583069.0
-    },
-    {
-     "source": "SiliconANGLE",
-     "url": "https://siliconangle.com/2026/12/29/metas-ai-chief-alexandr-wang-said-humans-are-retards-and-predicted-theyll-soon-become-obsolete/",
-     "date": 1798596806.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "The Guardian",
-     "kind": "news",
-     "url": "https://www.theguardian.com/technology/2026/dec/30/meta-chief-apologizes-ai-comments",
-     "title": "Meta AI chief apologizes for saying AI is superior to ‘stupid’ humans, using slur",
-     "date": 1798660408.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "BBC",
-     "kind": "news",
-     "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo",
-     "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
-     "date": 1798644739.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "The Verge",
-     "kind": "news",
-     "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
-     "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
-     "date": 1798584281.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "SiliconANGLE",
-     "kind": "news",
-     "url": "https://siliconangle.com/2026/12/29/metas-ai-chief-alexandr-wang-said-humans-are-retards-and-predicted-theyll-soon-become-obsolete/",
-     "title": "Meta’s AI chief Alexandr Wang said humans are ‘retards’ and predicted they’ll soon become ‘obsolete’",
-     "date": 1798596806.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "Engadget",
-     "kind": "news",
-     "url": "https://www.engadget.com/2359570/meta-ai-chief-says-humans-are-so-stupid-in-leaked-comments/",
-     "title": "Meta AI chief says 'humans are so stupid' in leaked comments",
-     "date": 1798584598.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "New York Times",
-     "kind": "news",
-     "url": "https://www.nytimes.com/2026/12/29/science/alexandr-wang-meta-leaked-audio.html",
-     "title": "At Private Retreat, Meta A.I. Chief Called Humans ‘Retards’ Whom A.I. Will Supplant",
-     "date": 1798583069.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "The Decoder",
-     "kind": "news",
-     "url": "https://the-decoder.com/meta-ai-chief-alexandr-wang-says-his-remarks-about-humans-being-so-stupid-that-ai-will-replace-them-were-a-thought-experiment/",
-     "title": "Meta AI chief Alexandr Wang says his remarks about humans being \"so stupid\" that AI will replace them were a thought experiment",
-     "date": 1798623694.0,
-     "stance": "supports",
-     "derivative": true
-    }
-   ]
-  },
-  {
    "id": "0ddf9af83d",
    "category": "capability",
    "status": "reported",
@@ -1713,8 +2713,8 @@
    "id": "1ee00bde59",
    "category": "statement",
    "status": "reported",
-   "headline": "Elon Musk says he disputed report on SpaceX using Claude",
-   "summary": "Musk publicly denied the claim that SpaceX used Anthropic’s Claude to train its Grok chatbot. The denial was reported by The Next Web.",
+   "headline": "Elon Musk disputes report on SpaceX’s use of Claude",
+   "summary": "The Hill reports Musk slammed a report claiming SpaceX used Anthropic’s Claude to train Grok and said the dispute was resolved.",
    "unknown": "",
    "importance": 70,
    "created": 1798678636.3190587,
@@ -1731,6 +2731,11 @@
      "source": "The Next Web",
      "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation",
      "date": 1798649257.0
+    },
+    {
+     "source": "The Hill",
+     "url": "https://thehill.com/business/6309133-musk-says-spacex-anthropic-dispute-resolved-after-cut-off/",
+     "date": 1798675556.0
     }
    ],
    "evidence": [
@@ -1742,6 +2747,15 @@
      "date": 1798649257.0,
      "stance": "supports",
      "derivative": false
+    },
+    {
+     "publisher": "The Hill",
+     "kind": "news",
+     "url": "https://thehill.com/business/6309133-musk-says-spacex-anthropic-dispute-resolved-after-cut-off/",
+     "title": "Musk says SpaceX-Anthropic dispute resolved after cutoff",
+     "date": 1798675556.0,
+     "stance": "supports",
+     "derivative": true
     }
    ]
   },
