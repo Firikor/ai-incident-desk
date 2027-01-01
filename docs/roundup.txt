@@ -6,9 +6,9 @@ Sky News reports a hacker stole code from two of Google’s Gemini AI models and
 _Confirmed: The Verge, Sky News, The Hacker News_
 https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi
 
-• *OpenAI says bug sent local code changes to servers even with analytics off*
-SiliconANGLE reports a bug in ChatGPT Desktop transmitted users' code to OpenAI servers despite analytics being disabled. OpenAI confirmed the issue and has disabled the feature.
-_Confirmed: SiliconANGLE, OpenAI staff on X_
+• *OpenAI confirms bug sent local code to servers despite analytics being disabled*
+The Decoder reports the ChatGPT/Codex desktop app uploaded code changes even when users turned off analytics. OpenAI’s own post says the bug has been fixed and the related feature disabled.
+_Confirmed: SiliconANGLE, OpenAI staff on X, OpenAI_
 https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/
 
 • *NSA warns vulnerable cryptographic algorithms, urges shift to post‑quantum standards*
@@ -16,10 +16,10 @@ Reuters reports the NSA named several encryption algorithms as vulnerable to AI�
 _Confirmed: Reuters, The Next Web, BleepingComputer_
 https://www.reuters.com/business/finance/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-2026-12-30/
 
-• *Anthropic confirms it thwarted cyberattacks while Google suffered Gemini code theft*
-BleepingComputer reports Anthropic was targeted in unsuccessful cyberattacks around the same period Google’s Gemini models were breached. The company said the attempts were blocked and no code was taken.
-_Confirmed: BleepingComputer, The Decoder_
-https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/
+• *Anthropic's Claude sent private chat titles to Sift tracker in plaintext*
+The Decoder reports that Claude leaked page URLs and chat titles to the Sift fraud‑detection vendor. Tom's Hardware notes the titles were transmitted in plaintext via a cloaked Anthropic subdomain.
+_Confirmed: Tom's Hardware, The Decoder_
+https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers
 
 • *AI agents find 26‑year‑old Linux glibc flaw giving users full control*
 Researchers reported a 26‑year‑old bug in the GNU C Library that lets any local user obtain root privileges on most Linux distributions. The flaw can be triggered through standard set‑uid programs such as su.
@@ -57,11 +57,6 @@ Congress invites AI leaders such as Musk, Altman, Amodei, and Zuckerberg to test
 _Confirmed: SiliconANGLE, Engadget, The Guardian_
 https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/
 
-• *Trump signs bill banning Chinese vehicles in U.S. for at least 15 years*
-The new law bars Chinese-made cars from entering the United States. The ban lasts at least 15 years.
-_One source so far: Associated Press_
-https://apnews.com/article/trump-chinese-car-ban-bill-c5a9fdb08871ad61013e6ed2a78d191d
-
 • *Incoming Senate Majority Leader Chuck Schumer urges AI guardrail legislation after Google breach*
 Schumer called on Congress to pass legislation strengthening AI guardrails after a Google data breach.
 _One source so far: The Hill_
@@ -76,6 +71,11 @@ https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-a
 The Federal Communications Commission gave Starcloud approval to deploy 88,000 satellites for orbital data centers. The authorization covers a second set of low‑Earth‑orbit data center satellites.
 _Confirmed: SiliconANGLE, The Hill, Al Jazeera_
 https://siliconangle.com/2026/12/31/the-fcc-just-approved-starclouds-plan-to-put-88000-ai-data-center-satellites-into-orbit/
+
+• *Virginia becomes fifth state to declare emergency over AI‑driven cyberattacks*
+Virginia Governor Abigail Spanberger declared a state of emergency in response to AI‑driven cyberattacks, making it the fifth state to do so. BleepingComputer and The Hill report the declaration.
+_Confirmed: BleepingComputer, The Hill_
+https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/
 
 *NOT VERIFIED*
 • *China released a draft AI law mandating safety teams, pre‑release testing, human control for critical AI labs and giving the government authority to destroy AI systems*
