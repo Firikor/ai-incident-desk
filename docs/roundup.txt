@@ -57,6 +57,11 @@ Congress invites AI leaders such as Musk, Altman, Amodei, and Zuckerberg to test
 _Confirmed: SiliconANGLE, Engadget, The Guardian_
 https://siliconangle.com/2026/12/29/congress-calls-on-top-tech-ceos-to-testify-on-ai-regulation/
 
+• *Incoming Senate Majority Leader Chuck Schumer urges AI guardrail legislation after Google breach*
+Schumer called on Congress to pass legislation strengthening AI guardrails after a Google data breach.
+_One source so far: The Hill_
+https://thehill.com/policy/technology/6308899-schumer-calls-ai-guardrails/
+
 • *FCA urges consumers to stay in control, as 1 in 8 comfortable letting AI agents invest on their behalf*
 FCA research found 12% of UK adults would let a personal AI agent invest without approving each trade. The regulator urges consumers to stay in control.
 _Straight from the source: UK FCA_
@@ -72,11 +77,6 @@ Wyoming announced a state of emergency after a series of cyberattacks in Decembe
 _Confirmed: SecurityWeek, BleepingComputer_
 https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/
 
-• *South Korea issues guidelines letting officials hang up on AI agents*
-South Korean authorities released emergency guidelines that give government employees the discretion to end calls from AI agents. The policy follows rapid growth in the use of such applications.
-_One source so far: The Decoder_
-https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/
-
 *NOT VERIFIED*
 • *Hugging Face defended against an agent-driven cyberattack involving about 17,000 actions over several days using open-source models*
 _Automation failed to find a good source: seen on X (@theallinpod)_
@@ -86,8 +86,8 @@ https://x.com/theallinpod/status/2137986105144152251
 _Automation failed to find a good source: seen on X (@modal)_
 https://x.com/modal/status/2138075617505726903
 
-• *Sony updates PlayStation privacy policy with AI rules users can't opt out of*
+• *Anthropic replaced the spyware Umber Finch with another: Glistening Summit*
 _Automation failed to find a good source: seen on Hacker News_
-https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html
+https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/
 
 Put together automatically. Open the links before relying on a story.
