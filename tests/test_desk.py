@@ -2,6 +2,7 @@
 import json
 from datetime import datetime
 import os
+import re
 import sqlite3
 import sys
 import tempfile
@@ -435,6 +436,12 @@ class DeskTest(unittest.TestCase):
             roundup.put_plainly(d, [i])
         self.assertEqual((i["title"], i["plain"]), ("Acme hacked", "Volt hacked Acme."))
 
+    def test_gemini_models_are_chosen_from_the_free_ones(self):
+        d = pipeline.Desk(CFG, {}, {"GEMINI_API_KEY": "k"}, now=NOW, log=quiet)
+        offered = ["gemini-4-carbon", "gemini-4-neon", "gemini-4-hydrogen", "gemini-helium", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-3.1-pro-preview"]
+        with mock.patch.object(net, "get_json", return_value={"data": [{"id": "models/" + m} for m in offered]}):
+            self.assertEqual([m for _, m in d.llm._lanes()], ["gemini-4-hydrogen", "gemini-helium", "gemini-3.8-flash", "gemini-3.5-flash-lite"])
+
     def test_plain_words_may_not_add_anything(self):
         d = pipeline.Desk(CFG, {}, {"GROQ_API_KEY": "k"}, now=NOW, log=quiet)
         r = [{"id": x, "headline": "Acme robots exploit flaw CVE-7", "summary": "Volt says Acme robots exploit a flaw.", "claim": "", "evidence": [GuardTest.ev(None, "BBC", "Volt says Acme robots exploit flaw CVE-7")], "status": "confirmed"} for x in "abcd"]
@@ -487,6 +494,32 @@ class DeskTest(unittest.TestCase):
         r = [{"id": x, "headline": h, "claim": h, "summary": "", "category": "security", "importance": 70} for x, h in (("a", "Acme robots hit by Volt"), ("b", "Volt attack on Acme robots"), ("c", "Zed share sale"), ("d", "Senator Jane Roe urges law after Volt attack on Acme robots"))]
         with mock.patch.object(d.llm, "ask", return_value={"reports": [{"id": "a", "part": "government"}, {"id": "b", "part": "nonsense", "same_as": "a"}, {"id": "c", "part": "none", "same_as": "a"}, {"id": "d", "part": "government", "same_as": "a"}, {"id": "zz"}, 5]}):
             self.assertEqual(roundup.sort_reports(d, r), ({"a": "government", "b": "safety", "c": "none", "d": "government"}, {"b": "a"}))
+
+    def test_most_concerning_story_leads_each_part(self):
+        d = pipeline.Desk(CFG, {}, {"GROQ_API_KEY": "k"}, now=NOW, log=quiet)
+        words = {"a": "security", "b": "security", "c": "security", "x": "record", "y": "record"}
+        d.state["incidents"] = {w: {"id": w, "claim": w, "headline": f"{w * 5} chatbot news {w * 6}", "summary": "An AI story.", "importance": 80 - n, "created": NOW - 3600, "updated": NOW, "status": "reported",
+                                    "category": c, "leads": [], "evidence": [dict(GuardTest.ev(None, "BBC", w), url="https://bbc.co.uk/" + w)], "history": []} for n, (w, c) in enumerate(words.items())}
+
+        def order(answer):
+            def ask(system, *_, **__):
+                if system != roundup.WORRY:
+                    return {}
+                if isinstance(answer, Exception):
+                    raise answer
+                return answer
+            with mock.patch.object(d.llm, "ask", side_effect=ask):
+                _, text, page = roundup.build(d, keep=False)
+            found = [sorted((w for w in words if f"{w * 5} chatbot" in t), key=lambda w: t.index(f"{w * 5} chatbot")) for t in (text, page)]
+            self.assertEqual(found[0], found[1], "both versions have the same order")
+            self.assertEqual(re.findall(r"(?m)^(\d)\. \*", text), list("12345"), "numbered from top to bottom")
+            return "".join(found[0])
+        scored = lambda **k: {"reports": [{"id": i, "concern": n} for i, n in k.items()]}
+        self.assertEqual(order(scored(a=40, b=40, c=90, x=10, y=75)), "cabyx", "equal scores keep their order")
+        self.assertEqual(order(scored(a=1, b=2, x=1, y=2)), "abcyx", "a part without every score is left alone")
+        self.assertEqual(order(scored(a="1", b=True, c=None, x=1, y=2.5)), "abcyx")
+        for bad in ({}, {"reports": 5}, {"reports": [5, {}]}, llm.OutOfQuota("none left")):
+            self.assertEqual(order(bad), "abcxy")
 
     def test_correction_is_sent_once(self):
         with tempfile.TemporaryDirectory() as t:
@@ -660,6 +693,12 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(keep_qualifiers("Senate Majority Leader Jane Roe called for laws. Jane Roe spoke.", src), "Incoming Senate Majority Leader Jane Roe called for laws. Jane Roe spoke.")
         for fine in ("The incoming Senate Majority Leader called for laws.", "Jane Roe called for laws."):
             self.assertEqual(keep_qualifiers(fine, src), fine)
+
+    def test_abbreviations_vouch_only_for_their_full_name(self):
+        src = "UK PM Jane Roe warns AI may outpace control, citing an AISI finding that RSI has accelerated, as NIST and DOD agree"
+        self.assertEqual(foreign_names("UK PM Rex Stone warns AI could outpace human control", src), ["Rex Stone"])
+        for fine in ("The National Institute of Standards and Technology agrees", "The Department of Defense agrees"):
+            self.assertEqual(foreign_names(fine, src), [])
 
     def test_quotes_find_their_source(self):
         self.assertTrue(contains_quote("Meet Orbit 5, aka Big Cheese. It has 1T parameters.", "Meet Orbit 5, aka Big Cheese"))

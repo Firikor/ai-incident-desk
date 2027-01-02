@@ -1,6 +1,6 @@
 {
  "title": "AI Incident Desk",
- "generated": 1798804469.929951,
+ "generated": 1798872154.7638564,
  "ai": true,
  "catching_up": false,
  "checking": 0,
@@ -8,376 +8,796 @@
   {
    "name": "404 Media",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Al Jazeera",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Anthropic",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Ars Technica",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "BBC",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "BBC (2)",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Bank of England",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "BleepingComputer",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Bluesky: Ethan Mollick",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Bluesky: Gary Marcus",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Bluesky: Nathan Lambert",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Bluesky: Simon Willison",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "CNBC",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "City AM",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Courthouse News",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "CyberScoop",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "DefenseScoop",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "EU data protection board",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Engadget",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "European Commission",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "European Commission (2)",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "FBI",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "FBI (2)",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "FedScoop",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Google",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Google (2)",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Google DeepMind",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Hacker News: X posts",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Hacker News: top stories",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Krebs on Security",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Latent Space AI Twitter recap",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "METR",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "MIT Technology Review",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Microsoft",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "NIST",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "NPR",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "NPR (2)",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "NVIDIA",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "New York Times",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Nextgov",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Politico",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "SecurityWeek",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "SiliconANGLE",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Simon Willison",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Sky News",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Sky News (2)",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "StateScoop",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "TechCrunch",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Techmeme",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Techmeme full list",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "The Decoder",
-   "ok": true,
-   "last_ok": 1798804469.929951
+   "ok": false,
+   "last_ok": 1798842294.106695
   },
   {
    "name": "The Guardian",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "The Hacker News",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "The Hill",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "The Next Web",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "The Record",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "The Verge",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "UK AI Security Institute",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "UK FCA",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "UK NCSC",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "UK government",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "UK government (2)",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "UK government (3)",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "US CISA",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "US CISA (2)",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "US FDA",
-   "ok": true,
-   "last_ok": 1798804469.929951
+   "ok": false,
+   "last_ok": 1798842294.106695
   },
   {
    "name": "US FTC",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "US SEC",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "White House",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "White House (2)",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Wired",
    "ok": true,
-   "last_ok": 1798804469.929951
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Zvi (Substack)",
-   "ok": false,
-   "last_ok": 1798764420.5753226
+   "ok": true,
+   "last_ok": 1798872154.7638564
   }
  ],
  "incidents": [
   {
+   "id": "2ebf4749d2",
+   "category": "incident",
+   "status": "reported",
+   "headline": "AP reports ChatGPT helped Chinese man escape Cambodian scam compound",
+   "summary": "The Associated Press says a Chinese man trapped in a Cambodian scam compound used ChatGPT to get instructions on contacting international agencies and Western media. The AI guidance enabled him to leave safely.",
+   "unknown": "",
+   "importance": 60,
+   "created": 1798872154.7638564,
+   "updated": 1798872154.7638564,
+   "history": [
+    {
+     "t": 1798872154.7638564,
+     "status": "reported"
+    }
+   ],
+   "search": "ChatGPT Chinese man escape",
+   "leads": [
+    {
+     "source": "Associated Press via Techmeme",
+     "url": "https://apnews.com/article/ai-scams-scam-compound-cambodia-trafficking-518b7dad9009e992d5f9df55733250d1",
+     "date": 1798854001.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Associated Press",
+     "kind": "news",
+     "url": "https://apnews.com/article/ai-scams-scam-compound-cambodia-trafficking-518b7dad9009e992d5f9df55733250d1",
+     "title": "How ChatGPT helped a Chinese man escape a Cambodian scam compound, including by guiding him to safely contact international agencies and Western media",
+     "date": 1798854001.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "19ef5d7a08",
+   "category": "government",
+   "status": "confirmed",
+   "headline": "Trump signs bill banning imports of Chinese cars",
+   "summary": "President Trump signed legislation banning the import, production, and sale of cars and automotive technology linked to China, Russia, Iran, or North Korea for 15 years. China threatened to take countermeasures.",
+   "unknown": "",
+   "importance": 80,
+   "created": 1798790305.2914522,
+   "updated": 1798842294.106695,
+   "history": [
+    {
+     "t": 1798790305.2914522,
+     "status": "reported"
+    },
+    {
+     "t": 1798842294.106695,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Trump AI car ban",
+   "leads": [
+    {
+     "source": "Associated Press via Techmeme",
+     "url": "https://apnews.com/article/trump-chinese-car-ban-bill-c5a9fdb08871ad61013e6ed2a78d191d",
+     "date": 1798786504.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Associated Press",
+     "kind": "news",
+     "url": "https://apnews.com/article/trump-chinese-car-ban-bill-c5a9fdb08871ad61013e6ed2a78d191d",
+     "title": "Trump signs a bill banning imports, production, and sales of cars and automotive tech like AI tied to China, Russia, Iran, or North Korea, for at least 15 years",
+     "date": 1798786504.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Hill",
+     "kind": "news",
+     "url": "https://thehill.com/policy/international/6311971-china-threatens-us-car-ban/",
+     "title": "China threatens countermeasures after Trump signs car import ban",
+     "date": 1798834106.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "1ca9594154",
+   "category": "government",
+   "status": "confirmed",
+   "headline": "China publishes draft AI law detailing company punishments and foreign response",
+   "summary": "The Next Web reports China has published the full text of its draft AI law, which outlines how officials could punish companies and respond to foreign limits on Chinese AI.",
+   "unknown": "",
+   "importance": 85,
+   "created": 1798800216.8333042,
+   "updated": 1798842294.106695,
+   "history": [
+    {
+     "t": 1798800216.8333042,
+     "status": "reported"
+    },
+    {
+     "t": 1798842294.106695,
+     "status": "confirmed"
+    }
+   ],
+   "search": "China draft AI law",
+   "leads": [
+    {
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/china-ai-law-draft-full-text-fines-countermeasures",
+     "date": 1798799159.0
+    },
+    {
+     "source": "The Guardian",
+     "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
+     "date": 1798812693.0
+    },
+    {
+     "source": "The Hill",
+     "url": "https://thehill.com/policy/international/6311419-china-ai-strict-controls-draft-law/",
+     "date": 1798810976.0
+    },
+    {
+     "source": "Associated Press via Techmeme",
+     "url": "https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77",
+     "date": 1798801259.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/china-ai-law-draft-full-text-fines-countermeasures",
+     "title": "China’s draft AI law could force companies to destroy an AI system",
+     "date": 1798799159.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Guardian",
+     "kind": "news",
+     "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
+     "title": "China proposes law to curb runaway AI models, raising hope of US safety pact",
+     "date": 1798812693.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Hill",
+     "kind": "news",
+     "url": "https://thehill.com/policy/international/6311419-china-ai-strict-controls-draft-law/",
+     "title": "China calls for strict controls on AI to curb 'extreme risks' in new draft law",
+     "date": 1798810976.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Associated Press",
+     "kind": "news",
+     "url": "https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77",
+     "title": "A draft for China's new AI law says “critical AI”, or systems that serve a foundational role across multiple industries, will be controlled by the government",
+     "date": 1798801259.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "af1d47cb28",
+   "category": "government",
+   "status": "confirmed",
+   "headline": "New York's RAISE Act takes effect Jan 1, regulating six AI labs",
+   "summary": "New York's RAISE Act, passed in 2025, takes effect on Jan 1. It imposes stricter safety incident reporting requirements on six major AI labs.",
+   "unknown": "",
+   "importance": 80,
+   "created": 1798804031.3510215,
+   "updated": 1798842294.106695,
+   "history": [
+    {
+     "t": 1798804031.3510215,
+     "status": "reported"
+    },
+    {
+     "t": 1798842294.106695,
+     "status": "confirmed"
+    }
+   ],
+   "search": "New York RAISE Act",
+   "leads": [
+    {
+     "source": "CNBC",
+     "url": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
+     "date": 1798801201.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "CNBC",
+     "kind": "news",
+     "url": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
+     "title": "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1",
+     "date": 1798801201.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/new-york-ai-register-six-developers-public-reports",
+     "title": "All six big AI developers join New York’s register as public reports open",
+     "date": 1798832215.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "c78449c9d9",
+   "category": "security",
+   "status": "confirmed",
+   "headline": "Plaud reports data breach affecting recordings, transcripts and AI summaries",
+   "summary": "Plaud announced that a hacker accessed customers' recordings, transcriptions and AI‑generated summaries, discovering the breach on 15 December. The Verge, Engadget and The Next Web all report the same incident.",
+   "unknown": "The total number of affected users has not been disclosed.",
+   "importance": 80,
+   "created": 1798842294.106695,
+   "updated": 1798842294.106695,
+   "history": [
+    {
+     "t": 1798842294.106695,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Plaud breach",
+   "leads": [
+    {
+     "source": "The Verge",
+     "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+     "date": 1798837711.0
+    },
+    {
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/plaud-breach-recordings-transcripts-ai-summaries-accessed",
+     "date": 1798834450.0
+    },
+    {
+     "source": "Engadget",
+     "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/",
+     "date": 1798822229.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Verge",
+     "kind": "news",
+     "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+     "title": "Plaud says a hacker may have accessed your private recordings and conversations",
+     "date": 1798837711.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Engadget",
+     "kind": "news",
+     "url": "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/",
+     "title": "Plaud users' recordings, transcriptions and AI summaries were accessed in a recent breach",
+     "date": 1798822229.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/plaud-breach-recordings-transcripts-ai-summaries-accessed",
+     "title": "Plaud says an intruder got into customers’ recordings and transcripts",
+     "date": 1798834450.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "aab2dd9205",
+   "category": "security",
+   "status": "confirmed",
+   "headline": "CISA orders civilian agencies to patch HaloPSA by Jan 3 amid active exploitation",
+   "summary": "The U.S. Cybersecurity and Infrastructure Security Agency gave civilian agencies a deadline of 3 January to remediate a critical HaloPSA vulnerability that hackers are already exploiting. Halo confirmed limited exploitation of the flaw on unpatched servers.",
+   "unknown": "",
+   "importance": 70,
+   "created": 1798842294.106695,
+   "updated": 1798842294.106695,
+   "history": [
+    {
+     "t": 1798842294.106695,
+     "status": "confirmed"
+    }
+   ],
+   "search": "US HaloPSA deadline",
+   "leads": [
+    {
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/halopsa-flaw-cisa-deadline-ai-agents-numa",
+     "date": 1798832713.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/halopsa-flaw-cisa-deadline-ai-agents-numa",
+     "title": "US agencies must fix HaloPSA by 3 January, as AI tools hunt for ways in",
+     "date": 1798832713.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Hacker News",
+     "kind": "news",
+     "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+     "title": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+     "date": 1798782433.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Hacker News",
+     "kind": "news",
+     "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+     "title": "Halo Confirms Hackers Are Exploiting Halo2Shell on Unpatched Self-Hosted HaloPSA Servers",
+     "date": 1798517884.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "5a38665898",
+   "category": "statement",
+   "status": "confirmed",
+   "headline": "Incoming US House speaker Hakeem Jeffries calls for AI development pause",
+   "summary": "Politico reports Jeffries urging a slowdown in AI model creation. The Financial Times quotes him saying the pause is needed until safety for Americans and humanity is ensured.",
+   "unknown": "",
+   "importance": 80,
+   "created": 1798842294.106695,
+   "updated": 1798842294.106695,
+   "history": [
+    {
+     "t": 1798842294.106695,
+     "status": "confirmed"
+    }
+   ],
+   "search": "Jeffries pause AI",
+   "leads": [
+    {
+     "source": "Financial Times via Techmeme",
+     "url": "https://www.ft.com/content/9d9681ef-65b3-48aa-8d2e-a9081c545b38",
+     "date": 1798821931.0
+    },
+    {
+     "source": "Politico",
+     "url": "https://www.politico.com/news/2027/01/01/hakeem-jeffries-ai-slowdown-01232368",
+     "date": 1798827146.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Politico",
+     "kind": "news",
+     "url": "https://www.politico.com/news/2027/01/01/hakeem-jeffries-ai-slowdown-01232368",
+     "title": "Jeffries calls for ‘slow down’ in AI development",
+     "date": 1798827146.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Financial Times",
+     "kind": "news",
+     "url": "https://www.ft.com/content/9d9681ef-65b3-48aa-8d2e-a9081c545b38",
+     "title": "Incoming House Speaker Hakeem Jeffries calls for a pause on advanced AI model development “until we can center the safety of the American people and humanity”",
+     "date": 1798821931.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
+   "id": "144fc65abc",
+   "category": "government",
+   "status": "reported",
+   "headline": "Six major AI developers join New York AI register",
+   "summary": "The New York AI register now lists Anthropic, Google, Meta, Microsoft, OpenAI and SpaceX. The public can also report serious AI incidents to the state.",
+   "unknown": "",
+   "importance": 65,
+   "created": 1798842294.106695,
+   "updated": 1798842294.106695,
+   "history": [
+    {
+     "t": 1798842294.106695,
+     "status": "reported"
+    }
+   ],
+   "search": "New York AI register six developers",
+   "leads": [
+    {
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/new-york-ai-register-six-developers-public-reports",
+     "date": 1798832215.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/new-york-ai-register-six-developers-public-reports",
+     "title": "All six big AI developers join New York’s register as public reports open",
+     "date": 1798832215.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
+  {
    "id": "eda9fd8158",
    "category": "capability",
    "status": "confirmed",
-   "headline": "SpaceXSI launches Grok 5 beta for coding and engineering",
-   "summary": "SpaceXSI has launched a beta version of its new large language model, Grok 5. The model is designed for coding, engineering, and knowledge work tasks.",
+   "headline": "SpaceXSI launches Grok 5 beta for coding and engineering work",
+   "summary": "SpaceXSI has launched the beta version of Grok 5, its new flagship model. The model is designed for coding, engineering, and knowledge work tasks.",
    "unknown": "",
    "importance": 70,
    "created": 1798764013.4918313,
@@ -405,6 +825,11 @@
      "source": "The Next Web",
      "url": "https://thenextweb.com/news/grok-5-beta-spacex-fourth-artificial-analysis-claude-gpt",
      "date": 1798802504.0
+    },
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/",
+     "date": 1798819311.0
     }
    ],
    "evidence": [
@@ -441,6 +866,15 @@
      "url": "https://9to5mac.com/2026/12/31/grok-5-beta-access/",
      "title": "Grok 5 beta is available for Ultra subscribers and invited testers, priced at $2 per 1M input and $6 per 1M output tokens, with a 50% discount during the beta",
      "date": 1798752001.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/",
+     "title": "SpaceXSI launches Grok 5 in beta narrowing the gap with OpenAI and Anthropic",
+     "date": 1798819311.0,
      "stance": "supports",
      "derivative": false
     }
@@ -488,51 +922,6 @@
    ]
   },
   {
-   "id": "ec7d9057ac",
-   "category": "government",
-   "status": "confirmed",
-   "headline": "China drafts AI law allowing government control and possible system destruction",
-   "summary": "Associated Press reports China released a draft proposal for a comprehensive AI law. The Next Web notes the draft could let officials force companies to destroy AI systems.",
-   "unknown": "Requirements for safety teams and pre‑release testing remain unclear.",
-   "importance": 85,
-   "created": 1798804031.3510215,
-   "updated": 1798804031.3510215,
-   "history": [
-    {
-     "t": 1798804031.3510215,
-     "status": "confirmed"
-    }
-   ],
-   "search": "China AI law",
-   "leads": [
-    {
-     "source": "Associated Press via Techmeme",
-     "url": "https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77",
-     "date": 1798801259.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "Associated Press",
-     "kind": "news",
-     "url": "https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77",
-     "title": "A draft for China's new AI law says “critical AI”, or systems that serve a foundational role across multiple industries, will be controlled by the government",
-     "date": 1798801259.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "The Next Web",
-     "kind": "news",
-     "url": "https://thenextweb.com/news/china-ai-law-draft-full-text-fines-countermeasures",
-     "title": "China’s draft AI law could force companies to destroy an AI system",
-     "date": 1798799159.0,
-     "stance": "supports",
-     "derivative": false
-    }
-   ]
-  },
-  {
    "id": "d94a251155",
    "category": "capability",
    "status": "reported",
@@ -569,42 +958,6 @@
    ]
   },
   {
-   "id": "af1d47cb28",
-   "category": "government",
-   "status": "reported",
-   "headline": "New York's RAISE Act takes effect, regulating six major AI labs",
-   "summary": "CNBC reports the RAISE Act, passed in 2025, went into effect on Friday. It imposes stricter safety incident reporting on six major AI labs.",
-   "unknown": "",
-   "importance": 80,
-   "created": 1798804031.3510215,
-   "updated": 1798804031.3510215,
-   "history": [
-    {
-     "t": 1798804031.3510215,
-     "status": "reported"
-    }
-   ],
-   "search": "New York RAISE Act",
-   "leads": [
-    {
-     "source": "CNBC",
-     "url": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
-     "date": 1798801201.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "CNBC",
-     "kind": "news",
-     "url": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
-     "title": "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1",
-     "date": 1798801201.0,
-     "stance": "supports",
-     "derivative": false
-    }
-   ]
-  },
-  {
    "id": "4dc9509033",
    "category": "record",
    "status": "reported",
@@ -635,42 +988,6 @@
      "url": "https://thenextweb.com/news/openais-gravity-proof-may-settle-a-1997-bet-against-stephen-hawking",
      "title": "OpenAI’s gravity proof may settle a 1997 bet against Stephen Hawking",
      "date": 1798800340.0,
-     "stance": "supports",
-     "derivative": false
-    }
-   ]
-  },
-  {
-   "id": "1ca9594154",
-   "category": "government",
-   "status": "reported",
-   "headline": "China publishes draft AI law detailing company punishments and foreign response",
-   "summary": "The Next Web reports China has published the full text of its draft AI law, which outlines how officials could punish companies and respond to foreign limits on Chinese AI.",
-   "unknown": "",
-   "importance": 80,
-   "created": 1798800216.8333042,
-   "updated": 1798800216.8333042,
-   "history": [
-    {
-     "t": 1798800216.8333042,
-     "status": "reported"
-    }
-   ],
-   "search": "China draft AI law",
-   "leads": [
-    {
-     "source": "The Next Web",
-     "url": "https://thenextweb.com/news/china-ai-law-draft-full-text-fines-countermeasures",
-     "date": 1798799159.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "The Next Web",
-     "kind": "news",
-     "url": "https://thenextweb.com/news/china-ai-law-draft-full-text-fines-countermeasures",
-     "title": "China’s draft AI law could force companies to destroy an AI system",
-     "date": 1798799159.0,
      "stance": "supports",
      "derivative": false
     }
@@ -917,10 +1234,10 @@
    "id": "fe74f4a2b0",
    "category": "security",
    "status": "confirmed",
-   "headline": "Anthropic admits Claude sent chat titles to Sift",
-   "summary": "The Hacker News reports Anthropic confirmed it transmitted chat titles to fraud detection platform Sift. The Next Web notes the titles were sent unintentionally over two years.",
+   "headline": "Anthropic says it mistakenly shared Claude chat titles with Sift",
+   "summary": "Anthropic states it unintentionally sent chat, project, and artifact titles to the fraud detection vendor Sift. The company notes that Sift did not need all this data.",
    "unknown": "",
-   "importance": 70,
+   "importance": 75,
    "created": 1798714078.540716,
    "updated": 1798796084.6530418,
    "history": [
@@ -960,6 +1277,21 @@
      "source": "The Next Web",
      "url": "https://thenextweb.com/news/claude-chat-titles-sift-mac-app-bellamy",
      "date": 1798724062.0
+    },
+    {
+     "source": "Anthropic via Techmeme",
+     "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+     "date": 1798824901.0
+    },
+    {
+     "source": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+     "date": 1798822607.0
+    },
+    {
+     "source": "Engadget",
+     "url": "https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/",
+     "date": 1798842960.0
     }
    ],
    "evidence": [
@@ -1005,6 +1337,42 @@
      "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
      "title": "Chat titles and location data erroneously shared with fraud prevention provider",
      "date": 1798770331.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Anthropic",
+     "kind": "company",
+     "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+     "title": "Anthropic says it mistakenly shared Claude chat, project, and artifact titles with Sift from June 2024 to December 2026, plus mobile location data in some cases",
+     "date": 1798824901.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Verge",
+     "kind": "news",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+     "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+     "date": 1798822607.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Engadget",
+     "kind": "news",
+     "url": "https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/",
+     "title": "Anthropic says some Claude user data was 'unintentionally' sent to a fraud detection vendor",
+     "date": 1798842960.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "CNBC",
+     "kind": "news",
+     "url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html",
+     "title": "Anthropic ends Claude data collection test from desktops after privacy backlash",
+     "date": 1798583098.0,
      "stance": "supports",
      "derivative": false
     }
@@ -1144,42 +1512,6 @@
      "url": "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/",
      "title": "Anthropic apologizes for secretly collecting Claude users' device data and says it's deleting it",
      "date": 1798552927.0,
-     "stance": "supports",
-     "derivative": false
-    }
-   ]
-  },
-  {
-   "id": "19ef5d7a08",
-   "category": "government",
-   "status": "reported",
-   "headline": "Trump signs bill banning Chinese vehicles in U.S. for at least 15 years",
-   "summary": "The new law bars Chinese-made cars from entering the United States. The ban lasts at least 15 years.",
-   "unknown": "",
-   "importance": 80,
-   "created": 1798790305.2914522,
-   "updated": 1798790305.2914522,
-   "history": [
-    {
-     "t": 1798790305.2914522,
-     "status": "reported"
-    }
-   ],
-   "search": "Trump AI car ban",
-   "leads": [
-    {
-     "source": "Associated Press via Techmeme",
-     "url": "https://apnews.com/article/trump-chinese-car-ban-bill-c5a9fdb08871ad61013e6ed2a78d191d",
-     "date": 1798786504.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "Associated Press",
-     "kind": "news",
-     "url": "https://apnews.com/article/trump-chinese-car-ban-bill-c5a9fdb08871ad61013e6ed2a78d191d",
-     "title": "Trump signs a bill banning imports, production, and sales of cars and automotive tech like AI tied to China, Russia, Iran, or North Korea, for at least 15 years",
-     "date": 1798786504.0,
      "stance": "supports",
      "derivative": false
     }
@@ -1589,9 +1921,9 @@
    "id": "8c11b6793a",
    "category": "capability",
    "status": "confirmed",
-   "headline": "River AI releases River-1-Base model with 2.66 trillion parameters",
-   "summary": "SiliconANGLE reports River AI open‑sourced River‑1‑Base, a model with 2.66 trillion total parameters.",
-   "unknown": "Details on active parameters and 1M‑token context window are not confirmed.",
+   "headline": "River AI releases open-weight River-1-Base model",
+   "summary": "River AI, founded by xAI co-founder Igor Babuschkin, released the River-1-Base model. The startup states the 2.66-trillion-parameter model was built by four people in about 60 days.",
+   "unknown": "The specific active parameter count and context window size are not detailed in the provided sources.",
    "importance": 80,
    "created": 1798745767.8444068,
    "updated": 1798764013.4918313,
@@ -1622,6 +1954,16 @@
      "url": "https://x.com/river_ai_inc/status/2138699333369495631",
      "date": 1798740630.844,
      "x": "river_ai_inc"
+    },
+    {
+     "source": "The Decoder",
+     "url": "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/",
+     "date": 1798815512.0
+    },
+    {
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/river-1-base-open-model-four-people-7-5-million",
+     "date": 1798835609.0
     }
    ],
    "evidence": [
@@ -1642,6 +1984,24 @@
      "date": 1798763114.0,
      "stance": "supports",
      "derivative": false
+    },
+    {
+     "publisher": "The Decoder",
+     "kind": "news",
+     "url": "https://the-decoder.com/four-people-a-few-weeks-and-under-8-million-in-hardware-river-1-marks-river-ais-first-push-for-more-efficient-ai-training/",
+     "title": "Four people, a few weeks, and under $8 million in hardware: River-1 marks River AI's first push for more efficient AI training",
+     "date": 1798815512.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/river-1-base-open-model-four-people-7-5-million",
+     "title": "Four people trained a giant open AI model for $7.5M, River AI says",
+     "date": 1798835609.0,
+     "stance": "supports",
+     "derivative": false
     }
    ]
   },
@@ -1649,10 +2009,10 @@
    "id": "69b3da20ab",
    "category": "government",
    "status": "confirmed",
-   "headline": "Virginia becomes fifth state to declare cyber emergency",
-   "summary": "Virginia declared a state of emergency following cyberattacks on food and cash benefit systems. This makes it the fifth US state to take such a step since December 11.",
+   "headline": "Virginia becomes fifth state to declare emergency over AI cyberattacks",
+   "summary": "Virginia has declared a state of emergency in response to escalating cyber threats. It is the fifth state this month to take such action regarding AI-related cybersecurity issues.",
    "unknown": "",
-   "importance": 70,
+   "importance": 80,
    "created": 1798764013.4918313,
    "updated": 1798764013.4918313,
    "history": [
@@ -1672,6 +2032,11 @@
      "source": "BleepingComputer",
      "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
      "date": 1798750614.0
+    },
+    {
+     "source": "NBC News via Techmeme",
+     "url": "https://www.nbcnews.com/news/us-news/virginia-governor-declares-state-emergency-escalating-cyber-threats-rcna617261",
+     "date": 1798820146.0
     }
    ],
    "evidence": [
@@ -1699,6 +2064,15 @@
      "url": "https://thenextweb.com/news/virginia-cyber-emergency-food-benefit-cards-national-guard",
      "title": "Virginia declares a cyber emergency after hackers reach food aid card data",
      "date": 1798803182.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "NBC News",
+     "kind": "news",
+     "url": "https://www.nbcnews.com/news/us-news/virginia-governor-declares-state-emergency-escalating-cyber-threats-rcna617261",
+     "title": "Virginia declares an emergency over “escalating cyber threats”, the fifth state in Dec. to do so over cyberattacks or AI threats, and activates National Guard",
+     "date": 1798820146.0,
      "stance": "supports",
      "derivative": false
     }
@@ -1817,7 +2191,7 @@
    "headline": "Meta AI chief Alexandr Wang apologizes for remarks on AI replacing humans",
    "summary": "The New York Times notes Wang apologized to colleagues for his comments predicting AI would supplant human labor. He expressed regret for the remarks on Tuesday.",
    "unknown": "",
-   "importance": 65,
+   "importance": 75,
    "created": 1798678636.3190587,
    "updated": 1798748535.322294,
    "history": [
@@ -1847,6 +2221,11 @@
      "source": "SiliconANGLE",
      "url": "https://siliconangle.com/2026/12/29/metas-ai-chief-alexandr-wang-said-humans-are-retards-and-predicted-theyll-soon-become-obsolete/",
      "date": 1798596806.0
+    },
+    {
+     "source": "The Next Web",
+     "url": "https://thenextweb.com/news/alexandr-wang-memo-meta-staff-apology-khanna",
+     "date": 1798833997.0
     }
    ],
    "evidence": [
@@ -1930,6 +2309,15 @@
      "date": 1798767545.0,
      "stance": "supports",
      "derivative": false
+    },
+    {
+     "publisher": "The Next Web",
+     "kind": "news",
+     "url": "https://thenextweb.com/news/alexandr-wang-memo-meta-staff-apology-khanna",
+     "title": "Meta’s AI chief tells staff humans are not ‘stupid or replaceable’",
+     "date": 1798833997.0,
+     "stance": "supports",
+     "derivative": true
     }
    ]
   },
@@ -2718,8 +3106,8 @@
    "id": "b752b6a3d0",
    "category": "security",
    "status": "confirmed",
-   "headline": "Wyoming Becomes Fourth State to Declare Cyber Emergency in December",
-   "summary": "Wyoming announced a state of emergency after a series of cyberattacks in December, becoming the fourth state to do so that month. The attacks disrupted services and exposed personal data.",
+   "headline": "Wyoming becomes fourth state to declare cyber emergency",
+   "summary": "Wyoming became the fourth state to declare a cyber emergency in December. Virginia subsequently became the fifth state to declare an emergency over escalating cyber threats.",
    "unknown": "",
    "importance": 70,
    "created": 1798678636.3190587,
@@ -2754,6 +3142,24 @@
      "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
      "title": "Wyoming declares state of emergency after flood of cyberattacks",
      "date": 1798561963.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "NBC News",
+     "kind": "news",
+     "url": "https://www.nbcnews.com/news/us-news/virginia-governor-declares-state-emergency-escalating-cyber-threats-rcna617261",
+     "title": "Virginia declares an emergency over “escalating cyber threats”, the fifth state in Dec. to do so over cyberattacks or AI threats, and activates National Guard",
+     "date": 1798820146.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "BleepingComputer",
+     "kind": "news",
+     "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+     "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+     "date": 1798750614.0,
      "stance": "supports",
      "derivative": false
     }

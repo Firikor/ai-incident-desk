@@ -106,15 +106,24 @@ def foreign_names(s, known):
         return []  # a headline in title case: capitals say nothing here
     have, short = set(tokens(known)) | set(normal(known)), {w.replace(".", "") for w in re.findall(r"\b[A-Z][A-Z.]+\b", known or "")}
     out = []
-    for run in re.findall(r"[A-Z][\w'-]*[a-z][\w'-]*(?:\s+[A-Z][\w'-]*[a-z][\w'-]*)+", s):
+    cap = r"[A-Z][\w'-]*[a-z][\w'-]*"
+    for run in re.findall(rf"{cap}(?:\s+(?:(?:of|for|and|the)\s+)*{cap})+", s):
         ws = [re.sub(r"'s?$", "", w) for w in run.split()]
-        for a, b in zip(ws, ws[1:]):
-            pair = f"{a} {b}".lower()
-            if any(set(tokens(w)) & have or w.lower() in have or w.lower() in CALENDAR for w in (a, b)) or pair in COMMON_NAMES:
+        ws = ws[1:] if ws[0] in ("The", "A", "An") else ws
+        # The abbreviation must be spelled out in full: "RS" inside "RSI" does not vouch for a person with those initials.
+        spelled = set()
+        for i in range(len(ws)):
+            for j in range(i + 2, len(ws) + 1):
+                part = ws[i:j]
+                if part[0][0].isupper() and part[-1][0].isupper() and {"".join(w[0] for w in part if w[0].isupper()), "".join(w[0] for w in part).upper()} & short:
+                    spelled |= set(range(i, j))
+        caps = [i for i, w in enumerate(ws) if w[0].isupper()]
+        for i, j in zip(caps, caps[1:]):
+            a, b = ws[i], ws[j]
+            if any(set(tokens(w)) & have or w.lower() in have or w.lower() in CALENDAR for w in (a, b)) or f"{a} {b}".lower() in COMMON_NAMES:
                 continue
-            if any(a[0] + b[0] in x for x in short):
-                continue
-            out.append(f"{a} {b}")
+            if not {i, j} <= spelled:
+                out.append(f"{a} {b}")
     return out
 
 
