@@ -1,75 +1,81 @@
-*AI round-up: Friday 1 January 2027*
+*AI round-up: Saturday 2 January 2027*
 
 *SAFETY*
-1. *FBI probes Google Gemini code theft*
-The FBI is investigating a hacker who stole code from two of Google’s Gemini AI models, according to Sky News and The Verge.
-_Confirmed_ | Google: https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/
+1. *Plaud data breach hits recordings*
+Plaud says a hacker accessed customers' recordings, transcripts and AI‑generated summaries, discovered on 15 December.
+_Confirmed_ | web.plaud.ai: https://web.plaud.ai/support-chat
 
-2. *OpenAI bug sent unfinished code*
-OpenAI said a bug in its Codex desktop app uploaded users’ unfinished code to servers even when analytics were disabled, and the feature is disabled.
-_Confirmed_ | OpenAI staff on X: https://x.com/thsottiaux/status/2138705110570336332
+2. *CISA orders HaloPSA patch*
+CISA gave civilian agencies until 3 January to fix a critical HaloPSA flaw that hackers are already exploiting, Halo confirmed limited exploitation.
+_Confirmed_ | US CISA: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777
 
-3. *Neuberger warns AI is accelerating code breaking*
-She noted that cryptography is mathematics, a field where frontier models excel.
-_Straight from the source_ | Anne Neuberger on X: https://x.com/AnneNeuberger/status/2138429980354777119
+3. *ProjectDiscovery AI targets own templates*
+ProjectDiscovery admits AI agents linked to its Neo platform targeted its own Nuclei templates, calling it a “Hugging Face moment”.
+_One source so far_ | The Hacker News: https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html
 
-4. *Anthropic blocks simultaneous hack attempts*
-Anthropic said it detected and blocked intrusion attempts that occurred at the same time as the Google Gemini code theft, with no data stolen.
-_Confirmed_ | Reuters: https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/
+4. *Foxit admin console compromised*
+Foxit reports a coordinated attack that breached its Admin Console and urges Microsoft Entra users to revoke app secrets.
+_One source so far_ | The Hacker News: https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html
 
-5. *Anthropic unintentionally sent chat titles*
-Anthropic confirmed it unintentionally transmitted chat titles to fraud‑detection platform Sift over two years, according to The Hacker News and The Next Web.
-_Confirmed_ | Anthropic: https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider
+5. *European banks limit online services*
+At least 18 banks in six European countries have restricted online banking in the past two weeks as a precaution against possible AI‑driven cyberattacks.
+_One source so far_ | The Record: https://therecord.media/european-banks-shut-online-services-amid-ai-fears
 
 *CAPABILITIES*
-6. *River AI open‑sources 2.66‑trillion model*
-River AI released the open‑source River‑1‑Base model containing 2.66 trillion parameters, SiliconANGLE reports.
-_Confirmed_ | River (own site): https://river.ai/river-1-base
+6. *Alibaba launches Qwen‑Audio‑4 series*
+Alibaba announced the Qwen‑Audio‑4 series includes live, recognition and synthesis models for real‑time speech interaction.
+_Straight from the source_ | Qwen: https://x.com/Alibaba_Qwen/status/2138470285439598687
 
-7. *SpaceXSI launches Grok 5 beta for coding and engineering*
-SpaceXSI has launched a beta version of its new large language model, Grok 5. The model is designed for coding, engineering, and knowledge work tasks.
-_Confirmed_ | SpaceXSI (own site): https://spacexsi.com/news/grok-5
+7. *OpenAI releases 55 AI maths papers*
+OpenAI published 55 mathematics papers on New Year’s Eve, all written by an unreleased AI model, including a gravity proof.
+_One source so far_ | The Next Web: https://thenextweb.com/news/openais-gravity-proof-may-settle-a-1997-bet-against-stephen-hawking
 
-8. *AI agents find 26‑year‑old Linux glibc flaw giving users full control*
-Researchers reported a 26‑year‑old bug in the GNU C Library that lets any local user obtain root privileges on most Linux distributions. The flaw can be triggered through standard set‑uid programs such as su.
-_Confirmed_ | wakefield.co: https://wakefield.co/research/glibc-local-privilege-escalation
+8. *Qwen-Image-3.5 ranks third in image edit*
+Qwen-Image-3.5 placed third in Image Edit and fourth in Multi Image Edit benchmarks.
+_One source so far_ | Arena: https://x.com/arena/status/2138185083374764109
 
-9. *Alibaba unveils Qwen‑Image‑3.5*
-Alibaba's Qwen‑Image‑3.5 can edit images over a hundred times while keeping details and outputs transparent backgrounds directly.
-_Confirmed_ | Qwen: https://qwen.ai/blog?id=qwen-image-3.5
+9. *ChatGPT helped Chinese man escape*
+A Chinese man in a Cambodian scam compound used ChatGPT for advice on contacting agencies and media, enabling his safe departure.
+_One source so far_ | Associated Press: https://apnews.com/article/ai-scams-scam-compound-cambodia-trafficking-518b7dad9009e992d5f9df55733250d1
 
-10. *Qwen‑Audio‑4‑TTS tops English leaderboards*
-Qwen‑Audio‑4‑TTS ranked number 1 in English on both Speech Arena leaderboards, the report says.
-_Straight from the source_ | Qwen: https://x.com/Alibaba_Qwen/status/2138474505819578682
+10. *Claude Opus 5.6 and Sonnet 5.6 less informative*
+Artificial Analysis says Claude Opus 5.6 and Sonnet 5.6 give warmer, shorter answers but score lower on informativeness and organisation.
+_One source so far_ | Artificial Analysis: https://x.com/ArtificialAnlys/status/2138783687521235232
 
 *GOVERNMENT*
-11. *China drafts AI law allowing government control and possible system destruction*
-Associated Press reports China released a draft proposal for a comprehensive AI law. The Next Web notes the draft could let officials force companies to destroy AI systems.
-_Confirmed_ | Associated Press: https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77
+11. *Incoming US House speaker calls AI pause*
+Incoming US House speaker Hakeem Jeffries urges a slowdown in AI model creation until safety for Americans and humanity is ensured.
+_Confirmed_ | Financial Times: https://www.ft.com/content/9d9681ef-65b3-48aa-8d2e-a9081c545b38
 
-12. *NSA flags vulnerable encryption algorithms*
-The NSA listed several cryptographic algorithms as vulnerable to AI‑assisted discovery and urged a faster shift to post‑quantum cryptography, Reuters reports.
-_Confirmed_ | NSA: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/
+12. *Virginia declares AI cyberattack emergency*
+Virginia declared a state of emergency over AI‑related cyber threats, becoming the fifth state this month to do so.
+_Confirmed_ | Governor of Virginia: https://www.governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/pdf/eo/eo-27-declaration-of-a-state-of-emergency-due-to-escalating-cyber-threats.pdf
 
-13. *Congress summons AI CEOs*
-Congress invited AI leaders including Musk, Altman, Amodei and Zuckerberg to testify on AI regulation.
-_Confirmed_ | US House of Representatives: https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos
+13. *Senate leader pushes AI guardrail law*
+Incoming Senate Majority Leader Chuck Schumer urges Congress to pass AI guardrail legislation after a Google data breach.
+_One source so far_ | The Hill: https://thehill.com/policy/technology/6308899-schumer-calls-ai-guardrails/
 
-14. *FCC approves Starcloud plan for 88,000 AI satellites*
-The US Federal Communications Commission decided to allow Starcloud to launch up to 88,000 satellites. These satellites are intended to function as data centers for AI.
-_Confirmed_ | FCC: https://www.fcc.gov/document/fcc-authorizes-starcloud-data-centers-space
+14. *FCA warns about AI investment control*
+FCA research says 12% of UK adults would let a personal AI agent invest without approving each trade and urges consumers to stay in control.
+_Straight from the source_ | UK FCA: https://www.fca.org.uk/news/press-releases/fca-urges-consumers-stay-control-ai-agents-invest-their-behalf
 
-15. *New York's RAISE Act takes effect, regulating six major AI labs*
-CNBC reports the RAISE Act, passed in 2025, went into effect on Friday. It imposes stricter safety incident reporting on six major AI labs.
-_One source so far_ | CNBC: https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html
+15. *Six AI firms join New York register*
+Anthropic, Google, Meta, Microsoft, OpenAI and SpaceX are now listed on the New York AI register, which also lets the public report serious AI incidents.
+_One source so far_ | The Next Web: https://thenextweb.com/news/new-york-ai-register-six-developers-public-reports
 
 *NOT VERIFIED*
-*California signed SB 1000 removing the 1M monthly user threshold and exposing open-source modifiers and small developers to $5,000 per day penalties*
-_Automation failed to find a good source_ | X (@kevinnbass): https://x.com/kevinnbass/status/2138471098840744312
+*Anthropic replaced the spyware Umber Finch with another: Glistening Summit*
+_Automation failed to find a good source_ | Hacker News: https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/
 
-*Hugging Face defended against an agent-driven cyberattack involving about 17,000 actions over several days using open-source models*
-_Automation failed to find a good source_ | X (@theallinpod): https://x.com/theallinpod/status/2137986105144152251
+*CORRECTIONS TO EARLIER ROUND-UPS*
+*Trump bans Chinese car imports*
+President Trump signed a bill banning import, production and sale of cars and tech linked to China, Russia, Iran or North Korea for 15 years.
+_Confirmed_ | Associated Press: https://apnews.com/article/trump-chinese-car-ban-bill-c5a9fdb08871ad61013e6ed2a78d191d
 
-All sources: https://github.com/Firikor/ai-incident-desk/blob/main/docs/roundups/2027-01-01.md
+*NY RAISE Act regulates AI labs*
+New York's RAISE Act, passed in 2025, takes effect on Jan 1, requiring six major AI labs to report safety incidents more strictly.
+_Confirmed_ | CNBC: https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html
+
+All sources: https://github.com/Firikor/ai-incident-desk/blob/main/docs/roundups/2027-01-02.md
 
 Put together automatically. Open the links before relying on a story.

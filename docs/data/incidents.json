@@ -1,6 +1,6 @@
 {
  "title": "AI Incident Desk",
- "generated": 1798842294.106695,
+ "generated": 1798872154.7638564,
  "ai": true,
  "catching_up": false,
  "checking": 0,
@@ -8,370 +8,406 @@
   {
    "name": "404 Media",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Al Jazeera",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Anthropic",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Ars Technica",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "BBC",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "BBC (2)",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Bank of England",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "BleepingComputer",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Bluesky: Ethan Mollick",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Bluesky: Gary Marcus",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Bluesky: Nathan Lambert",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Bluesky: Simon Willison",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "CNBC",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "City AM",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Courthouse News",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "CyberScoop",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "DefenseScoop",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "EU data protection board",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Engadget",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "European Commission",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "European Commission (2)",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "FBI",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "FBI (2)",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "FedScoop",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Google",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Google (2)",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Google DeepMind",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Hacker News: X posts",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Hacker News: top stories",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Krebs on Security",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Latent Space AI Twitter recap",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "METR",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "MIT Technology Review",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Microsoft",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "NIST",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "NPR",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "NPR (2)",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "NVIDIA",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "New York Times",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Nextgov",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "OpenAI",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Politico",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "SecurityWeek",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "SiliconANGLE",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Simon Willison",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Sky News",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Sky News (2)",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "StateScoop",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "TechCrunch",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Techmeme",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Techmeme full list",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "The Decoder",
-   "ok": true,
+   "ok": false,
    "last_ok": 1798842294.106695
   },
   {
    "name": "The Guardian",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "The Hacker News",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "The Hill",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "The Next Web",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "The Record",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "The Verge",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "UK AI Security Institute",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "UK FCA",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "UK NCSC",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "UK government",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "UK government (2)",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "UK government (3)",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "US CISA",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "US CISA (2)",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "US FDA",
-   "ok": true,
+   "ok": false,
    "last_ok": 1798842294.106695
   },
   {
    "name": "US FTC",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "US SEC",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "White House",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "White House (2)",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Wired",
    "ok": true,
-   "last_ok": 1798842294.106695
+   "last_ok": 1798872154.7638564
   },
   {
    "name": "Zvi (Substack)",
-   "ok": false,
-   "last_ok": 1798764420.5753226
+   "ok": true,
+   "last_ok": 1798872154.7638564
   }
  ],
  "incidents": [
+  {
+   "id": "2ebf4749d2",
+   "category": "incident",
+   "status": "reported",
+   "headline": "AP reports ChatGPT helped Chinese man escape Cambodian scam compound",
+   "summary": "The Associated Press says a Chinese man trapped in a Cambodian scam compound used ChatGPT to get instructions on contacting international agencies and Western media. The AI guidance enabled him to leave safely.",
+   "unknown": "",
+   "importance": 60,
+   "created": 1798872154.7638564,
+   "updated": 1798872154.7638564,
+   "history": [
+    {
+     "t": 1798872154.7638564,
+     "status": "reported"
+    }
+   ],
+   "search": "ChatGPT Chinese man escape",
+   "leads": [
+    {
+     "source": "Associated Press via Techmeme",
+     "url": "https://apnews.com/article/ai-scams-scam-compound-cambodia-trafficking-518b7dad9009e992d5f9df55733250d1",
+     "date": 1798854001.0
+    }
+   ],
+   "evidence": [
+    {
+     "publisher": "Associated Press",
+     "kind": "news",
+     "url": "https://apnews.com/article/ai-scams-scam-compound-cambodia-trafficking-518b7dad9009e992d5f9df55733250d1",
+     "title": "How ChatGPT helped a Chinese man escape a Cambodian scam compound, including by guiding him to safely contact international agencies and Western media",
+     "date": 1798854001.0,
+     "stance": "supports",
+     "derivative": false
+    }
+   ]
+  },
   {
    "id": "19ef5d7a08",
    "category": "government",
@@ -457,6 +493,11 @@
      "source": "The Hill",
      "url": "https://thehill.com/policy/international/6311419-china-ai-strict-controls-draft-law/",
      "date": 1798810976.0
+    },
+    {
+     "source": "Associated Press via Techmeme",
+     "url": "https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77",
+     "date": 1798801259.0
     }
    ],
    "evidence": [
@@ -484,6 +525,15 @@
      "url": "https://thehill.com/policy/international/6311419-china-ai-strict-controls-draft-law/",
      "title": "China calls for strict controls on AI to curb 'extreme risks' in new draft law",
      "date": 1798810976.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Associated Press",
+     "kind": "news",
+     "url": "https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77",
+     "title": "A draft for China's new AI law says “critical AI”, or systems that serve a foundational role across multiple industries, will be controlled by the government",
+     "date": 1798801259.0,
      "stance": "supports",
      "derivative": false
     }
@@ -872,69 +922,6 @@
    ]
   },
   {
-   "id": "ec7d9057ac",
-   "category": "government",
-   "status": "confirmed",
-   "headline": "China releases draft proposal for new comprehensive AI law",
-   "summary": "China released a draft proposal on Friday for a new comprehensive law addressing the use of artificial intelligence. The draft sets legal and financial penalties for AI providers and requires them to control their models.",
-   "unknown": "",
-   "importance": 85,
-   "created": 1798804031.3510215,
-   "updated": 1798804031.3510215,
-   "history": [
-    {
-     "t": 1798804031.3510215,
-     "status": "confirmed"
-    }
-   ],
-   "search": "China AI law",
-   "leads": [
-    {
-     "source": "Associated Press via Techmeme",
-     "url": "https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77",
-     "date": 1798801259.0
-    }
-   ],
-   "evidence": [
-    {
-     "publisher": "Associated Press",
-     "kind": "news",
-     "url": "https://apnews.com/article/china-proposal-ai-regulations-law-security-e34d158cbfe2de7c2b17d6243a0eba77",
-     "title": "A draft for China's new AI law says “critical AI”, or systems that serve a foundational role across multiple industries, will be controlled by the government",
-     "date": 1798801259.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "The Next Web",
-     "kind": "news",
-     "url": "https://thenextweb.com/news/china-ai-law-draft-full-text-fines-countermeasures",
-     "title": "China’s draft AI law could force companies to destroy an AI system",
-     "date": 1798799159.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "The Hill",
-     "kind": "news",
-     "url": "https://thehill.com/policy/international/6311419-china-ai-strict-controls-draft-law/",
-     "title": "China calls for strict controls on AI to curb 'extreme risks' in new draft law",
-     "date": 1798810976.0,
-     "stance": "supports",
-     "derivative": false
-    },
-    {
-     "publisher": "The Guardian",
-     "kind": "news",
-     "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
-     "title": "China proposes law to curb runaway AI models, raising hope of US safety pact",
-     "date": 1798812693.0,
-     "stance": "supports",
-     "derivative": false
-    }
-   ]
-  },
-  {
    "id": "d94a251155",
    "category": "capability",
    "status": "reported",
@@ -1249,7 +1236,7 @@
    "status": "confirmed",
    "headline": "Anthropic says it mistakenly shared Claude chat titles with Sift",
    "summary": "Anthropic states it unintentionally sent chat, project, and artifact titles to the fraud detection vendor Sift. The company notes that Sift did not need all this data.",
-   "unknown": "The specific mechanism of the 'cloaked subdomain' or 'plaintext' transmission is not detailed in these sources.",
+   "unknown": "",
    "importance": 75,
    "created": 1798714078.540716,
    "updated": 1798796084.6530418,
@@ -1300,6 +1287,11 @@
      "source": "The Verge",
      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
      "date": 1798822607.0
+    },
+    {
+     "source": "Engadget",
+     "url": "https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/",
+     "date": 1798842960.0
     }
    ],
    "evidence": [
@@ -1363,6 +1355,24 @@
      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
      "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
      "date": 1798822607.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "Engadget",
+     "kind": "news",
+     "url": "https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/",
+     "title": "Anthropic says some Claude user data was 'unintentionally' sent to a fraud detection vendor",
+     "date": 1798842960.0,
+     "stance": "supports",
+     "derivative": false
+    },
+    {
+     "publisher": "CNBC",
+     "kind": "news",
+     "url": "https://www.cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html",
+     "title": "Anthropic ends Claude data collection test from desktops after privacy backlash",
+     "date": 1798583098.0,
      "stance": "supports",
      "derivative": false
     }
