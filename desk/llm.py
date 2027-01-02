@@ -66,6 +66,8 @@ class LLM:
                 if not chosen:
                     self.errors[p["name"]] = "none of the preferred free models is offered; edit ai_providers in config.json"
                 self.lanes += [(p, m) for m in chosen]
+            # Strong models of every provider first: the small ones made most of the mistakes in the tests.
+            self.lanes.sort(key=lambda x: bool(re.search(x[0].get("weak", "^$"), x[1])))
         return self.lanes
 
     def best(self):
@@ -99,7 +101,7 @@ class LLM:
                 self.last[lane] = time.time()
                 self.calls[lane] = self.calls.get(lane, 0) + 1
                 try:
-                    r = json.loads(net.request(p["base"] + "/chat/completions", data=body, timeout=90, retries=0,
+                    r = json.loads(net.request(p["base"] + "/chat/completions", data=body, timeout=p.get("timeout", 90), retries=0,
                                                headers={"Authorization": "Bearer " + p["key"]}))
                     return parse_json(r["choices"][0]["message"]["content"])
                 except net.HttpError as e:
