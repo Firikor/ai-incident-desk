@@ -26,6 +26,7 @@ Once a day, on the first start after 6:00 UK time, the desk writes up everything
 
 To see one now: Actions > Incident desk > Run workflow, and tick the round-up box. That is only a preview.
 
+- **Order of stories:** the most concerning story comes first in each part. The free AI scores how worrying each one is, so the order is its judgement. Without the AI, the order is by importance.
 - **Order of sources:** the organisation's own statement, then people with first-hand knowledge, then the big newsrooms listed in `strongest_news`, then the rest.
 - **Official pages:** when no official statement was collected, the desk looks at the pages the news articles link to. It picks one only if its address and link text are about the story. Many agencies block automated readers, so the page is labelled if it could not be opened, and it never counts towards "confirmed".
 - **Somebody's own post on X** counts as proof of what that person said, and of nothing else, if the account is proven to be theirs: it is on the `people` list in `config.json`, or Wikidata lists it. A blue tick or a display name is not proof. Otherwise the story stays under "Not verified" and says why.
