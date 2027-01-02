@@ -1,21 +1,13 @@
-import json, os, sys, time
+import gzip, json, os, sys, time
 sys.path.insert(0, ".")
-from desk import net
-B = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-H = {"Authorization": "Bearer " + os.environ["GEMINI_API_KEY"]}
-msg = [{"role": "system", "content": 'Put the headline in plain words. Reply with JSON only: {"plain":"..."}'}, {"role": "user", "content": '{"headline":"NSA flags vulnerable encryption algorithms"}'}]
-def go(m, **k):
-    t = time.time()
-    try:
-        r = json.loads(net.request(B, data={"model": m, "messages": msg, "max_tokens": 2200, **k}, timeout=150, retries=0, headers=H))
-        print("GEM", m, k, "OK", round(time.time() - t, 1), r.get("usage"), r["choices"][0]["message"].get("content", "")[:80].replace("\n", " "), flush=True)
-    except Exception as e: print("GEM", m, k, "FAIL", round(time.time() - t, 1), getattr(e, "status", ""), str(e)[:260].replace("\n", " "), flush=True)
-    time.sleep(8)
-J = {"type": "json_object"}
-for m in ("gemini-4-hydrogen", "gemini-3.8-flash"):
-    go(m, temperature=0.1, response_format=J, reasoning_effort="low")
-    go(m, response_format=J, reasoning_effort="low")
-    go(m, reasoning_effort="low")
-    go(m, response_format=J, reasoning_effort="minimal")
-    go(m, response_format=J, reasoning_effort="none")
-    go(m)
+from desk.pipeline import Desk
+W = json.load(gzip.open("bt/data.json.gz"))["new2"]; end = W["start"] + 20 * 3600
+ls, ds = [], []
+for t, l, d in W["items"]:
+    if t <= end: ls += l; ds += d
+env = {"GEMINI_API_KEY": os.environ["GEMINI_API_KEY"]}; t0 = time.time()
+cfg = json.load(open("config.json")); cfg["limits"]["triage_batches_per_run"] = 2; cfg["limits"]["verify_batches_per_run"] = 2
+d = Desk(cfg, {}, env, now=end, log=lambda m: print("GEMLOG", round(time.time() - t0), m, flush=True)); d.c.run = lambda *a: (ls, ds)
+d.run()
+print("GEM calls", d.llm.calls, d.llm.errors, "seconds", round(time.time() - t0))
+for i in d.state["incidents"].values(): print("GEMR", i["status"], i["importance"], i["headline"] or i["claim"], "|", i["summary"][:160], "|", [(e["publisher"], e["title"][:90]) for e in i["evidence"]][:2])
