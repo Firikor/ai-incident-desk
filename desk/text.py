@@ -37,6 +37,8 @@ ROUTINE = re.compile(r"\b(raises?|raised|funding|valuation|series [a-f]|ipo|s-1|
                      r"customers? (stor|use)\w*|how .{3,40} (uses?|helps?|built|is using)|helps|office|webinar|podcast|tips|review|opinion|interview|profile|q&a)\b", re.I)
 MAJOR = re.compile(r"\b(openai|anthropic|claude|opus|chatgpt|gpt-\d[\w.]*|google|gemini|deepmind|meta|microsoft|nvidia|xai|grok|deepseek|mistral|amazon|apple|hugging face)\b", re.I)
 
+AI_FIRMS = re.compile(r"\b(openai|anthropic|claude|chatgpt|gpt-\d[\w.]*|gemini|deepmind|xai|grok|deepseek|mistral|hugging face)\b", re.I)  # named alone, these still mean AI; Microsoft or Apple do not
+
 
 def strip_html(s):
     s = re.sub(r"(?is)<(script|style).*?</\1>", " ", s or "")

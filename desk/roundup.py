@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 from . import official, verify
 from .llm import OutOfQuota
-from .text import AI_TERMS, GOVERNMENT, MAJOR, clip, foreign_names, jaccard, keep_qualifiers, numbers, tokens
+from .text import AI_FIRMS, AI_TERMS, GOVERNMENT, clip, foreign_names, jaccard, keep_qualifiers, numbers, tokens
 
 H = 3600
 PARTS = ("safety", "capabilities", "government")
@@ -237,7 +237,7 @@ def build(desk, keep=True):
                    or jaccard(i["headline"], j["headline"]) > 0.5 or i["status"] == verify.UNVERIFIED and alike(i, j, desk.weigh) for j in done)
         # Ordinary hacks and laws slip in when an article mentions AI only in passing.
         says = " ".join([i["headline"], i["summary"], i["claim"] if part[i["id"]] == "safety" else ""])
-        about_ai = part[i["id"]] not in ("government", "safety") or any(r.search(says) for r in (AI_TERMS, MAJOR))
+        about_ai = part[i["id"]] not in ("government", "safety") or any(r.search(says) for r in (AI_TERMS, AI_FIRMS))
         if twin or part[i["id"]] == "none" or not about_ai and i["evidence"]:
             settled.append(i)
             continue

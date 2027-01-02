@@ -329,7 +329,7 @@ class DeskTest(unittest.TestCase):
             inc("b", "Orbit 5 AI beats doctors at scans", "record"), inc("c", "Freedonia parliament passes AI law", "statement"), inc("d", "Zed rumoured to build a mind", "capability", "unverified"),
             inc("e", "Old story about Volt", "security", created=NOW - 90 * 3600), inc("f", "Tiny Nimbus update", "capability", imp=55), inc("g", "Hidden claim", "security", "held"),
             inc("h", "Freedonia bans foreign cars", "government", imp=90),
-            inc("k", "Volt printers hacked", "incident", imp=90))}
+            inc("k", "Volt printers hacked through Microsoft accounts", "incident", imp=90))}
         day, text, page = roundup.build(d)
         self.assertIn(f"/docs/roundups/{day}.md\n", text, "an old message must keep leading to its own day")
         safety, rest = text.split("*CAPABILITIES*")
