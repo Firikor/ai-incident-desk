@@ -235,8 +235,9 @@ def build(desk, keep=True):
     for i in sorted(fresh[:40], key=lambda i: (i["status"] == verify.UNVERIFIED, -(i["importance"] + 5 * RANK[i["status"]]))):
         twin = any(same.get(i["id"]) == j["id"] or same.get(j["id"]) == i["id"] or same.get(i["id"], 0) == same.get(j["id"], 1)
                    or jaccard(i["headline"], j["headline"]) > 0.5 or i["status"] == verify.UNVERIFIED and alike(i, j, desk.weigh) for j in done)
-        # Government news is the part where stories with only a passing link to AI slip in.
-        about_ai = part[i["id"]] != "government" or any(r.search(i["headline"] + " " + i["summary"]) for r in (AI_TERMS, MAJOR))
+        # Ordinary hacks and laws slip in when an article mentions AI only in passing.
+        says = " ".join([i["headline"], i["summary"], i["claim"] if part[i["id"]] == "safety" else ""])
+        about_ai = part[i["id"]] not in ("government", "safety") or any(r.search(says) for r in (AI_TERMS, MAJOR))
         if twin or part[i["id"]] == "none" or not about_ai and i["evidence"]:
             settled.append(i)
             continue
@@ -245,7 +246,7 @@ def build(desk, keep=True):
             room.append(i)
             done.append(i)
             settled.append(i)  # anything that did not fit gets another chance tomorrow
-    fixes = [i for i in desk.state["incidents"].values() if told.get(i["id"]) not in (None, verify.UNVERIFIED)
+    fixes = [i for i in desk.state["incidents"].values() if told.get(i["id"]) not in (None, "left out", verify.UNVERIFIED)
              and (i["id"] in memory.get("fix", []) or i["status"] == verify.DISPUTED != told[i["id"]])][:3]
     day = local(desk.now, desk.cfg)
     worst_first(desk, chosen)
@@ -255,6 +256,6 @@ def build(desk, keep=True):
     put_plainly(desk, shown + unsourced + fixes)
     texts = short(day, chosen, unsourced, fixes, cfg), full(day, chosen, unsourced, fixes, cfg)
     if keep:
-        told.update({i["id"]: i["status"] for i in settled + fixes})
+        told.update({i["id"]: i["status"] if i in done or i in fixes else "left out" for i in settled + fixes})
         memory.update(day=day.date().isoformat(), fix=[], told={k: v for k, v in told.items() if k in desk.state["incidents"]})
     return (day.date().isoformat(), *texts)

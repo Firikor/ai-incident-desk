@@ -328,7 +328,8 @@ class DeskTest(unittest.TestCase):
             inc("a", "Acme chatbot leaked patient files", "security", "confirmed", 80), inc("a2", "Acme chatbot leaked patient files again", "security", imp=65),
             inc("b", "Orbit 5 AI beats doctors at scans", "record"), inc("c", "Freedonia parliament passes AI law", "statement"), inc("d", "Zed rumoured to build a mind", "capability", "unverified"),
             inc("e", "Old story about Volt", "security", created=NOW - 90 * 3600), inc("f", "Tiny Nimbus update", "capability", imp=55), inc("g", "Hidden claim", "security", "held"),
-            inc("h", "Freedonia bans foreign cars", "government", imp=90))}
+            inc("h", "Freedonia bans foreign cars", "government", imp=90),
+            inc("k", "Volt printers hacked", "incident", imp=90))}
         day, text, page = roundup.build(d)
         self.assertIn(f"/docs/roundups/{day}.md\n", text, "an old message must keep leading to its own day")
         safety, rest = text.split("*CAPABILITIES*")
@@ -339,10 +340,10 @@ class DeskTest(unittest.TestCase):
         self.assertIn("Orbit 5", capable)
         self.assertIn("Freedonia", government)
         self.assertIn("_Automation failed to find a good source_ | Hacker News: https://x.example/d", rumours)
-        for no in ("again", "Volt", "Nimbus", "Hidden", "cars"):
+        for no in ("again", "Volt", "Nimbus", "Hidden", "cars", "printers"):
             self.assertNotIn(no, text)
         # The next day: nothing is repeated, but a story that is now denied gets a correction.
-        d.state["incidents"]["b"]["status"] = "disputed"
+        d.state["incidents"]["b"]["status"] = d.state["incidents"]["h"]["status"] = "disputed"  # the cars were never in a round-up
         d.now += 86400
         text = roundup.build(d)[1]
         self.assertEqual(text.count("Nothing notable."), 3)
@@ -383,6 +384,7 @@ class DeskTest(unittest.TestCase):
         other = "https://blog.acme.example/zed-orbital-data"
         self.assertIsNone(official.choose(story, {other: {"A": "details", "B": "report"}}, weigh, companies=["acme.example"]), "another company mentioned in passing")
         self.assertEqual(official.name_of("https://governor.virginia.gov/x/y", collect.Collector(CFG, {})), "Governor of Virginia")
+        self.assertIsNone(official.choose(story, {"https://web.zed.example/orbital-data/support-chat": {"A": "orbital data", "B": "orbital data"}}, weigh), "a service page")
         self.assertIsNone(official.choose(story, {"https://x.com/fcc/zed-orbital-data": {"A": "post", "B": "post"}}, weigh))
 
     def test_an_old_choice_of_official_page_is_dropped(self):
@@ -435,6 +437,12 @@ class DeskTest(unittest.TestCase):
         with mock.patch.object(net, "request", side_effect=AssertionError("the weak model was asked")):
             roundup.put_plainly(d, [i])
         self.assertEqual((i["title"], i["plain"]), ("Acme hacked", "Volt hacked Acme."))
+
+    def test_strong_models_of_all_providers_come_first(self):
+        d = pipeline.Desk(CFG, {}, {"GEMINI_API_KEY": "k", "GROQ_API_KEY": "k"}, now=NOW, log=quiet)
+        lists = [{"data": [{"id": i} for i in ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b")]}, {"data": [{"id": i} for i in ("gemini-4-hydrogen", "gemini-3.5-flash-lite")]}]
+        with mock.patch.object(net, "get_json", side_effect=lists):
+            self.assertEqual([m for _, m in d.llm._lanes()], ["openai/gpt-oss-120b", "gemini-4-hydrogen", "qwen/qwen3.8-27b", "openai/gpt-oss-20b", "gemini-3.5-flash-lite"])
 
     def test_gemini_models_are_chosen_from_the_free_ones(self):
         d = pipeline.Desk(CFG, {}, {"GEMINI_API_KEY": "k"}, now=NOW, log=quiet)

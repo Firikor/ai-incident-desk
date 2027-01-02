@@ -14,6 +14,7 @@ from .text import clean_url, host, on_domain, strip_html, tokens
 OFFICIAL = re.compile(r"(\.gov|\.mil|\.gov\.\w\w|\.europa\.eu|\.int)$")
 NOT_A_SOURCE = re.compile(r"(^|\.)(x|twitter|facebook|linkedin|youtube|youtu|instagram|threads|reddit|wikipedia|bsky|t|google|apple|amazon|amzn|tiktok|whatsapp|telegram|substack|medium|github|archive)\.\w+$")
 ALIAS = {"house": "congress", "senate": "congress", "parliament": "parliament", "europa": "eu"}
+SERVICE_PAGE = re.compile(r"/(support|help|contact|login|log-in|sign-?in|privacy|terms|about|careers|faq|subscribe|newsletter)[\w-]*/?$", re.I)
 _robots = {}
 
 
@@ -50,7 +51,7 @@ def choose(story, cited, weigh, news_domains=(), companies=()):
     best, top = None, 0
     for url, by in cited.items():
         h = host(url)
-        if NOT_A_SOURCE.search(h) or on_domain(url, news_domains):
+        if NOT_A_SOURCE.search(h) or on_domain(url, news_domains) or SERVICE_PAGE.search(urlsplit(url).path):
             continue
         labels = {ALIAS.get(x, x) for x in re.split(r"[.-]", h)[:-1]}
         mine = bool(labels & named)  # nsa.gov for a story about the NSA
