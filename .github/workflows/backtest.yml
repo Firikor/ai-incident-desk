@@ -16,4 +16,5 @@ jobs:
         with: {python-version: "3.12"}
       - env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: python bt/run.py
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python bt/probe.py
