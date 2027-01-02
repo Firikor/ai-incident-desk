@@ -1,15 +1,21 @@
 import json, os, sys, time
 sys.path.insert(0, ".")
 from desk import net
-from desk.llm import LLM
-from desk.roundup import PLAIN
-p = [x for x in json.load(open("config.json"))["ai_providers"] if x["name"] == "Gemini"]
-print("GEM key is set:", bool(os.environ.get("GEMINI_API_KEY", "").strip()))
-llm = LLM({"ai_providers": p}, {"ai": {}}, dict(os.environ))
-lanes = llm._lanes(); print("GEM models chosen:", [m for _, m in lanes], llm.errors)
-q = {"reports": [{"id": "a", "headline": "NSA flags vulnerable encryption algorithms", "summary": "The NSA listed cryptographic algorithms that AI-assisted discovery could weaken and urged a faster shift to post-quantum cryptography."}]}
-for lane in lanes[:3] + lanes[:2]:
-    one = LLM({"ai_providers": p}, {"ai": {}}, dict(os.environ)); one.lanes = [lane]; t = time.time()
-    try: print("GEM OK", lane[1], round(time.time() - t, 1), json.dumps(one.ask(PLAIN, q), ensure_ascii=False)[:400])
-    except Exception as e: print("GEM FAIL", lane[1], repr(e)[:150], one.errors)
-    print("GEM sec", round(time.time() - t, 1)); time.sleep(3)
+B = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+H = {"Authorization": "Bearer " + os.environ["GEMINI_API_KEY"]}
+msg = [{"role": "system", "content": 'Put the headline in plain words. Reply with JSON only: {"plain":"..."}'}, {"role": "user", "content": '{"headline":"NSA flags vulnerable encryption algorithms"}'}]
+def go(m, **k):
+    t = time.time()
+    try:
+        r = json.loads(net.request(B, data={"model": m, "messages": msg, "max_tokens": 2200, **k}, timeout=150, retries=0, headers=H))
+        print("GEM", m, k, "OK", round(time.time() - t, 1), r.get("usage"), r["choices"][0]["message"].get("content", "")[:80].replace("\n", " "), flush=True)
+    except Exception as e: print("GEM", m, k, "FAIL", round(time.time() - t, 1), getattr(e, "status", ""), str(e)[:260].replace("\n", " "), flush=True)
+    time.sleep(8)
+J = {"type": "json_object"}
+for m in ("gemini-4-hydrogen", "gemini-3.8-flash"):
+    go(m, temperature=0.1, response_format=J, reasoning_effort="low")
+    go(m, response_format=J, reasoning_effort="low")
+    go(m, reasoning_effort="low")
+    go(m, response_format=J, reasoning_effort="minimal")
+    go(m, response_format=J, reasoning_effort="none")
+    go(m)
