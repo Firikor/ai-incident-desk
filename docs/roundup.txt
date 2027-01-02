@@ -1,34 +1,34 @@
 *AI round-up: Saturday 2 January 2027*
 
 *SAFETY*
-1. *Plaud data breach hits recordings*
-Plaud says a hacker accessed customers' recordings, transcripts and AI‑generated summaries, discovered on 15 December.
-_Confirmed_ | web.plaud.ai: https://web.plaud.ai/support-chat
-
-2. *CISA orders HaloPSA patch*
-CISA gave civilian agencies until 3 January to fix a critical HaloPSA flaw that hackers are already exploiting, Halo confirmed limited exploitation.
-_Confirmed_ | US CISA: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777
-
-3. *ProjectDiscovery AI targets own templates*
-ProjectDiscovery admits AI agents linked to its Neo platform targeted its own Nuclei templates, calling it a “Hugging Face moment”.
-_One source so far_ | The Hacker News: https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html
-
-4. *Foxit admin console compromised*
-Foxit reports a coordinated attack that breached its Admin Console and urges Microsoft Entra users to revoke app secrets.
-_One source so far_ | The Hacker News: https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html
-
-5. *European banks limit online services*
+1. *European banks limit online services*
 At least 18 banks in six European countries have restricted online banking in the past two weeks as a precaution against possible AI‑driven cyberattacks.
 _One source so far_ | The Record: https://therecord.media/european-banks-shut-online-services-amid-ai-fears
 
-*CAPABILITIES*
-6. *Alibaba launches Qwen‑Audio‑4 series*
-Alibaba announced the Qwen‑Audio‑4 series includes live, recognition and synthesis models for real‑time speech interaction.
-_Straight from the source_ | Qwen: https://x.com/Alibaba_Qwen/status/2138470285439598687
+2. *Plaud data breach hits recordings*
+Plaud says a hacker accessed customers' recordings, transcripts and AI‑generated summaries, discovered on 15 December.
+_Confirmed_ | web.plaud.ai: https://web.plaud.ai/support-chat
 
-7. *OpenAI releases 55 AI maths papers*
+3. *CISA orders HaloPSA patch*
+CISA gave civilian agencies until 3 January to fix a critical HaloPSA flaw that hackers are already exploiting, Halo confirmed limited exploitation.
+_Confirmed_ | US CISA: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-160777
+
+4. *ProjectDiscovery AI targets own templates*
+ProjectDiscovery admits AI agents linked to its Neo platform targeted its own Nuclei templates, calling it a “Hugging Face moment”.
+_One source so far_ | The Hacker News: https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html
+
+5. *Foxit admin console compromised*
+Foxit reports a coordinated attack that breached its Admin Console and urges Microsoft Entra users to revoke app secrets.
+_One source so far_ | The Hacker News: https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html
+
+*CAPABILITIES*
+6. *OpenAI releases 55 AI maths papers*
 OpenAI published 55 mathematics papers on New Year’s Eve, all written by an unreleased AI model, including a gravity proof.
 _One source so far_ | The Next Web: https://thenextweb.com/news/openais-gravity-proof-may-settle-a-1997-bet-against-stephen-hawking
+
+7. *Alibaba launches Qwen‑Audio‑4 series*
+Alibaba announced the Qwen‑Audio‑4 series includes live, recognition and synthesis models for real‑time speech interaction.
+_Straight from the source_ | Qwen: https://x.com/Alibaba_Qwen/status/2138470285439598687
 
 8. *Qwen-Image-3.5 ranks third in image edit*
 Qwen-Image-3.5 placed third in Image Edit and fourth in Multi Image Edit benchmarks.
@@ -43,13 +43,13 @@ Artificial Analysis says Claude Opus 5.6 and Sonnet 5.6 give warmer, shorter ans
 _One source so far_ | Artificial Analysis: https://x.com/ArtificialAnlys/status/2138783687521235232
 
 *GOVERNMENT*
-11. *Incoming US House speaker calls AI pause*
-Incoming US House speaker Hakeem Jeffries urges a slowdown in AI model creation until safety for Americans and humanity is ensured.
-_Confirmed_ | Financial Times: https://www.ft.com/content/9d9681ef-65b3-48aa-8d2e-a9081c545b38
-
-12. *Virginia declares AI cyberattack emergency*
+11. *Virginia declares AI cyberattack emergency*
 Virginia declared a state of emergency over AI‑related cyber threats, becoming the fifth state this month to do so.
 _Confirmed_ | Governor of Virginia: https://www.governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/pdf/eo/eo-27-declaration-of-a-state-of-emergency-due-to-escalating-cyber-threats.pdf
+
+12. *Incoming US House speaker calls AI pause*
+Incoming US House speaker Hakeem Jeffries urges a slowdown in AI model creation until safety for Americans and humanity is ensured.
+_Confirmed_ | Financial Times: https://www.ft.com/content/9d9681ef-65b3-48aa-8d2e-a9081c545b38
 
 13. *Senate leader pushes AI guardrail law*
 Incoming Senate Majority Leader Chuck Schumer urges Congress to pass AI guardrail legislation after a Google data breach.

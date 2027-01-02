@@ -2,6 +2,12 @@
 
 ## Safety
 
+### European banks limit online services
+
+At least 18 banks in six European countries have restricted online banking in the past two weeks as a precaution against possible AI‑driven cyberattacks.
+
+**One source so far.** Best source: [The Record](https://therecord.media/european-banks-shut-online-services-amid-ai-fears)
+
 ### Plaud data breach hits recordings
 
 Plaud says a hacker accessed customers' recordings, transcripts and AI‑generated summaries, discovered on 15 December.
@@ -43,25 +49,19 @@ Foxit reports a coordinated attack that breached its Admin Console and urges Mic
 
 **One source so far.** Best source: [The Hacker News](https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html)
 
-### European banks limit online services
-
-At least 18 banks in six European countries have restricted online banking in the past two weeks as a precaution against possible AI‑driven cyberattacks.
-
-**One source so far.** Best source: [The Record](https://therecord.media/european-banks-shut-online-services-amid-ai-fears)
-
 ## Capabilities
-
-### Alibaba launches Qwen‑Audio‑4 series
-
-Alibaba announced the Qwen‑Audio‑4 series includes live, recognition and synthesis models for real‑time speech interaction.
-
-**Straight from the source.** Best source: [Qwen](https://x.com/Alibaba_Qwen/status/2138470285439598687) (direct source)
 
 ### OpenAI releases 55 AI maths papers
 
 OpenAI published 55 mathematics papers on New Year’s Eve, all written by an unreleased AI model, including a gravity proof.
 
 **One source so far.** Best source: [The Next Web](https://thenextweb.com/news/openais-gravity-proof-may-settle-a-1997-bet-against-stephen-hawking)
+
+### Alibaba launches Qwen‑Audio‑4 series
+
+Alibaba announced the Qwen‑Audio‑4 series includes live, recognition and synthesis models for real‑time speech interaction.
+
+**Straight from the source.** Best source: [Qwen](https://x.com/Alibaba_Qwen/status/2138470285439598687) (direct source)
 
 ### Qwen-Image-3.5 ranks third in image edit
 
@@ -83,19 +83,6 @@ Artificial Analysis says Claude Opus 5.6 and Sonnet 5.6 give warmer, shorter ans
 
 ## Government
 
-### Incoming US House speaker calls AI pause
-
-Incoming US House speaker Hakeem Jeffries urges a slowdown in AI model creation until safety for Americans and humanity is ensured.
-
-**Confirmed.** Best source: [Financial Times](https://www.ft.com/content/9d9681ef-65b3-48aa-8d2e-a9081c545b38)
-
-<details><summary>Both sources</summary>
-
-1. [Financial Times](https://www.ft.com/content/9d9681ef-65b3-48aa-8d2e-a9081c545b38)
-2. [Politico](https://www.politico.com/news/2027/01/01/hakeem-jeffries-ai-slowdown-01232368)
-
-</details>
-
 ### Virginia declares AI cyberattack emergency
 
 Virginia declared a state of emergency over AI‑related cyber threats, becoming the fifth state this month to do so.
@@ -109,6 +96,19 @@ Virginia declared a state of emergency over AI‑related cyber threats, becoming
 3. [The Hill](https://thehill.com/policy/technology/6310606-ai-states-of-emergency-cyberattacks-virginia-wyoming-kansas/)
 4. [The Next Web](https://thenextweb.com/news/virginia-cyber-emergency-food-benefit-cards-national-guard)
 5. [NBC News](https://www.nbcnews.com/news/us-news/virginia-governor-declares-state-emergency-escalating-cyber-threats-rcna617261)
+
+</details>
+
+### Incoming US House speaker calls AI pause
+
+Incoming US House speaker Hakeem Jeffries urges a slowdown in AI model creation until safety for Americans and humanity is ensured.
+
+**Confirmed.** Best source: [Financial Times](https://www.ft.com/content/9d9681ef-65b3-48aa-8d2e-a9081c545b38)
+
+<details><summary>Both sources</summary>
+
+1. [Financial Times](https://www.ft.com/content/9d9681ef-65b3-48aa-8d2e-a9081c545b38)
+2. [Politico](https://www.politico.com/news/2027/01/01/hakeem-jeffries-ai-slowdown-01232368)
 
 </details>
 
